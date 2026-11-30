@@ -383,7 +383,7 @@ referencing==0.37.0
     # via
     #   jsonschema
     #   jsonschema-specifications
-reportlab==5.1.0
+reportlab==5.1.2
     # via
     #   easy-thumbnails
     #   svglib
