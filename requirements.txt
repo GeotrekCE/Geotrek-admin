@@ -472,8 +472,6 @@ webencodings==0.6.1
     #   cssselect2
     #   tinycss2
     #   tinyhtml5
-xlrd==2.0.2
-    # via geotrek (setup.py)
 xmltodict==1.0.4
     # via tif2geojson
 zc-lockfile==4.1
