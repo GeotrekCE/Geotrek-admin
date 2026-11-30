@@ -36,7 +36,6 @@ setup(
         "tif2geojson",
         "drf-dynamic-fields",
         "drf-yasg",
-        "xlrd",
         "landez",
         "large-image-source-vips",
         "django-large-image",

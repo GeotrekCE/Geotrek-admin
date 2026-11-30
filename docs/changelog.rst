@@ -5,6 +5,10 @@ CHANGELOG
 2.127.2+dev     (XXXX-XX-XX)
 ----------------------------
 
+**BREAKING CHANGES**
+
+* The version of convertit must be updated to a version higher than 3.2.0. For Docker-based instances, running a `docker compose pull` command will update convertit.
+
 **Bug fixes**
 
 * Reset ``topology`` before parsing each object in ``PointTopologyParserMixin.parse_obj`` so skipped rows do not reuse a previous object's topology
@@ -14,6 +18,7 @@ CHANGELOG
 * Add database index on ``eid`` and composite index on ``(eid, provider)`` plus ``db_default=""`` on ``ExternalSourceMixin.eid`` (removing manual SQL ``SET DEFAULT`` statements)
 * Optimize API v2 object cache key query in ``GeotrekViewSet.get_object_cache_key`` to fetch only ``date_update`` instead of loading full model instances
 * Add full_name in Vigilance area type API v2 endpoint
+* Replace ExcelParser by SpreadsheetParser
 
 **Maintenance**
 
