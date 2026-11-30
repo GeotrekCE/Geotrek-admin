@@ -369,7 +369,7 @@ pyvips==3.2.0
     # via large-image-source-vips
 pyxdg==0.28
     # via pdfimpose
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   drf-spectacular
     #   drf-yasg
