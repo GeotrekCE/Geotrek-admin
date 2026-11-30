@@ -484,7 +484,7 @@ zipp==4.1.2
     # via importlib-metadata
 zodb==6.4
     # via appy
-zodbpickle==4.5
+zodbpickle==4.6
     # via zodb
 zope-deferredimport==6.1.1
     # via persistent
