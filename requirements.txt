@@ -339,7 +339,7 @@ pymupdf==2.1
     #   pdfimpose
     #   pymupdf-layout
     #   pymupdf4llm
-pymupdf-layout==2.1
+pymupdf-layout==2.2
     # via
     #   pymupdf
     #   pymupdf4llm
