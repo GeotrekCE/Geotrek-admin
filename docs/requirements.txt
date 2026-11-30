@@ -14,7 +14,7 @@ babel==2.18.0
     # via
     #   sphinx
     #   sphinx-intl
-certifi==2026.10.23
+certifi==2026.11.20
     # via
     #   -c ../requirements.txt
     #   requests
@@ -46,7 +46,7 @@ markupsafe==3.0.3
     # via
     #   jinja2
     #   sphinx-immaterial
-packaging==26.3
+packaging==26.4
     # via
     #   -c ../requirements.txt
     #   sphinx
@@ -80,7 +80,7 @@ sphinx-autobuild==2024.10.3
     # via -r requirements.in
 sphinx-design==0.8.0
     # via -r requirements.in
-sphinx-immaterial==0.13.11
+sphinx-immaterial==0.13.12
     # via -r requirements.in
 sphinx-intl==2.4.0
     # via -r requirements.in
