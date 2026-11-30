@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 16:34+0000\n"
+"POT-Creation-Date: 2026-11-30 08:24+0000\n"
 "PO-Revision-Date: 2025-10-22 09:00+0000\n"
 "Last-Translator: Emmanuelle Helly <emmanuelle.helly@makina-corpus.com>\n"
 "Language-Team: French <https://weblate.makina-corpus.net/projects/geotrek-admin/common/fr/>\n"
@@ -417,6 +417,12 @@ msgstr "La tentative de récupération de %(url)s a échoué après %(try_get)s 
 #, python-brace-format
 msgid "Failed to download {url}. HTTP status code {status_code}"
 msgstr "Téléchargement impossible de {url}. Code d'erreur HTTP {status_code}"
+
+msgid "The file conversion failed. The file should have CSV, ODS, XLS or XLSX format"
+msgstr ""
+
+msgid "The file should have CSV, ODS, XLS or XLSX format"
+msgstr ""
 
 msgid "Attachments"
 msgstr "Pièce-jointes"
