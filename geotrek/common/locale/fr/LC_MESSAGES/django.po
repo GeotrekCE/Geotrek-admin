@@ -419,10 +419,10 @@ msgid "Failed to download {url}. HTTP status code {status_code}"
 msgstr "Téléchargement impossible de {url}. Code d'erreur HTTP {status_code}"
 
 msgid "The file conversion failed. The file should have CSV, ODS, XLS or XLSX format"
-msgstr ""
+msgstr "La conversion du fichier a échoué. Le fichier doit être au format CSV, ODS, XLS ou XLSX."
 
 msgid "The file should have CSV, ODS, XLS or XLSX format"
-msgstr ""
+msgstr "Le fichier doit être au format CSV, ODS, XLS ou XLSX."
 
 msgid "Attachments"
 msgstr "Pièce-jointes"
