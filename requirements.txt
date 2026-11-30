@@ -278,7 +278,7 @@ numpy==2.5.5
     #   shapely
 onnxruntime==1.31.1
     # via pymupdf
-packaging==26.3
+packaging==26.4
     # via
     #   drf-extensions
     #   drf-yasg

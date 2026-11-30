@@ -46,7 +46,7 @@ markupsafe==3.0.3
     # via
     #   jinja2
     #   sphinx-immaterial
-packaging==26.3
+packaging==26.4
     # via
     #   -c ../requirements.txt
     #   sphinx
