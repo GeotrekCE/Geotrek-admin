@@ -6,6 +6,7 @@ import mimetypes
 import os
 import re
 import textwrap
+import warnings
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -940,7 +941,13 @@ class SpreadsheetParser(Parser):
             yield {self.normalize_field_name(key): value for key, value in row.items()}
 
 
-ExcelParser = SpreadsheetParser
+class ExcelParser(SpreadsheetParser):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # Add the warning in the parser report
+        msg = "ExcelParser is deprecated and will be removed. Use SpreadsheetParser instead."
+        self.add_warning(msg)
 
 
 class AtomParser(Parser):

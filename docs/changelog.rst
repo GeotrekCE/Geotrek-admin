@@ -8,6 +8,7 @@ CHANGELOG
 **BREAKING CHANGES**
 
 * The version of convertit must be updated to a version higher than 3.2.0. For Docker-based instances, running a `docker compose pull` command will update convertit.
+* ExcelParser is depreciated and must be replace by SpreadsheetParser
 
 **Bug fixes**
 
