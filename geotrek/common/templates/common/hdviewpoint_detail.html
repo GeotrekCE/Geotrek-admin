@@ -1,15 +1,14 @@
 {% extends "mapentity/base_site.html" %}
 {% load i18n static mapentity_tags %}
+  {% block title %}{{ object }} | {{ block.super }}{% endblock title %}
 
 {% block head %}
-  {% block title %}{{ object }} | {{ block.super }}{% endblock title %}
-  {{ block.super }}
-        <script type="text/javascript" src="{% static 'common/js/annotations.js' %}"></script>
+    <script type="text/javascript" src="{% static 'common/js/annotations.js' %}"></script>
     <script type="text/javascript" src="{% static 'common/js/hdviewpoint_viewer.js' %}"></script>
     <script type="text/javascript" src="{% static 'common/js/geojs-1.10.17-min.js' %}"></script>
 {% endblock head %}
 {% block mainpanel %}
-<div class="details-panel detail col-12 col-lg-7 {{ object.modelname }}">
+<div class="details-panel detail col-12 col-lg-7">
   <h1 class="details-title">{{ object }}</h1>
   <div class="download-group"></div>
   <div class="tabbable">
