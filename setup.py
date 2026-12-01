@@ -36,7 +36,6 @@ setup(
         "tif2geojson",
         "drf-dynamic-fields",
         "drf-yasg",
-        "xlrd",
         "landez",
         "large-image-source-vips",
         "django-large-image",
@@ -60,7 +59,7 @@ setup(
         # prod,
         "gunicorn[gevent]",
         "sentry-sdk",
-        "django-embed_video@git+https://github.com/jazzband/django-embed-video.git@master#egg=django-embed-video",  # wait for 1.4.11 release ...
+        "django-embed_video",
     ],
     include_package_data=True,
     license="BSD, see LICENSE file.",

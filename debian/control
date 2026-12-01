@@ -21,7 +21,7 @@ Architecture: amd64
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},
- convertit,
+ convertit (>= 3.2.0),
  screamshotter,
  nginx,
  postgresql-client,

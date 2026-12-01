@@ -2,7 +2,7 @@
 CHANGELOG
 =========
 
-3.0.0-rc3       (2026-11-16)
+3.0.0-rc4       (2026-12-01)
 ----------------------------
 
 **Breaking changes**
@@ -38,6 +38,63 @@ CHANGELOG
 * Fix restricted areas additional layers
 * Fix parsers based on PointTopologyParserMixin
 * Fix disordered path aggregations after path split (refs #5935)
+2.128.0         (2026-12-01)
+----------------------------
+
+**BREAKING CHANGES**
+
+* The version of convertit must be updated to a version higher than 3.2.0. For Docker-based instances, running a `docker compose pull` command will update convertit.
+* ExcelParser is depreciated and must be replace by SpreadsheetParser
+
+**Bug fixes**
+
+* Reset ``topology`` before parsing each object in ``PointTopologyParserMixin.parse_obj`` so skipped rows do not reuse a previous object's topology
+* GTAM: Fix the `material_cost` schema
+* GTAM: Fix offline map ordering issues (ref. #5855)
+* GTAM: Apply permission checks to every view
+* GTAM: Ensure geolocation markers are no longer displayed above points
+* GTAM: Display signage blades in the correct order
+* GTAM: Fix several wordings
+* GTAM: Hide select fields without options
+
+**Improvements**
+
+* Add database index on ``eid`` and composite index on ``(eid, provider)`` plus ``db_default=""`` on ``ExternalSourceMixin.eid`` (removing manual SQL ``SET DEFAULT`` statements)
+* Optimize API v2 object cache key query in ``GeotrekViewSet.get_object_cache_key`` to fetch only ``date_update`` instead of loading full model instances
+* Add full_name in Vigilance area type API v2 endpoint
+* Replace ExcelParser by SpreadsheetParser
+* GTAM: Improve photo uploads
+* GTAM: Allow users to remove the `minZoom` settings
+* GTAM: Make search text results insensitive to accented characters
+* GTAM: Add clustering for objects with identical coordinates
+* GTAM: Hide fields configured as hidden in Geotrek-Admin settings
+* GTAM: Add a button to view map objects in the user's preferred map application
+
+**Maintenance**
+
+* Refactor code for related objects in API v2
+
+
+2.127.2         (2026-11-19)
+----------------------------
+
+
+2.127.1         (2026-11-18)
+----------------------------
+
+**Improvements**
+
+* Add impracticability information on site and course API v2 endpoints
+* Add the published vigilance areas that intersect the sites and courses on their respective API v2 endpoints
+* Add a geo file parser for vigilance areas
+
+**Bug fixes**
+
+* Fix cities ordering in infrastructure list (#5830, #3961)
+* Fix linked objects to sensitive areas
+* Fix restricted areas additional layers
+* Fix parsers based on PointTopologyParserMixin
+* Rename published_vigilance_areas as vigilance_areas in API v2
 
 **Maintenance**
 

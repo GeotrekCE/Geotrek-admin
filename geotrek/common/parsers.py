@@ -1,4 +1,5 @@
 import copy
+import csv
 import importlib
 import json
 import logging
@@ -11,15 +12,14 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from ftplib import FTP
 from functools import reduce
-from io import BytesIO
+from io import BytesIO, StringIO
 from os.path import dirname
-from pathlib import PurePath
+from pathlib import Path, PurePath
 from time import sleep
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 
 import magic
 import requests
-import xlrd
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
@@ -901,16 +901,53 @@ class ShapeParser(Parser):
         return name[:10]
 
 
-class ExcelParser(Parser):
+class SpreadsheetParser(Parser):
+    CSV_MIMETYPES = ("text/csv", "text/plain", "application/csv")
+    ODS_MIMETYPE = "application/vnd.oasis.opendocument.spreadsheet"
+    XLS_MIMETYPE = "application/vnd.ms-excel"
+    XLSX_MIMETYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+    def _convert_to_csv(self):
+        server = settings.MAPENTITY_CONFIG["CONVERSION_SERVER"]
+        url = f"{server}?{urlencode({'to': self.CSV_MIMETYPES[0]})}"
+        with open(self.filename, "rb") as f:
+            response = requests.post(url, files={"file": f})
+        if response.status_code != 200:
+            msg = _(
+                "The file conversion failed. The file should have CSV, ODS, XLS or XLSX format"
+            )
+            raise GlobalImportError(msg)
+        return response.content
+
+    def start(self):
+        mime_type = magic.Magic(mime=True).from_file(self.filename)
+
+        if mime_type in self.CSV_MIMETYPES:
+            content = Path(self.filename).read_bytes()
+        elif mime_type in (self.ODS_MIMETYPE, self.XLS_MIMETYPE, self.XLSX_MIMETYPE):
+            content = self._convert_to_csv()
+        else:
+            msg = _("The file should have CSV, ODS, XLS or XLSX format")
+            raise GlobalImportError(msg)
+
+        self.csv_content = content.decode(self.encoding)
+        super().start()
+
     def next_row(self):
-        workbook = xlrd.open_workbook(self.filename)
-        sheet = workbook.sheet_by_index(0)
-        header = [self.normalize_field_name(cell.value) for cell in sheet.row(0)]
-        self.nb = sheet.nrows - 1
-        for i in range(1, sheet.nrows):
-            values = [cell.value for cell in sheet.row(i)]
-            row = dict(zip(header, values))
-            yield row
+        reader = csv.DictReader(StringIO(self.csv_content))
+        rows = list(reader)
+        self.nb = len(rows)
+        for row in rows:
+            yield {self.normalize_field_name(key): value for key, value in row.items()}
+
+
+class ExcelParser(SpreadsheetParser):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # Add the warning in the parser report
+        msg = "ExcelParser is deprecated and will be removed. Use SpreadsheetParser instead."
+        self.add_warning(msg)
 
 
 class AtomParser(Parser):

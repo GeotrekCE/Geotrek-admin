@@ -549,12 +549,12 @@ class TouristicContentSerializer(TouristicModelSerializer):
     impracticable = serializers.BooleanField()
     departure_city = serializers.SerializerMethodField()
     departure_city_code = serializers.SerializerMethodField()
-    published_vigilance_areas = serializers.SerializerMethodField()
+    vigilance_areas = serializers.SerializerMethodField()
     types = serializers.SerializerMethodField()
     url = HyperlinkedIdentityField(view_name="apiv2:touristiccontent-detail")
     provider = serializers.SlugRelatedField(read_only=True, slug_field="name")
 
-    def get_published_vigilance_areas(self, obj):
+    def get_vigilance_areas(self, obj):
         return [area.id for area in obj.published_vigilance_areas]
 
     class Meta(TimeStampedSerializer.Meta):
@@ -584,7 +584,7 @@ class TouristicContentSerializer(TouristicModelSerializer):
             "portal",
             "provider",
             "published",
-            "published_vigilance_areas",
+            "vigilance_areas",
             "source",
             "structure",
             "themes",
@@ -858,7 +858,7 @@ class TrekSerializer(
     advice = serializers.SerializerMethodField()
     advised_parking = serializers.SerializerMethodField()
     parking_location = serializers.SerializerMethodField()
-    published_vigilance_areas = serializers.SerializerMethodField()
+    vigilance_areas = serializers.SerializerMethodField()
     ratings_description = serializers.SerializerMethodField()
     children = serializers.ReadOnlyField(source="children_id")
     parents = serializers.ReadOnlyField(source="parents_id")
@@ -885,7 +885,7 @@ class TrekSerializer(
     def get_published(self, obj):
         return get_translation_or_dict("published", self, obj)
 
-    def get_published_vigilance_areas(self, obj):
+    def get_vigilance_areas(self, obj):
         return [area.id for area in obj.published_vigilance_areas]
 
     def get_name(self, obj):
@@ -1109,7 +1109,6 @@ class TrekSerializer(
             "previous",
             "public_transport",
             "published",
-            "published_vigilance_areas",
             "reservation_system",
             "reservation_id",
             "route",
@@ -1120,7 +1119,7 @@ class TrekSerializer(
             "update_datetime",
             "url",
             "uuid",
-            "view_points",
+            "view_points","vigilance_areas",
             "web_links",
         )
 
@@ -1467,11 +1466,41 @@ if "geotrek.zoning" in settings.INSTALLED_APPS:
     class VigilanceAreaTypeSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
         name = serializers.SerializerMethodField()
         code = serializers.SerializerMethodField()
-        parent = serializers.IntegerField(source="parent_id")
+        full_name = serializers.SerializerMethodField()
         pictogram = serializers.SerializerMethodField()
 
         def get_name(self, obj):
             return get_translation_or_dict("name", self, obj)
+
+        def get_full_name(self, obj):
+            request = self.context.get("request")
+            requested_language = (
+                request.GET.get("language", "all") if request else "all"
+            )
+            languages = (
+                settings.MODELTRANSLATION_LANGUAGES
+                if requested_language == "all"
+                else [requested_language]
+            )
+
+            nodes = [obj]
+            while nodes[-1].parent_id is not None:
+                nodes.append(nodes[-1].get_parent())
+            nodes.reverse()
+
+            full_names = {
+                lang: " > ".join(
+                    getattr(node, build_localized_fieldname("name", lang)) or ""
+                    for node in nodes
+                )
+                for lang in languages
+            }
+
+            return (
+                full_names
+                if requested_language == "all"
+                else full_names[requested_language]
+            )
 
         def get_code(self, obj):
             return obj.get_code()
@@ -1484,7 +1513,7 @@ if "geotrek.zoning" in settings.INSTALLED_APPS:
 
         class Meta:
             model = zoning_models.VigilanceAreaType
-            fields = ("id", "name", "code", "parent", "pictogram")
+            fields = ("id", "name", "code", "full_name", "pictogram")
 
     class VigilanceLevelSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
         name = serializers.SerializerMethodField()
@@ -1752,7 +1781,6 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
                 "portal",
                 "practice",
                 "provider",
-                "vigilance_areas",
                 "ratings",
                 "sector",
                 "source",
@@ -1765,6 +1793,7 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
                 "uuid",
                 "courses",
                 "courses_uuids",
+                "vigilance_areas",
                 "web_links",
                 "wind",
             )
@@ -1929,7 +1958,6 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
                 "points_reference",
                 "provider",
                 "published",
-                "vigilance_areas",
                 "ratings",
                 "ratings_description",
                 "sites",
@@ -1938,6 +1966,7 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
                 "type",
                 "url",
                 "uuid",
+                "vigilance_areas",
             )
 
 
