@@ -466,6 +466,9 @@ class MapImageExtentTest(TestCase):
         self.assertAlmostEqual(lng_max, 3.001303976720215)
         self.assertAlmostEqual(lat_max, 46.50090044234927)
 
+    def test_get_map_image_aspect(self):
+        self.assertEqual(self.trek.get_map_image_aspect(), 7.2 / 8)
+
 
 class RatingScaleTest(TestCase):
     def test_ratingscale_str(self):

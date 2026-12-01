@@ -144,19 +144,22 @@ header .url .geo {
 .main-picture,
 .main-map {
   display: inline-block;
-  height: 7cm;
+  height: 8cm;
+  max-height: 8cm;
   margin-top: .7cm;
   background-repeat: no-repeat;
   background-position: center center;
 }
 
 .main-picture {
-  width: 11.2cm;
+  width: 11cm;
+  flex: 0 0 11cm;
   background-size: cover;
 }
 
 .main-map {
-  width: 7cm;
+  width: 7.2cm;
+  flex: 1;
   background-size: contain;
 }
 

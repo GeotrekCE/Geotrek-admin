@@ -694,6 +694,9 @@ class Trek(
             else None
         )
 
+    def get_map_image_aspect(self):
+        return 7.2 / 8
+
     def get_printcontext(self):
         maplayers = []
         if settings.SHOW_SENSITIVE_AREAS_ON_MAP_SCREENSHOT:
