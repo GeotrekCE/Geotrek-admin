@@ -5,6 +5,11 @@ CHANGELOG
 2.128.0+dev     (XXXX-XX-XX)
 ----------------------------
 
+**Bug fixes**
+
+* Fix import of XLSX and ODS files from the import page
+* Fix import of zipped shapefiles whose ``.shp`` file is not named like the archive
+
 
 2.128.0         (2026-12-01)
 ----------------------------
