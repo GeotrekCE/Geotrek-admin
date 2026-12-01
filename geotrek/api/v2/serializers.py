@@ -1119,7 +1119,8 @@ class TrekSerializer(
             "update_datetime",
             "url",
             "uuid",
-            "view_points","vigilance_areas",
+            "view_points",
+            "vigilance_areas",
             "web_links",
         )
 
