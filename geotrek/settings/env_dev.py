@@ -27,6 +27,19 @@ INSTALLED_APPS += (
 
 INTERNAL_IPS = type('c', (), {'__contains__': lambda *a: True})()
 
+
+def show_toolbar(request):
+    from debug_toolbar.middleware import show_toolbar as default_show_toolbar
+
+    if 'auth_token' in request.GET:
+        return False
+    return default_show_toolbar(request)
+
+
+DEBUG_TOOLBAR_CONFIG = {
+    'SHOW_TOOLBAR_CALLBACK': show_toolbar,
+}
+
 ALLOWED_HOSTS = ['*']
 
 MIDDLEWARE += (
