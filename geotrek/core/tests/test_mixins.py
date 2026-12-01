@@ -147,13 +147,11 @@ class PointTopologyParserMixinTest(TestCase):
         obj_1 = test_objects.get(name="test1")
         obj_2 = test_objects.get(name="test2")
 
-        if settings.TREKKING_TOPOLOGY_ENABLED:
-            obj_1_path = obj_1.topo_object.paths.get()
-            self.assertEqual(obj_1_path, self.path)
+        obj_1_path = obj_1.topo_object.paths.get()
+        self.assertEqual(obj_1_path, self.path)
         self.assertAlmostEqual(obj_1.geom.x, 700000.000, places=2)
         self.assertAlmostEqual(obj_1.geom.y, 6433418.985, places=2)
 
         # The second object has no geometry in the file
-        if settings.TREKKING_TOPOLOGY_ENABLED:
-            self.assertFalse(obj_2.topo_object.paths.exists())
+        self.assertFalse(obj_2.topo_object.paths.exists())
         self.assertNotEqual(obj_2.geom, obj_1.geom)

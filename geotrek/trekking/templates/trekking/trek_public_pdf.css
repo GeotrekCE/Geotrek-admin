@@ -228,7 +228,6 @@ header .url .geo {
   padding-left: .3cm;
   display: flex;
   font-size: 0.7em;
-  align-items: left;
   justify-content: left;
   flex-direction: column;
 }
@@ -497,7 +496,7 @@ div .departure-arrival {
     padding-top: 0.3cm;
     padding-bottom: 0.3cm;
     display: flex;
-    align-items: center
+    align-items: center;
     margin-top: 0cm;
     margin-bottom: 0.5cm;
 }
