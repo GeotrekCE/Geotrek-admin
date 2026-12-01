@@ -6,7 +6,7 @@
     {% if can_add %}
          <div class="dropdown">
           <button class="btn btn-sm btn-success dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
-            <i class="bi bi-plus"></i> <span class="d-none d-sm-inline">{% trans "Add" %}</span>
+            <i class="bi bi-plus"></i> <span class="d-none d-lg-inline">{% trans "Add" %}</span>
           </button>
           <div class="dropdown-menu">
             <a class="dropdown-item" href="{{ model.get_add_url }}?category=1">
@@ -19,7 +19,7 @@
         </div>
     {% else %}
         <span class="btn disabled" href="#">
-            <i class="bi bi-plus d-none d-sm-inline"></i> {% trans "Add" %}
+            <i class="bi bi-plus d-none d-lg-inline"></i> {% trans "Add" %}
         </span>
     {% endif %}
 {% endblock mainactions %}
