@@ -212,7 +212,7 @@ def find_shapefile_in_archive(names):
 
 def import_file(uploaded, parser, encoding, user_pk):
     destination_dir, destination_file = create_tmp_destination(uploaded.name)
-    with open(destination_file, "wb") as f:
+    with open(destination_file, "wb+") as f:
         f.write(uploaded.file.read())
 
     filename = destination_file
