@@ -227,12 +227,7 @@ class ModalWindowForm(UniquePublicationPerPortalFormMixin, forms.ModelForm):
 
     class Meta:
         model = ModalWindow
-        fields = (
-            "name",
-            "portals",
-            "published",
-            "content",
-        )
+        fields = ("name", "portals", "published", "content")
 
 
 class BannerForm(UniquePublicationPerPortalFormMixin, forms.ModelForm):

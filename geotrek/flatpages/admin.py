@@ -209,6 +209,10 @@ class BannerAdmin(TabbedTranslationAdmin):
     )
     search_fields = ("name",)
 
+    formfield_overrides = {
+        models.TextField: {"widget": TinyMCE},
+    }
+
     form = BannerForm
 
     fields = (
