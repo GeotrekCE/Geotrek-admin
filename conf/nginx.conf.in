@@ -60,6 +60,10 @@ server {
         expires 1d;
         alias /opt/geotrek-admin/var/static;
         add_header Access-Control-Allow-Origin ${DOLLAR}allow_origin;
+        include mime.types;
+        types {
+            text/javascript mjs;
+        }
     }
 
     location /media {
