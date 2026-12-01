@@ -5,8 +5,9 @@ import os
 import pathlib
 import re
 from datetime import timedelta
-from zipfile import ZipFile, is_zipfile
+from zipfile import ZipFile
 
+import magic
 import redis
 from django.apps import apps
 from django.conf import settings
@@ -187,30 +188,45 @@ class CheckExtentsView(LoginRequiredMixin, TemplateView):
         return super().dispatch(request, *args, **kwargs)
 
 
+SHAPEFILE_ARCHIVE_MIMETYPE = "application/zip"
+
+
+def find_shapefile_in_archive(names):
+    """
+    Returns the path of the shapefile (.shp, case insensitive) in the archive members,
+    or None if there is none.
+    If there are several, the first shapefile is returned.
+    macOS metadata files (__MACOSX/, ._*) are ignored.
+    """
+    return next(
+        (
+            name
+            for name in names
+            if name.lower().endswith(".shp")
+            and not name.startswith("__MACOSX/")
+            and not os.path.basename(name).startswith("._")
+        ),
+        None,
+    )
+
+
 def import_file(uploaded, parser, encoding, user_pk):
     destination_dir, destination_file = create_tmp_destination(uploaded.name)
     with open(destination_file, "wb+") as f:
         f.write(uploaded.file.read())
-        if is_zipfile(uploaded.file):
-            uploaded.file.seek(0)
-            zfile = ZipFile(f)
-            for name in zfile.namelist():
-                zfile.extract(name, os.path.dirname(os.path.realpath(f.name)))
-            filename = os.path.join(
-                destination_dir, f"{os.path.basename(os.path.splitext(f.name)[0])}.shp"
-            )
-            if os.path.exists(filename):
-                import_datas.delay(
-                    name=parser.__name__,
-                    filename=filename,
-                    module=parser.__module__,
-                    encoding=encoding,
-                    user=user_pk,
-                )
-            return
+
+    filename = destination_file
+    mime_type = magic.from_file(destination_file, mime=True)
+    if mime_type == SHAPEFILE_ARCHIVE_MIMETYPE:
+        with ZipFile(destination_file) as zfile:
+            shapefile = find_shapefile_in_archive(zfile.namelist())
+            if shapefile:
+                zfile.extractall(destination_dir)
+                filename = os.path.join(destination_dir, shapefile)
+
     import_datas.delay(
         name=parser.__name__,
-        filename=os.path.join(destination_dir, str(uploaded.name)),
+        filename=filename,
         module=parser.__module__,
         encoding=encoding,
         user=user_pk,
