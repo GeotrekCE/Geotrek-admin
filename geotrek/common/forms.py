@@ -553,7 +553,7 @@ class HDViewPointForm(MapEntityForm):
 
     class Meta:
         model = HDViewPoint
-        fields = ("picture", "geom", "author", "title", "license", "legend")
+        fields = ("title", "picture", "author", "license", "legend", "geom")
 
 
 class HDViewPointAnnotationForm(forms.ModelForm):
