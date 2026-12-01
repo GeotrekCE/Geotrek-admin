@@ -1,12 +1,14 @@
-#mainfilter input.minmax-field {
-    width: calc(60% - 1.9rem);
-    border-radius: 1px !important;
-
-}
-
 #mainfilter .form-row {
     margin-right: 0 !important;
     margin-left: 0 !important;
+    flex-wrap: nowrap;
+}
+
+#mainfilter .form-row input.minmax-field {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    border-radius: 1px !important;
 }
 
 .caption-detail {
