@@ -6,7 +6,6 @@ import mimetypes
 import os
 import re
 import textwrap
-import warnings
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
 from dataclasses import dataclass

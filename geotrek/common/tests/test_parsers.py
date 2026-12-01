@@ -1631,7 +1631,6 @@ class SpreadsheetParserTest(TestCase):
 
     @mock.patch("geotrek.common.parsers.requests.post")
     def test_excel_parser_from_csv(self, mocked_post):
-        error = StringIO()
         output = StringIO()
         call_command(
             "import",
@@ -1639,12 +1638,14 @@ class SpreadsheetParserTest(TestCase):
             self.get_filename("organism.csv"),
             verbosity=2,
             stdout=output,
-            stderr=error,
         )
         mocked_post.assert_not_called()
         self.assertEqual(Organism.objects.count(), 1)
         self.assertEqual(Organism.objects.get().organism, "2")
-        self.assertIn("ExcelParser is deprecated and will be removed. Use SpreadsheetParser instead", output.getvalue())
+        self.assertIn(
+            "ExcelParser is deprecated and will be removed. Use SpreadsheetParser instead",
+            output.getvalue(),
+        )
 
 
 class TourInSoftParserTests(TestCase):
