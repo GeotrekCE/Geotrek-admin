@@ -107,7 +107,11 @@ class ZoningPropertiesMixin:
     def get_vigilance_areas(self):
         if self.geom:
             qs = VigilanceArea.objects.exclude(finished=True)
-            qs = qs.filter(geom__intersects=self.geom)
+            qs = (
+                qs.filter(geom__intersects=self.geom)
+                .select_related("vigilance_level", "vigilance_area_type")
+                .prefetch_related("periods")
+            )
         else:
             qs = VigilanceArea.objects.none()
         return qs

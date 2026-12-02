@@ -447,7 +447,10 @@ class Trek(
             extent[1] = min(extent[1], prextent[1])
             extent[2] = max(extent[2], prextent[2])
             extent[3] = max(extent[3], prextent[3])
-        for poi in self.published_pois:
+        published_pois = getattr(self, "_cached_published_pois", None)
+        if published_pois is None:
+            published_pois = self.published_pois
+        for poi in published_pois:
             poi.geom.transform(srid)
             extent[0] = min(extent[0], poi.geom.x)
             extent[1] = min(extent[1], poi.geom.y)
@@ -1150,7 +1153,7 @@ class Service(StructureRelated, GeotrekMapEntityMixin, ExternalSourceMixin, Topo
             qs = qs.filter(geom__intersects=area)
         if isinstance(topology, Trek):
             qs = qs.filter(type__practices=topology.practice)
-        return qs
+        return qs.select_related("type")
 
     @classmethod
     def published_topology_services(cls, topology):

@@ -35,7 +35,11 @@
 
             {% if modelname == "trek" %}
                 {# Because, in trek detail, we show enumeration on POI layer #}
-                {% valuelist object.pois field='name' enumeration=True %}
+                {% if trek_pois is not None %}
+                    {% valuelist trek_pois field='name' enumeration=True %}
+                {% else %}
+                    {% valuelist object.pois field='name' enumeration=True %}
+                {% endif %}
             {% else %}
                 {% valuelist object.pois field='name' %}
             {% endif %}

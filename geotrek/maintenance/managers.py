@@ -5,6 +5,9 @@ from geotrek.common.mixins.managers import NoDeleteManager
 
 
 class InterventionManager(NoDeleteManager):
+    def existing_with_detail_relations(self):
+        return self.model.optimize_queryset(self.existing())
+
     def year_choices(self):
         """Get all range years between begin_date and end_date and concatenates distinct years"""
         qs = (

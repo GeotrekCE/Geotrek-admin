@@ -461,3 +461,70 @@ class ProjectModelTest(TestCase):
         self.assertIsNone(proj.api_geom)
         self.assertEqual(len(proj.founders_display), 1)
         self.assertEqual(list(proj.signage_edges), [])
+
+    def test_maintenance_detail_fragment_constant_query_count(self):
+        from django.db import connection
+        from django.template.loader import render_to_string
+        from django.test.utils import CaptureQueriesContext
+
+        from geotrek.trekking.models import Trek
+        from geotrek.trekking.tests.factories import TrekFactory
+
+        path = PathFactory.create()
+        trek = TrekFactory.create(paths=[path])
+        signage = SignageFactory.create(paths=[path])
+        blade = BladeFactory.create(signage=signage)
+        infra = InfrastructureFactory.create(paths=[path])
+
+        proj_active = ProjectFactory.create(name="Active Project", begin_year=2025)
+        proj_deleted = ProjectFactory.create(name="Deleted Project", begin_year=2024)
+        proj_deleted.delete()
+
+        for target, project in [
+            (signage, proj_active),
+            (blade, proj_deleted),
+            (infra, None),
+        ]:
+            interv = InterventionFactory.create(
+                target=target,
+                project=project,
+                status=InterventionStatusFactory.create(),
+            )
+            ManDayFactory.create(intervention=interv, nb_days=2)
+
+        context = {
+            "object": trek,
+            "model": Trek,
+            "modelname": "trek",
+            "perms": {},
+        }
+
+        with CaptureQueriesContext(connection) as ctx_small:
+            html_small = render_to_string(
+                "maintenance/maintenance_detail_fragment.html", context
+            )
+        self.assertIn("Active Project", html_small)
+        self.assertNotIn("Deleted Project", html_small)
+
+        # Add more interventions with distinct statuses, mandays, jobs, targets and projects
+        proj_second = ProjectFactory.create(name="Second Project", begin_year=2026)
+        for _ in range(5):
+            interv = InterventionFactory.create(
+                target=BladeFactory.create(signage=signage),
+                project=proj_second,
+                status=InterventionStatusFactory.create(),
+            )
+            ManDayFactory.create(
+                intervention=interv,
+                nb_days=3,
+                job=InterventionJobFactory.create(),
+            )
+
+        with CaptureQueriesContext(connection) as ctx_large:
+            html_large = render_to_string(
+                "maintenance/maintenance_detail_fragment.html", context
+            )
+        self.assertIn("Active Project", html_large)
+        self.assertIn("Second Project", html_large)
+        self.assertNotIn("Deleted Project", html_large)
+        self.assertEqual(len(ctx_large), len(ctx_small))

@@ -3,10 +3,12 @@ from datetime import datetime
 from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
+from django.contrib.contenttypes.prefetch import GenericPrefetch
 from django.contrib.gis.db import models
+from django.contrib.gis.measure import Distance
 from django.contrib.postgres.aggregates import ArrayAgg
 from django.contrib.postgres.indexes import GistIndex
-from django.db.models import F, Q
+from django.db.models import F, Prefetch, Q
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
 from django.utils.translation import gettext_lazy as _
@@ -322,6 +324,25 @@ class Intervention(
         return f"{self.name} ({self.begin_date})"
 
     @classmethod
+    def optimize_queryset(cls, qs):
+        target_prefetch = "target"
+        if "geotrek.signage" in settings.INSTALLED_APPS:
+            target_prefetch = GenericPrefetch(
+                "target", [Blade.objects.select_related("signage")]
+            )
+        return qs.select_related(
+            "status",
+            "status__structure",
+            "stake",
+            "stake__structure",
+            "target_type",
+            "project",
+        ).prefetch_related(
+            target_prefetch,
+            Prefetch("manday_set", queryset=ManDay.objects.select_related("job")),
+        )
+
+    @classmethod
     def get_interventions(cls, obj):
         blade_content_type = ContentType.objects.get_for_model(Blade)
         non_topology_content_types = [blade_content_type]
@@ -335,14 +356,24 @@ class Intervention(
                 ContentType.objects.get_by_natural_key("zoning", "vigilancearea"),
             ]
         if obj.coupled:
-            topologies = list(Topology.overlapping(obj).values_list("pk", flat=True))
+            topologies = list(
+                Topology.overlapping(obj).order_by().values_list("pk", flat=True)
+            )
         else:
-            area = obj.geom.buffer(settings.INTERVENTION_INTERSECTION_MARGIN)
+            if not obj.geom:
+                return Intervention.objects.none()
+            margin = settings.INTERVENTION_INTERSECTION_MARGIN
+            if margin:
+                geom_filter = {"geom__dwithin": (obj.geom, Distance(m=margin))}
+            else:
+                geom_filter = {"geom__intersects": obj.geom}
             topologies = list(
                 Topology.objects.existing()
-                .filter(geom__intersects=area)
+                .filter(**geom_filter)
                 .values_list("pk", flat=True)
             )
+        if not topologies:
+            return Intervention.objects.none()
         qs = Q(target_id__in=topologies) & ~Q(
             target_type__in=non_topology_content_types
         )
@@ -352,8 +383,11 @@ class Intervention(
                     "id", flat=True
                 )
             )
-            qs |= Q(target_id__in=blades, target_type=blade_content_type)
-        return Intervention.objects.existing().filter(qs).distinct("pk")
+            if blades:
+                qs |= Q(target_id__in=blades, target_type=blade_content_type)
+        return cls.optimize_queryset(
+            Intervention.objects.existing().filter(qs).distinct("pk")
+        )
 
     @classmethod
     def path_interventions(cls, path):
@@ -369,6 +403,8 @@ class Intervention(
                 "pk", flat=True
             )
         )
+        if not topologies:
+            return Intervention.objects.none()
         qs = Q(target_id__in=topologies) & ~Q(
             target_type__in=non_topology_content_types
         )
@@ -378,8 +414,11 @@ class Intervention(
                     "id", flat=True
                 )
             )
-            qs |= Q(target_id__in=blades, target_type=blade_content_type)
-        return Intervention.objects.existing().filter(qs).distinct("pk")
+            if blades:
+                qs |= Q(target_id__in=blades, target_type=blade_content_type)
+        return cls.optimize_queryset(
+            Intervention.objects.existing().filter(qs).distinct("pk")
+        )
 
     @classmethod
     def topology_interventions(cls, topology):
@@ -409,7 +448,9 @@ class Intervention(
         qs |= Q(target_id__in=topologies) & ~Q(
             target_type__in=not_topology_content_types
         )
-        return Intervention.objects.existing().filter(qs).distinct("pk")
+        return cls.optimize_queryset(
+            Intervention.objects.existing().filter(qs).distinct("pk")
+        )
 
     @property
     def signages(self):

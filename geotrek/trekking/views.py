@@ -60,7 +60,7 @@ from .forms import (
     TrekForm,
     WebLinkCreateFormPopup,
 )
-from .models import POI, Service, Trek, WebLink
+from .models import POI, Rating, Service, Trek, WebLink
 from .serializers import (
     POIGeojsonSerializer,
     POISerializer,
@@ -191,8 +191,11 @@ class TrekKMLDetail(LastModifiedMixin, PublicOrReadPermMixin, BaseDetailView):
         return response
 
 
-def get_trek_export_pois(trek):
-    pois = list(trek.published_pois.all())
+def get_trek_export_pois(trek, pois=None):
+    if pois is None:
+        pois = list(trek.published_pois.all())
+    else:
+        pois = list(pois)
     if settings.TREK_EXPORT_POI_LIST_LIMIT > 0:
         pois = pois[: settings.TREK_EXPORT_POI_LIST_LIMIT]
     letters = alphabet_enumeration(len(pois))
@@ -204,12 +207,28 @@ def get_trek_export_pois(trek):
 class TrekDetail(CompletenessMixin, MapEntityDetail):
     queryset = (
         Trek.objects.existing()
-        .select_related("topo_object", "structure")
+        .select_related(
+            "topo_object",
+            "structure",
+            "route",
+            "difficulty",
+            "practice",
+            "reservation_system",
+            "accessibility_level",
+        )
         .prefetch_related(
             Prefetch(
                 "view_points",
                 queryset=HDViewPoint.objects.select_related("content_type", "license"),
-            )
+            ),
+            Prefetch(
+                "ratings",
+                queryset=Rating.objects.select_related("scale"),
+            ),
+            Prefetch(
+                "web_links",
+                queryset=WebLink.objects.select_related("category"),
+            ),
         )
     )
 
@@ -226,14 +245,22 @@ class TrekDetail(CompletenessMixin, MapEntityDetail):
 
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
-        trek = self.get_object()
+        trek = self.object
+        pois = list(trek.pois)
+        published_pois = [poi for poi in pois if poi.published]
+        trek._cached_published_pois = published_pois
         context["can_edit"] = trek.same_structure(self.request.user)
         context["labels"] = Label.objects.all()
         context["accessibility_form"] = AttachmentAccessibilityForm(
             request=self.request, object=trek
         )
+        context["trek_pois"] = pois
+        context["trek_poi_types"] = sorted(
+            {poi.type for poi in pois if poi.type_id}, key=lambda t: t.label
+        )
         context["poi_letters"] = {
-            poi.pk: poi.letter for poi in get_trek_export_pois(trek)
+            poi.pk: poi.letter
+            for poi in get_trek_export_pois(trek, pois=published_pois)
         }
         return context
 
@@ -539,8 +566,11 @@ class TrekSignageViewSet(viewsets.ModelViewSet):
             and not trek.is_public()
         ):
             raise Http404
-        return trek.signages.filter(published=True).annotate(
-            api_geom=Transform("geom", settings.API_SRID)
+        return (
+            trek.signages.filter(published=True)
+            .annotate(api_geom=Transform("geom", settings.API_SRID))
+            .select_related("type", "structure", "manager", "sealing")
+            .prefetch_related("conditions")
         )
 
 
@@ -557,8 +587,10 @@ class TrekInfrastructureViewSet(viewsets.ModelViewSet):
             and not trek.is_public()
         ):
             raise Http404
-        return trek.infrastructures.filter(published=True).annotate(
-            api_geom=Transform("geom", settings.API_SRID)
+        return (
+            trek.infrastructures.filter(published=True)
+            .annotate(api_geom=Transform("geom", settings.API_SRID))
+            .select_related("type", "structure")
         )
 
 
@@ -655,8 +687,10 @@ class TrekServiceViewSet(viewsets.ModelViewSet):
             and not trek.is_public()
         ):
             raise Http404
-        return trek.services.filter(type__published=True).annotate(
-            api_geom=Transform("geom", settings.API_SRID)
+        return (
+            trek.services.filter(type__published=True)
+            .annotate(api_geom=Transform("geom", settings.API_SRID))
+            .select_related("type", "structure")
         )
 
 

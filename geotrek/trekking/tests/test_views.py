@@ -635,6 +635,21 @@ class TrekCustomViewTests(TrekkingManagerTest):
             {published_pois[0].pk: "A"},
         )
 
+    def test_trek_detail_pois_computed_once(self):
+        trek = TrekWithPOIsFactory.create()
+        for poi in trek.pois:
+            poi.published = True
+            poi.save()
+        with mock.patch.object(
+            POI, "topology_all_pois", wraps=POI.topology_all_pois
+        ) as mocked_topology_all_pois:
+            response = self.client.get(trek.get_detail_url())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(mocked_topology_all_pois.call_count, 1)
+        self.assertEqual(len(response.context["trek_pois"]), 2)
+        self.assertEqual(len(response.context["poi_letters"]), 2)
+        self.assertTrue(len(response.context["trek_poi_types"]) >= 1)
+
 
 class TrekCustomPublicViewTests(TrekkingManagerTest):
     @mock.patch("djappypod.backend.os.path.exists", create=True)

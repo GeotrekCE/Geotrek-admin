@@ -147,7 +147,11 @@
         <tr>
             <th>{% trans "POI types" %}</th>
             <td>
-                {% valuelist trek.poi_types %}
+                {% if trek_poi_types is not None %}
+                    {% valuelist trek_poi_types %}
+                {% else %}
+                    {% valuelist trek.poi_types %}
+                {% endif %}
             </td>
         </tr>
         <tr>

@@ -475,7 +475,9 @@ class Site(
         qs |= Q(target_id__in=topologies) & ~Q(
             target_type__in=not_topology_content_types
         )
-        return Intervention.objects.existing().filter(qs).distinct("pk")
+        return Intervention.optimize_queryset(
+            Intervention.objects.existing().filter(qs).distinct("pk")
+        )
 
     def _prepare_clone_or_new(self):
         if not self.pk:
@@ -738,7 +740,9 @@ class Course(
         qs |= Q(target_id__in=topologies) & ~Q(
             target_type__in=not_topology_content_types
         )
-        return Intervention.objects.existing().filter(qs).distinct("pk")
+        return Intervention.optimize_queryset(
+            Intervention.objects.existing().filter(qs).distinct("pk")
+        )
 
     @property
     def parent_sites_display(self):
