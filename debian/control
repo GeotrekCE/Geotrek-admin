@@ -29,7 +29,7 @@ Depends:
  libcairo2,
  libpango-1.0-0,
  libpangocairo-1.0-0,
- libharfbuzz-subset0,
+ libharfbuzz-subset0 | libharfbuzz0b,
  libmagic1 | libmagic1t64,
  libvips42 | libvips42t64,
  memcached,
