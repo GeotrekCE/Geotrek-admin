@@ -10,6 +10,10 @@ CHANGELOG
 * Fix import of XLSX and ODS files from the import page
 * Fix import of zipped shapefiles whose ``.shp`` file is not named like the archive
 
+**Improvements**
+
+* Add alerts administration for portals diffusion
+
 
 2.128.0         (2026-12-01)
 ----------------------------
@@ -50,10 +54,6 @@ CHANGELOG
 
 2.127.2         (2026-11-19)
 ----------------------------
-
-**Improvements**
-
-* Add alerts administration for portals alerts
 
 
 2.127.1         (2026-11-18)
