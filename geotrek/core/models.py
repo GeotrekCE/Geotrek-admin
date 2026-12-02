@@ -613,12 +613,17 @@ class Topology(
         single_input = isinstance(queryset, QuerySet)
 
         if single_input:
-            topology_pks = [str(pk) for pk in queryset.values_list("pk", flat=True)]
+            topology_pks = [
+                str(pk)
+                for pk in queryset.filter(coupled=True).values_list("pk", flat=True)
+            ]
         else:
+            if not getattr(queryset, "coupled", True):
+                return all_objects.none()
             topology_pks = [str(queryset.pk)]
 
         if len(topology_pks) == 0:
-            return all_objects.filter(pk__in=[])
+            return all_objects.none()
 
         sql = """
         WITH topologies AS (SELECT id FROM {topology_table} WHERE id IN ({topology_list})),
@@ -652,6 +657,9 @@ class Topology(
         cursor.execute(sql)
         result = cursor.fetchall()
         pk_list = uniquify([row[0] for row in result])
+
+        if not pk_list:
+            return all_objects.none()
 
         # Return a QuerySet and preserve pk list order
         # http://stackoverflow.com/a/1310188/141895

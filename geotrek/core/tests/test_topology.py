@@ -990,6 +990,13 @@ class TopologyOverlappingTest(TestCase):
         overlaps = Topology.overlapping(Trek.objects.all())
         self.assertEqual(list(overlaps), [])
 
+    def test_overlapping_short_circuits_for_uncoupled_topology(self):
+        uncoupled = TopologyFactory.create(paths=[], geom="LINESTRING(0 0, 10 10)")
+        self.assertFalse(uncoupled.coupled)
+        with self.assertNumQueries(0):
+            overlaps = list(Topology.overlapping(uncoupled))
+        self.assertEqual(overlaps, [])
+
 
 class PointTopologyPathNetworkCoupling(TestCase):
     """Test the automatic coupling/decoupling behavior of point topologies."""
