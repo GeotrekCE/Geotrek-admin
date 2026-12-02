@@ -1,50 +1,74 @@
 {% load i18n %}
 
-<button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#collapse-$celery_id">
-  {%trans "Display report" %}
-</button>
+<div class="parser-report">
+    <button type="button"
+            class="btn btn-sm btn-outline-secondary parser-report-toggle"
+            data-toggle="collapse"
+            data-target="#collapse-$celery_id"
+            aria-expanded="false"
+            aria-controls="collapse-$celery_id">
+        <i class="bi bi-file-earmark-text mr-1"></i>
+        {% trans "Display report" %}
+        <i class="bi bi-chevron-down ml-1 parser-report-chevron"></i>
+    </button>
 
-<div id="collapse-$celery_id" class="collapse">	
-	<div class="nb-success">
-	{% blocktrans count n=nb_success %}{{ n }}/{{ nb_lines }} line imported.{% plural %}{{ n }}/{{ nb_lines }} lines imported.{% endblocktrans %}
-	</div>
+    <div id="collapse-$celery_id" class="collapse">
+        <div class="parser-report-body mt-2">
+            <div class="parser-report-stats">
+                <div class="nb-success parser-stat parser-stat-imported">
+                    <i class="bi bi-check2-circle"></i>
+                    <span>{% blocktrans count n=nb_success %}{{ n }}/{{ nb_lines }} line imported.{% plural %}{{ n }}/{{ nb_lines }} lines imported.{% endblocktrans %}</span>
+                </div>
 
-	{% if nb_created %}
-		<div class="nb-created">
-		{% blocktrans count n=nb_created %}{{ n }} record created.{% plural %}{{ n }} records created.{% endblocktrans %}
-		</div>
-	{% endif %}
+                {% if nb_created %}
+                    <div class="nb-created parser-stat parser-stat-created">
+                        <i class="bi bi-plus-circle"></i>
+                        <span>{% blocktrans count n=nb_created %}{{ n }} record created.{% plural %}{{ n }} records created.{% endblocktrans %}</span>
+                    </div>
+                {% endif %}
 
-	{% if nb_updated %}
-		<div class="nb-updated">
-		{% blocktrans count n=nb_updated %}{{ n }} record updated.{% plural %}{{ n }} records updated.{% endblocktrans %}
-		</div>
-	{% endif %}
+                {% if nb_updated %}
+                    <div class="nb-updated parser-stat parser-stat-updated">
+                        <i class="bi bi-pencil-square"></i>
+                        <span>{% blocktrans count n=nb_updated %}{{ n }} record updated.{% plural %}{{ n }} records updated.{% endblocktrans %}</span>
+                    </div>
+                {% endif %}
 
-	{% if not nb_deleted == None %}
-		<div class="nb-deleted">
-		{% blocktrans count n=nb_deleted %}{{ n }} record deleted.{% plural %}{{ n }} records deleted.{% endblocktrans %}
-		</div>
-	{% endif %}
+                {% if not nb_deleted == None %}
+                    <div class="nb-deleted parser-stat parser-stat-deleted">
+                        <i class="bi bi-trash"></i>
+                        <span>{% blocktrans count n=nb_deleted %}{{ n }} record deleted.{% plural %}{{ n }} records deleted.{% endblocktrans %}</span>
+                    </div>
+                {% endif %}
 
-	{% if nb_unmodified %}
-		<div class="nb-unmodified">
-		{% blocktrans count n=nb_unmodified %}{{ n }} record unmodified.{% plural %}{{ n }} records unmodified.{% endblocktrans %}
-		</div>
-	{% endif %}
+                {% if nb_unmodified %}
+                    <div class="nb-unmodified parser-stat parser-stat-unmodified">
+                        <i class="bi bi-dash-circle"></i>
+                        <span>{% blocktrans count n=nb_unmodified %}{{ n }} record unmodified.{% plural %}{{ n }} records unmodified.{% endblocktrans %}</span>
+                    </div>
+                {% endif %}
+            </div>
 
-	{% if warnings %}
-		<div class="warnings">
-		{% blocktrans count n=warnings|length %}{{ n }} warning:{% plural %}{{ n }} warnings:{% endblocktrans %}
-		
-		<ul>
-		{% for id, msgs in warnings.items %}
-			<li><div># {{ id }}:</div>
-			{% for msg in msgs %}
-				<div>- {{ msg|safe }},</div></li>
-			{% endfor %}
-		{% endfor %}
-		</ul>
-		</div>
-	{% endif %}
+            {% if warnings %}
+                <div class="warnings parser-report-warnings mt-3">
+                    <div class="parser-warnings-header">
+                        <i class="bi bi-exclamation-triangle-fill mr-1"></i>
+                        <strong>{% blocktrans count n=warnings|length %}{{ n }} warning:{% plural %}{{ n }} warnings:{% endblocktrans %}</strong>
+                    </div>
+                    <ul class="parser-warnings-list">
+                        {% for id, msgs in warnings.items %}
+                            <li>
+                                <span class="badge badge-warning parser-warning-id"># {{ id }}</span>
+                                <div class="parser-warning-messages">
+                                    {% for msg in msgs %}
+                                        <div>{{ msg|safe }}</div>
+                                    {% endfor %}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
 </div>

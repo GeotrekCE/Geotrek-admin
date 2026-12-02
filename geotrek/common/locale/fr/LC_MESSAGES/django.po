@@ -608,6 +608,27 @@ msgstr "Détails"
 msgid "You are not allowed to see HD views."
 msgstr "Vous n'êtes pas autorisé à voir les vues HD."
 
+msgid "By file"
+msgstr "Par fichier"
+
+msgid "By network"
+msgstr "Par réseau"
+
+msgid "Import progress"
+msgstr "Progression des imports"
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "In progress"
+msgstr "En cours"
+
+msgid "Completed"
+msgstr "Terminé"
+
+msgid "Failed"
+msgstr "Échec"
+
 msgid "Decoding error. Please check encoding and use only ASCII in file names."
 msgstr "Erreur de décodage. Merci de vérifier l'encodage et d'utiliser l'ASCII (sans accents) pour les noms de fichier."
 

@@ -352,11 +352,12 @@ class ImportDatasetForm(forms.Form):
             Div(
                 Div(
                     "parser",
+                    css_class="import-form-fields",
                 ),
                 FormActions(
-                    Submit("import-web", _("Import"), css_class="button white")
+                    Submit("import-web", _("Import"), css_class="btn btn-primary")
                 ),
-                css_class="file-attachment-form",
+                css_class="import-form",
             )
         )
 
@@ -378,11 +379,12 @@ class ImportSuricateForm(forms.Form):
             Div(
                 Div(
                     "parser",
+                    css_class="import-form-fields",
                 ),
                 FormActions(
-                    Submit("import-suricate", _("Import"), css_class="button white")
+                    Submit("import-suricate", _("Import"), css_class="btn btn-primary")
                 ),
-                css_class="file-attachment-form",
+                css_class="import-form",
             )
         )
 
@@ -420,11 +422,12 @@ class ImportDatasetFormWithFile(ImportDatasetForm):
                     "parser",
                     "file",
                     "encoding",
+                    css_class="import-form-fields",
                 ),
                 FormActions(
-                    Submit("upload-file", _("Import"), css_class="button white")
+                    Submit("upload-file", _("Import"), css_class="btn btn-primary")
                 ),
-                css_class="file-attachment-form",
+                css_class="import-form",
             )
         )
 

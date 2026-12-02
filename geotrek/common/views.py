@@ -264,6 +264,24 @@ class ImportDatasetView(LoginRequiredMixin, FormView):
             context["form_without_file"] = form_without_file
         if settings.SURICATE_WORKFLOW_ENABLED:
             context["form_suricate"] = form_suricate
+
+        if self.request.method == "POST":
+            if "import-web" in self.request.POST and choices_url:
+                context["active_tab"] = "network"
+            elif (
+                "import-suricate" in self.request.POST
+                and settings.SURICATE_WORKFLOW_ENABLED
+            ):
+                context["active_tab"] = "suricate"
+            elif choices:
+                context["active_tab"] = "file"
+        if "active_tab" not in context:
+            if choices:
+                context["active_tab"] = "file"
+            elif choices_url:
+                context["active_tab"] = "network"
+            elif settings.SURICATE_WORKFLOW_ENABLED:
+                context["active_tab"] = "suricate"
         return context
 
     def form_valid(self, form):

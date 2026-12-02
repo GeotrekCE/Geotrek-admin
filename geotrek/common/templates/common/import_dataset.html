@@ -6,48 +6,157 @@
     <link rel="stylesheet" href="{% static "common/css/import.css" %}"/>
 {% endblock extrahead %}
 
+{% block body_classes %}import-page{% endblock %}
+
 {% block toolbar %}
 {% endblock toolbar %}
 
 {% block mainpanel %}
-    <div id="import-forms" class="col-12 col-md-6 offset-md-3">
+    <div id="import-forms" class="col-12 col-lg-8 offset-lg-2 col-xl-6 offset-xl-3 py-4">
         {% block mainform %}
-            {% if form %}
-                {% crispy form form.helper %}
-            {% endif %}
-            {% if encoding_error %}
-                <p style="color: red;">
-                    {% trans "Decoding error. Please check encoding and use only ASCII in file names." %}
-                </p>
-            {% endif %}
-            {% if form_without_file %}
-                {% crispy form_without_file form_without_file.helper %}
-            {% endif %}
-            {% if form_suricate %}
-                {% crispy form_suricate form_suricate.helper %}
-            {% endif %}
-            {% if not form and not form_without_file and not form_suricate %}
-                <p>{% trans "No parser available." %}</p>
-            {% endif %}
+            <div class="card import-card shadow-sm">
+                {% if form or form_without_file or form_suricate %}
+                    <div class="card-header import-card-header">
+                        <h5 class="import-card-title mb-3">
+                            <i class="bi bi-cloud-upload mr-2"></i>{% trans "Import" %}
+                        </h5>
+                        <ul class="nav nav-tabs card-header-tabs" id="import-tabs" role="tablist">
+                            {% if form %}
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {% if active_tab == 'file' %}active{% endif %}"
+                                       id="tab-import-file"
+                                       data-toggle="tab"
+                                       href="#pane-import-file"
+                                       role="tab"
+                                       aria-controls="pane-import-file"
+                                       aria-selected="{% if active_tab == 'file' %}true{% else %}false{% endif %}">
+                                        <i class="bi bi-file-earmark-arrow-up mr-1"></i>
+                                        {% trans "By file" %}
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if form_without_file %}
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {% if active_tab == 'network' %}active{% endif %}"
+                                       id="tab-import-network"
+                                       data-toggle="tab"
+                                       href="#pane-import-network"
+                                       role="tab"
+                                       aria-controls="pane-import-network"
+                                       aria-selected="{% if active_tab == 'network' %}true{% else %}false{% endif %}">
+                                        <i class="bi bi-globe mr-1"></i>
+                                        {% trans "By network" %}
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if form_suricate %}
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {% if active_tab == 'suricate' %}active{% endif %}"
+                                       id="tab-import-suricate"
+                                       data-toggle="tab"
+                                       href="#pane-import-suricate"
+                                       role="tab"
+                                       aria-controls="pane-import-suricate"
+                                       aria-selected="{% if active_tab == 'suricate' %}true{% else %}false{% endif %}">
+                                        <i class="bi bi-broadcast mr-1"></i>
+                                        {% trans "Suricate" %}
+                                    </a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content" id="import-tabs-content">
+                            {% if form %}
+                                <div class="tab-pane fade {% if active_tab == 'file' %}show active{% endif %}"
+                                     id="pane-import-file"
+                                     role="tabpanel"
+                                     aria-labelledby="tab-import-file">
+                                    {% if encoding_error %}
+                                        <div class="alert alert-danger d-flex align-items-center" role="alert">
+                                            <i class="bi bi-exclamation-triangle-fill mr-2 flex-shrink-0"></i>
+                                            <span>{% trans "Decoding error. Please check encoding and use only ASCII in file names." %}</span>
+                                        </div>
+                                    {% endif %}
+                                    {% crispy form form.helper %}
+                                </div>
+                            {% endif %}
+                            {% if form_without_file %}
+                                <div class="tab-pane fade {% if active_tab == 'network' %}show active{% endif %}"
+                                     id="pane-import-network"
+                                     role="tabpanel"
+                                     aria-labelledby="tab-import-network">
+                                    {% crispy form_without_file form_without_file.helper %}
+                                </div>
+                            {% endif %}
+                            {% if form_suricate %}
+                                <div class="tab-pane fade {% if active_tab == 'suricate' %}show active{% endif %}"
+                                     id="pane-import-suricate"
+                                     role="tabpanel"
+                                     aria-labelledby="tab-import-suricate">
+                                    {% crispy form_suricate form_suricate.helper %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="card-body text-center text-muted py-5">
+                        <i class="bi bi-inbox import-empty-icon d-block mb-2"></i>
+                        <p class="mb-0">{% trans "No parser available." %}</p>
+                    </div>
+                {% endif %}
+            </div>
         {% endblock mainform %}
-        <div id="progress-bars" class="col-12">
-        </div>
+
+        <section id="progress-section" class="mt-3 d-none">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="import-section-title mb-0">
+                    <i class="bi bi-activity mr-1"></i>
+                    {% trans "Import progress" %}
+                </h6>
+                <span id="progress-count" class="badge badge-pill badge-light border">0</span>
+            </div>
+            <div id="progress-bars"
+                 data-url="{% url 'common:import_update_json' %}"
+                 data-label-pending="{% trans 'Pending' %}"
+                 data-label-progress="{% trans 'In progress' %}"
+                 data-label-success="{% trans 'Completed' %}"
+                 data-label-failure="{% trans 'Failed' %}">
+            </div>
+        </section>
     </div>
 
     <script id="import-template" type="text/template">
-        <div id="progress-tpl">
-            <div class="description">
-                <span class="parser"></span>
-                <span class="filename"></span>
-            </div>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-            <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                <span class="message"></span>
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
+        <div class="card import-task-card mb-3">
+            <div class="card-body">
+                <div class="import-task-header d-flex align-items-start justify-content-between mb-2">
+                    <div class="import-task-info d-flex align-items-center min-w-0 mr-3">
+                        <span class="import-status-icon mr-2 flex-shrink-0" aria-hidden="true"></span>
+                        <div class="min-w-0">
+                            <div class="parser font-weight-bold text-truncate"></div>
+                            <div class="filename small text-muted text-truncate"></div>
+                        </div>
+                    </div>
+                    <div class="import-task-meta d-flex align-items-center flex-shrink-0">
+                        <span class="import-status-badge badge mr-2"></span>
+                        <span class="import-percent font-weight-bold">0%</span>
+                    </div>
+                </div>
+                <div class="progress import-progress">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated"
+                         role="progressbar"
+                         style="width: 0%"
+                         aria-valuenow="0"
+                         aria-valuemin="0"
+                         aria-valuemax="100"></div>
+                </div>
+                <div class="import-task-report mt-3" style="display: none;"></div>
+                <div class="alert alert-danger import-task-error mt-3 mb-0" role="alert" style="display: none;">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-exclamation-octagon-fill mr-2 mt-1 flex-shrink-0"></i>
+                        <div class="message"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </script>
