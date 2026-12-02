@@ -1,6 +1,7 @@
 import os
 
 from django.conf import settings
+from django.contrib.gis.measure import Distance
 from django.db import models
 from django.db.models.enums import TextChoices
 from django.db.models.signals import pre_delete
@@ -239,11 +240,14 @@ class Infrastructure(BaseInfrastructure, GeotrekMapEntityMixin):
         if topology.coupled:
             qs = cls.overlapping(topology, all_objects=queryset)
         else:
-            area = topology.geom.buffer(
-                settings.TREK_INFRASTRUCTURE_INTERSECTION_MARGIN
-            )
             qs = queryset_or_all_objects(queryset, cls)
-            qs = qs.filter(geom__intersects=area)
+            if not topology.geom:
+                return qs.none()
+            margin = settings.TREK_INFRASTRUCTURE_INTERSECTION_MARGIN
+            if margin:
+                qs = qs.filter(geom__dwithin=(topology.geom, Distance(m=margin)))
+            else:
+                qs = qs.filter(geom__intersects=topology.geom)
         return qs
 
     @classmethod

@@ -6,7 +6,8 @@ from colorfield.fields import ColorField
 from django.conf import settings
 from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis.db import models
-from django.contrib.gis.db.models.functions import LineLocatePoint, Transform
+from django.contrib.gis.db.models.functions import LineLocatePoint
+from django.contrib.gis.measure import Distance
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db.models import F
@@ -538,9 +539,14 @@ class Trek(
         if topology.coupled:
             qs = cls.overlapping(topology, all_objects=queryset)
         else:
-            area = topology.geom.buffer(settings.TREK_POI_INTERSECTION_MARGIN)
             qs = queryset_or_all_objects(queryset, cls)
-            qs = qs.filter(geom__intersects=area)
+            if not topology.geom:
+                return qs.none()
+            margin = settings.TREK_POI_INTERSECTION_MARGIN
+            if margin:
+                qs = qs.filter(geom__dwithin=(topology.geom, Distance(m=margin)))
+            else:
+                qs = qs.filter(geom__intersects=topology.geom)
 
         # This prevents auto-intersection for treks
         if cls is topology.__class__:
@@ -964,28 +970,39 @@ class POI(
         if topology.coupled:
             qs = cls.overlapping(topology, all_objects=queryset)
         else:
-            object_geom = topology.geom.transform(settings.SRID, clone=True).buffer(
-                settings.TREK_POI_INTERSECTION_MARGIN
-            )
             qs = queryset_or_all_objects(queryset, cls)
-            qs = qs.filter(geom__intersects=object_geom)
-            if topology.geom.geom_type == "LineString":
-                qs = qs.annotate(
-                    locate=LineLocatePoint(
-                        Transform(topology.geom, settings.SRID),
-                        Transform(F("geom"), settings.SRID),
-                    )
-                )
+            if not topology.geom:
+                return qs.none()
+            geom = (
+                topology.geom
+                if topology.geom.srid == settings.SRID
+                else topology.geom.transform(settings.SRID, clone=True)
+            )
+            margin = settings.TREK_POI_INTERSECTION_MARGIN
+            if margin:
+                qs = qs.filter(geom__dwithin=(geom, Distance(m=margin)))
+            else:
+                qs = qs.filter(geom__intersects=geom)
+            if geom.geom_type == "LineString":
+                qs = qs.annotate(locate=LineLocatePoint(geom, F("geom")))
                 qs = qs.order_by("locate")
 
         return qs.select_related("type")
 
     @classmethod
     def outdoor_all_pois(cls, obj):
-        object_geom = obj.geom.transform(settings.SRID, clone=True).buffer(
-            settings.OUTDOOR_INTERSECTION_MARGIN
+        if not obj.geom:
+            return cls.objects.none()
+        geom = (
+            obj.geom
+            if obj.geom.srid == settings.SRID
+            else obj.geom.transform(settings.SRID, clone=True)
         )
-        qs = cls.objects.existing().filter(geom__intersects=object_geom)
+        margin = settings.OUTDOOR_INTERSECTION_MARGIN
+        if margin:
+            qs = cls.objects.existing().filter(geom__dwithin=(geom, Distance(m=margin)))
+        else:
+            qs = cls.objects.existing().filter(geom__intersects=geom)
         qs = qs.order_by("pk")
         return qs
 
@@ -1148,9 +1165,14 @@ class Service(StructureRelated, GeotrekMapEntityMixin, ExternalSourceMixin, Topo
         if topology.coupled:
             qs = cls.overlapping(topology, all_objects=queryset)
         else:
-            area = topology.geom.buffer(settings.TREK_POI_INTERSECTION_MARGIN)
             qs = queryset_or_all_objects(queryset, cls)
-            qs = qs.filter(geom__intersects=area)
+            if not topology.geom:
+                return qs.none()
+            margin = settings.TREK_POI_INTERSECTION_MARGIN
+            if margin:
+                qs = qs.filter(geom__dwithin=(topology.geom, Distance(m=margin)))
+            else:
+                qs = qs.filter(geom__intersects=topology.geom)
         if isinstance(topology, Trek):
             qs = qs.filter(type__practices=topology.practice)
         return qs.select_related("type")
