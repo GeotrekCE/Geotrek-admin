@@ -9,6 +9,7 @@ CHANGELOG
 
 * Fix import of XLSX and ODS files from the import page
 * Fix import of zipped shapefiles whose ``.shp`` file is not named like the archive
+* Remove default start date in vigilance period model
 
 
 2.128.0         (2026-12-01)
