@@ -362,6 +362,25 @@ class Intervention(
         else:
             if not obj.geom:
                 return Intervention.objects.none()
+            candidate_topology_ids = set(
+                Intervention.objects.existing()
+                .exclude(target_type__in=non_topology_content_types)
+                .exclude(target_id__isnull=True)
+                .values_list("target_id", flat=True)
+            )
+            blade_intervention_ids = (
+                Intervention.objects.existing()
+                .filter(target_type=blade_content_type)
+                .exclude(target_id__isnull=True)
+                .values_list("target_id", flat=True)
+            )
+            candidate_topology_ids.update(
+                Blade.objects.filter(id__in=blade_intervention_ids).values_list(
+                    "signage_id", flat=True
+                )
+            )
+            if not candidate_topology_ids:
+                return Intervention.objects.none()
             margin = settings.INTERVENTION_INTERSECTION_MARGIN
             if margin:
                 geom_filter = {"geom__dwithin": (obj.geom, Distance(m=margin))}
@@ -369,7 +388,7 @@ class Intervention(
                 geom_filter = {"geom__intersects": obj.geom}
             topologies = list(
                 Topology.objects.existing()
-                .filter(**geom_filter)
+                .filter(pk__in=candidate_topology_ids, **geom_filter)
                 .values_list("pk", flat=True)
             )
         if not topologies:

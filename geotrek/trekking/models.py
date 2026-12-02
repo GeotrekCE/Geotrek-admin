@@ -542,6 +542,7 @@ class Trek(
             qs = queryset_or_all_objects(queryset, cls)
             if not topology.geom:
                 return qs.none()
+            qs = qs.filter(kind=cls.KIND)
             margin = settings.TREK_POI_INTERSECTION_MARGIN
             if margin:
                 qs = qs.filter(geom__dwithin=(topology.geom, Distance(m=margin)))
@@ -973,6 +974,7 @@ class POI(
             qs = queryset_or_all_objects(queryset, cls)
             if not topology.geom:
                 return qs.none()
+            qs = qs.filter(kind=cls.KIND)
             geom = (
                 topology.geom
                 if topology.geom.srid == settings.SRID
@@ -998,11 +1000,12 @@ class POI(
             if obj.geom.srid == settings.SRID
             else obj.geom.transform(settings.SRID, clone=True)
         )
+        qs = cls.objects.existing().filter(kind=cls.KIND)
         margin = settings.OUTDOOR_INTERSECTION_MARGIN
         if margin:
-            qs = cls.objects.existing().filter(geom__dwithin=(geom, Distance(m=margin)))
+            qs = qs.filter(geom__dwithin=(geom, Distance(m=margin)))
         else:
-            qs = cls.objects.existing().filter(geom__intersects=geom)
+            qs = qs.filter(geom__intersects=geom)
         qs = qs.order_by("pk")
         return qs
 
@@ -1168,6 +1171,7 @@ class Service(StructureRelated, GeotrekMapEntityMixin, ExternalSourceMixin, Topo
             qs = queryset_or_all_objects(queryset, cls)
             if not topology.geom:
                 return qs.none()
+            qs = qs.filter(kind=cls.KIND)
             margin = settings.TREK_POI_INTERSECTION_MARGIN
             if margin:
                 qs = qs.filter(geom__dwithin=(topology.geom, Distance(m=margin)))

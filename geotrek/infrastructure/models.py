@@ -243,6 +243,7 @@ class Infrastructure(BaseInfrastructure, GeotrekMapEntityMixin):
             qs = queryset_or_all_objects(queryset, cls)
             if not topology.geom:
                 return qs.none()
+            qs = qs.filter(kind=cls.KIND)
             margin = settings.TREK_INFRASTRUCTURE_INTERSECTION_MARGIN
             if margin:
                 qs = qs.filter(geom__dwithin=(topology.geom, Distance(m=margin)))
