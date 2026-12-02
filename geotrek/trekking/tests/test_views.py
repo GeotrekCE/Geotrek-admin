@@ -650,6 +650,34 @@ class TrekCustomViewTests(TrekkingManagerTest):
         self.assertEqual(len(response.context["poi_letters"]), 2)
         self.assertTrue(len(response.context["trek_poi_types"]) >= 1)
 
+    def test_trek_detail_lazy_related_objects(self):
+        from geotrek.maintenance.models import Intervention
+
+        trek = TrekWithPOIsFactory.create()
+        with mock.patch.object(
+            Intervention, "get_interventions", wraps=Intervention.get_interventions
+        ) as mocked_interventions:
+            response = self.client.get(trek.get_detail_url())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(mocked_interventions.call_count, 0)
+        self.assertContains(
+            response,
+            f'data-related-objects-url="{trek.get_detail_url()}?fragment=related-objects"',
+        )
+
+        fragment_response = self.client.get(
+            f"{trek.get_detail_url()}?fragment=related-objects"
+        )
+        self.assertEqual(fragment_response.status_code, 200)
+        self.assertContains(fragment_response, "POIs")
+        self.assertNotContains(fragment_response, "<html")
+
+        self.client.logout()
+        anon_response = self.client.get(
+            f"{trek.get_detail_url()}?fragment=related-objects"
+        )
+        self.assertEqual(anon_response.status_code, 302)
+
 
 class TrekCustomPublicViewTests(TrekkingManagerTest):
     @mock.patch("djappypod.backend.os.path.exists", create=True)

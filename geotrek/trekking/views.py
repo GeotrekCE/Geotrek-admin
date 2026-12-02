@@ -205,6 +205,7 @@ def get_trek_export_pois(trek, pois=None):
 
 
 class TrekDetail(CompletenessMixin, MapEntityDetail):
+    lazy_related_objects = True
     queryset = (
         Trek.objects.existing()
         .select_related(
@@ -245,6 +246,8 @@ class TrekDetail(CompletenessMixin, MapEntityDetail):
 
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
+        if self.is_related_objects_fragment():
+            return context
         trek = self.object
         pois = list(trek.pois)
         published_pois = [poi for poi in pois if poi.published]
