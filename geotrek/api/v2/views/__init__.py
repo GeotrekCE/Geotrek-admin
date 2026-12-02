@@ -83,11 +83,10 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
     )
 if "geotrek.flatpages" in settings.INSTALLED_APPS:
     from .flatpages import (
-        BannerViewSet,  # noqa
+        AlertViewSet,  # noqa
         FlatPageViewSet,  # noqa
         MenuItemRetrieveView,  # noqa
         MenuItemTreeView,  # noqa
-        ModalWindowViewSet,  # noqa
     )
 if "geotrek.infrastructure" in settings.INSTALLED_APPS:
     from .infrastructure import (

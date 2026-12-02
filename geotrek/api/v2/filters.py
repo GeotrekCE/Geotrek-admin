@@ -1686,7 +1686,7 @@ class FlatPageFilter(BaseFilterBackend):
         ]
 
 
-class EditorialContentFilter(BaseFilterBackend):
+class AlertFilter(BaseFilterBackend):
     def filter_queryset(self, request, queryset, view):
         # Do not filter on detail view
         if "pk" not in view.kwargs:

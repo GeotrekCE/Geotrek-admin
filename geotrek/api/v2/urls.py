@@ -201,10 +201,7 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
     router.register("outdoor_course", api_views.CourseViewSet, basename="course")
 if "geotrek.flatpages" in settings.INSTALLED_APPS:
     router.register("flatpage", api_views.FlatPageViewSet, basename="flatpage")
-    router.register(
-        "modalwindow", api_views.ModalWindowViewSet, basename="modal-window"
-    )
-    router.register("banner", api_views.BannerViewSet, basename="banner")
+    router.register("alert", api_views.AlertViewSet, basename="modal-window")
 if "geotrek.signage" in settings.INSTALLED_APPS:
     router.register("signage", api_views.SignageViewSet, basename="signage")
     router.register(

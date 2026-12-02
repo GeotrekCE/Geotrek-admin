@@ -8,7 +8,7 @@ from modeltranslation.utils import build_localized_fieldname
 from treebeard.forms import MoveNodeForm
 
 from geotrek.common.models import Attachment, FileType
-from geotrek.flatpages.models import Banner, FlatPage, MenuItem, ModalWindow
+from geotrek.flatpages.models import Alert, FlatPage, MenuItem
 from geotrek.flatpages.widgets import FlatPageTinyMCE
 
 
@@ -157,19 +157,22 @@ class MenuItemForm(MoveNodeForm):
                 )
 
 
-class UniquePublicationPerPortalFormMixin:
-    """Ensures that only one object of the form's model is published per portal (and per language
+class AlertForm(forms.ModelForm):
+    """Ensures that only one object of the form's model is published per portal, per type (and per language
     if PUBLISHED_BY_LANG is enabled). Objects without portal are considered as a distinct group.
-
-    Forms using this mixin must define `conflict_error_message`, a translatable string containing
-    the `%(conflicts)s` placeholder, which is replaced by the list of conflicting objects.
     """
 
-    conflict_error_message = None
-    content_error_message = None
+    conflict_error_message = _(
+        "Each platform (rando, widget, mobile instance) can only have one alert per object type. The following alerts are already published on the selected platforms: %(conflicts)s"
+    )
+    content_error_message = _(
+        "The alert is published in language '%(lang)s' but no content is given in this language."
+    )
 
-    def check_portals_conflicts(self, own_portals, published_field):
-        conflicts = self._meta.model.objects.filter(**{published_field: True})
+    def check_portals_conflicts(self, own_portals, own_type, published_field):
+        conflicts = self._meta.model.objects.filter(
+            **{published_field: True, "type": own_type}
+        )
         if own_portals:
             conflicts = conflicts.filter(portals__in=own_portals)
         else:
@@ -204,40 +207,19 @@ class UniquePublicationPerPortalFormMixin:
     def clean(self):
         cleaned_data = super().clean()
         portals = cleaned_data.get("portals")
+        type = cleaned_data.get("type")
 
         if settings.PUBLISHED_BY_LANG:
             for lang in settings.MODELTRANSLATION_LANGUAGES:
                 field = build_localized_fieldname("published", lang)
                 if cleaned_data.get(field):
-                    self.check_portals_conflicts(portals, field)
+                    self.check_portals_conflicts(portals, type, field)
                     self.check_content_by_language(cleaned_data, field, lang)
         elif cleaned_data.get("published"):
-            self.check_portals_conflicts(portals, "published")
+            self.check_portals_conflicts(portals, type, "published")
 
         return cleaned_data
 
-
-class ModalWindowForm(UniquePublicationPerPortalFormMixin, forms.ModelForm):
-    conflict_error_message = _(
-        "Each platform (rando, widget, mobile instance) can only have one modal window. The following modal windows are already published on the selected platforms: %(conflicts)s"
-    )
-    content_error_message = _(
-        "The modal window is published in language '%(lang)s' but no content is given in this language."
-    )
-
     class Meta:
-        model = ModalWindow
-        fields = ("name", "portals", "published", "content")
-
-
-class BannerForm(UniquePublicationPerPortalFormMixin, forms.ModelForm):
-    conflict_error_message = _(
-        "Each platform (rando, widget, mobile instance) can only have one banner. The following banners are already published on the selected platforms: %(conflicts)s"
-    )
-    content_error_message = _(
-        "The banner is published in language '%(lang)s' but no content is given in this language."
-    )
-
-    class Meta:
-        model = Banner
-        fields = ("name", "portals", "published", "content")
+        model = Alert
+        fields = ("name", "type", "portals", "published", "content")

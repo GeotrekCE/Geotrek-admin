@@ -49,25 +49,13 @@ class MenuItemFactory(factory.django.DjangoModelFactory):
         return obj
 
 
-class ModalWindowFactory(factory.django.DjangoModelFactory):
+class AlertFactory(factory.django.DjangoModelFactory):
     class Meta:
-        model = flatpages_models.ModalWindow
+        model = flatpages_models.Alert
 
-    name = factory.Sequence(lambda n: f"Modal window {n}")
+    name = factory.Sequence(lambda n: f"Alert {n}")
     content = factory.Sequence(lambda n: f"<p>Content {n}</p>")
-
-    @factory.post_generation
-    def portals(obj, create, extracted=None, **kwargs):
-        if create and extracted:
-            obj.portals.set(extracted)
-
-
-class BannerFactory(factory.django.DjangoModelFactory):
-    class Meta:
-        model = flatpages_models.Banner
-
-    name = factory.Sequence(lambda n: f"Banner {n}")
-    content = factory.Sequence(lambda n: f"Content {n}")
+    type = "modal"
 
     @factory.post_generation
     def portals(obj, create, extracted=None, **kwargs):

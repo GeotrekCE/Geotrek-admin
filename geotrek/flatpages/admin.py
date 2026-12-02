@@ -8,10 +8,9 @@ from treebeard.forms import movenodeform_factory
 
 from geotrek.flatpages import models as flatpages_models
 from geotrek.flatpages.forms import (
-    BannerForm,
+    AlertForm,
     FlatPageForm,
     MenuItemForm,
-    ModalWindowForm,
 )
 
 if "modeltranslation" in settings.INSTALLED_APPS:
@@ -167,14 +166,16 @@ if settings.FLATPAGES_ENABLED:
     admin.site.register(flatpages_models.MenuItem, MenuItemAdmin)
 
 
-class ModalWindowAdmin(TabbedTranslationAdmin):
+class AlertAdmin(TabbedTranslationAdmin):
     list_display = (
         "name",
+        "type",
         "portals_for_display",
         "published",
     )
     list_filter = (
         "published",
+        "type",
         ("portals", admin.filters.RelatedOnlyFieldListFilter),
     )
     search_fields = ("name",)
@@ -183,10 +184,11 @@ class ModalWindowAdmin(TabbedTranslationAdmin):
         models.TextField: {"widget": TinyMCE},
     }
 
-    form = ModalWindowForm
+    form = AlertForm
 
     fields = (
         "name",
+        "type",
         "portals",
         "published",
         "content",
@@ -197,35 +199,4 @@ class ModalWindowAdmin(TabbedTranslationAdmin):
         return ", ".join([portal.name for portal in obj.portals.all()])
 
 
-class BannerAdmin(TabbedTranslationAdmin):
-    list_display = (
-        "name",
-        "portals_for_display",
-        "published",
-    )
-    list_filter = (
-        "published",
-        ("portals", admin.filters.RelatedOnlyFieldListFilter),
-    )
-    search_fields = ("name",)
-
-    formfield_overrides = {
-        models.TextField: {"widget": TinyMCE},
-    }
-
-    form = BannerForm
-
-    fields = (
-        "name",
-        "portals",
-        "published",
-        "content",
-    )
-
-    @admin.display(description=_("Portals"))
-    def portals_for_display(self, obj):
-        return ", ".join([portal.name for portal in obj.portals.all()])
-
-
-admin.site.register(flatpages_models.ModalWindow, ModalWindowAdmin)
-admin.site.register(flatpages_models.Banner, BannerAdmin)
+admin.site.register(flatpages_models.Alert, AlertAdmin)

@@ -8,13 +8,12 @@ from mapentity.tests.factories import SuperUserFactory
 from geotrek.common.models import Attachment, FileType
 from geotrek.common.tests.factories import TargetPortalFactory
 from geotrek.common.utils.testdata import get_dummy_uploaded_image
-from geotrek.flatpages.admin import BannerAdmin, ModalWindowAdmin
-from geotrek.flatpages.models import Banner, FlatPage, MenuItem, ModalWindow
+from geotrek.flatpages.admin import AlertAdmin
+from geotrek.flatpages.models import Alert, FlatPage, MenuItem
 from geotrek.flatpages.tests.factories import (
-    BannerFactory,
+    AlertFactory,
     FlatPageFactory,
     MenuItemFactory,
-    ModalWindowFactory,
 )
 
 
@@ -362,7 +361,7 @@ class MenuItemAdminFormViewsTestCase(TestCase):
         self.assertEqual(len(qs), 0)
 
 
-class ModalWindowAdminTest(TestCase):
+class AlertAdminTest(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.user = SuperUserFactory.create()
@@ -373,8 +372,9 @@ class ModalWindowAdminTest(TestCase):
 
     def test_creation(self):
         post_data = {
-            "name_fr": "Modal window fr",
-            "name_en": "Modal window en",
+            "name_fr": "Alert fr",
+            "name_en": "Alert en",
+            "type": "modal",
             "portals": [self.portal.id],
             "published_fr": True,
             "published_en": True,
@@ -382,49 +382,15 @@ class ModalWindowAdminTest(TestCase):
             "content_en": "<p>Content en</p>",
         }
 
-        self.client.post(reverse("admin:flatpages_modalwindow_add"), post_data)
-        self.assertEqual(ModalWindow.objects.get().name_en, "Modal window en")
+        self.client.post(reverse("admin:flatpages_alert_add"), post_data)
+        self.assertEqual(Alert.objects.get().name_en, "Alert en")
 
     def test_portals_display_as_list(self):
         portal1 = TargetPortalFactory(name="Portal1")
         portal2 = TargetPortalFactory(name="Portal2")
-        modal_window = ModalWindowFactory.create(portals=[portal1, portal2])
+        alert = AlertFactory.create(portals=[portal1, portal2])
 
-        admin = ModalWindowAdmin(ModalWindow, AdminSite())
-        portals = admin.portals_for_display(modal_window)
-
-        self.assertEqual(portals, "Portal1, Portal2")
-
-
-class BannerAdminTest(TestCase):
-    @classmethod
-    def setUpTestData(cls):
-        cls.user = SuperUserFactory.create()
-        cls.portal = TargetPortalFactory.create(name="portal")
-
-    def setUp(self):
-        self.client.force_login(self.user)
-
-    def test_creation(self):
-        post_data = {
-            "name_fr": "Banner fr",
-            "name_en": "Banner en",
-            "portals": [self.portal.id],
-            "published_fr": True,
-            "published_en": True,
-            "content_fr": "Content fr",
-            "content_en": "Content en",
-        }
-
-        self.client.post(reverse("admin:flatpages_banner_add"), post_data)
-        self.assertEqual(Banner.objects.get().name_en, "Banner en")
-
-    def test_portals_display_as_list(self):
-        portal1 = TargetPortalFactory(name="Portal1")
-        portal2 = TargetPortalFactory(name="Portal2")
-        banner = BannerFactory.create(portals=[portal1, portal2])
-
-        admin = BannerAdmin(Banner, AdminSite())
-        portals = admin.portals_for_display(banner)
+        admin = AlertAdmin(Alert, AdminSite())
+        portals = admin.portals_for_display(alert)
 
         self.assertEqual(portals, "Portal1, Portal2")

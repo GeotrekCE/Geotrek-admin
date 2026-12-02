@@ -24,21 +24,11 @@ class MenuItemTO(TranslationOptions):
 translator.register(flatpages_models.MenuItem, MenuItemTO)
 
 
-class ModalWindowTO(TranslationOptions):
+class AlertTO(TranslationOptions):
     fields = (
         "name",
         "content",
     ) + (("published",) if settings.PUBLISHED_BY_LANG else tuple())
 
 
-translator.register(flatpages_models.ModalWindow, ModalWindowTO)
-
-
-class BannerTO(TranslationOptions):
-    fields = (
-        "name",
-        "content",
-    ) + (("published",) if settings.PUBLISHED_BY_LANG else tuple())
-
-
-translator.register(flatpages_models.Banner, BannerTO)
+translator.register(flatpages_models.Alert, AlertTO)

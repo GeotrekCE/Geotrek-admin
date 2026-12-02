@@ -53,7 +53,7 @@ CHANGELOG
 
 **Improvements**
 
-* Add popup and banner administration for portals alerts
+* Add alerts administration for portals alerts
 
 
 2.127.1         (2026-11-18)

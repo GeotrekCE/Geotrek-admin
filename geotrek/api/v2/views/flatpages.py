@@ -123,33 +123,17 @@ class MenuItemTreeView(GenericAPIView):
         return result
 
 
-class ModalWindowViewSet(api_viewsets.GeotrekViewSet):
-    serializer_class = api_serializers.ModalWindowSerializer
+class AlertViewSet(api_viewsets.GeotrekViewSet):
+    serializer_class = api_serializers.AlertSerializer
     filter_backends = (
         GeotrekPublishedFilter,
-        api_filters.EditorialContentFilter,
+        api_filters.AlertFilter,
     )
 
     def get_queryset(self):
         with translation.override(self.request.GET.get("language"), deactivate=True):
             return (
-                flatpages_models.ModalWindow.objects.all()
-                .prefetch_related("portals")
-                .order_by("pk")
-            )
-
-
-class BannerViewSet(api_viewsets.GeotrekViewSet):
-    serializer_class = api_serializers.BannerSerializer
-    filter_backends = (
-        GeotrekPublishedFilter,
-        api_filters.EditorialContentFilter,
-    )
-
-    def get_queryset(self):
-        with translation.override(self.request.GET.get("language"), deactivate=True):
-            return (
-                flatpages_models.Banner.objects.all()
+                flatpages_models.Alert.objects.all()
                 .prefetch_related("portals")
                 .order_by("pk")
             )

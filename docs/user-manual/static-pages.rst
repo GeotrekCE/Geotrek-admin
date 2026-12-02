@@ -226,22 +226,23 @@ Comment procéder ?
 
 .. _popups-et-bannieres:
 
-Popups et bannières
-===================
+Alertes
+=======
 
-En complément des pages statiques et des menus, la section **Contenu éditorial** du site d'administration permet de gérer deux types de messages destinés à être mis en avant auprès des visiteurs d'un portail :
+En complément des pages statiques et des menus, la section **Contenu éditorial** du site d'administration permet de gérer des alertes destinés à être mis en avant auprès des visiteurs d'un portail. Ces alertes peuvent être de deux types :
 
-- les **popups** : une fenêtre affichée par-dessus le contenu du portail, à l'arrivée du visiteur (message d'accueil, alerte météo, fermeture temporaire d'un secteur, etc.) ;
+- les **fenêtres modales** : une fenêtre affichée par-dessus le contenu du portail, à l'arrivée du visiteur (message d'accueil, alerte météo, fermeture temporaire d'un secteur, etc.) ;
 - les **bannières** : un bandeau d'information court, affiché sur la page d'accueil du portail (annonce d'un événement, rappel réglementaire, etc.).
 
 Ces contenus sont exposés par l'API de Geotrek-admin, c'est au portail (Geotrek-rando, Geotrek-widget, Geotrek-mobile…) de les récupérer et de les afficher selon sa propre présentation.
 
-Créer une popup ou une bannière
--------------------------------
+Créer une alerte
+----------------
 
-Le formulaire de création/modification d'une popup ou d'une bannière contient les champs suivants :
+Le formulaire de création/modification d'une alerte contient les champs suivants :
 
 - **Nom \***
+- **Type \***
 - Portails
 - Publié
 - **Contenu \***
@@ -250,54 +251,55 @@ Les champs "Nom", "Publié" et "Contenu" peuvent recevoir une valeur différente
 
 *Nom*
 
-    Le nom de la popup ou de la bannière. Il permet de l'identifier dans la liste du site d'administration et est également transmis par l'API.
+    Le nom de l'alerte. Il permet de l'identifier dans la liste du site d'administration et est également transmis par l'API.
+
+*Type*
+
+    Le type de l'alerte. Elle peut être une fenêtre modale ou une bannière.
 
 *Portails*
 
-    Le ou les portails sur lesquels la popup ou la bannière doit être affichée. Ce champ est facultatif : son fonctionnement est détaillé dans la section `Popups, bannières et portails`_.
+    Le ou les portails sur lesquels l'alerte doit être affichée. Ce champ est facultatif : son fonctionnement est détaillé dans la section `Alertes et portails`_.
 
 *Publié*
 
-    Une popup ou une bannière n'est transmise par l'API que si elle est publiée. Si la publication par langue est activée (paramètre ``PUBLISHED_BY_LANG``), la publication se fait langue par langue.
+    Une alerte n'est transmise par l'API que si elle est publiée. Si la publication par langue est activée (paramètre ``PUBLISHED_BY_LANG``), la publication se fait langue par langue.
 
 *Contenu*
 
-    Le contenu du message. Pour les popups, le contenu est saisi avec un éditeur de texte riche permettant la mise en forme, l'ajout de liens et d'images. Pour les bannières, il s'agit d'un texte simple, une bannière ayant vocation à afficher un message court.
+    Le contenu du message. Il est saisi avec un éditeur de texte riche permettant la mise en forme, l'ajout de liens et d'images.
 
-Popups, bannières et portails
------------------------------
+Alertes et portails
+-------------------
 
-Un même Geotrek-admin peut alimenter plusieurs portails (plusieurs Geotrek-rando, des widgets, une application mobile…), déclarés dans la section *Portails cibles* (voir la configuration des portails dans :doc:`configuration-ttw`). Le champ *Portails* permet de choisir sur lequel ou lesquels de ces portails une popup ou une bannière doit apparaître.
+Un même Geotrek-admin peut alimenter plusieurs portails (plusieurs Geotrek-rando, des widgets, une application mobile…), déclarés dans la section *Portails cibles* (voir la configuration des portails dans :doc:`configuration-ttw`). Le champ *Portails* permet de choisir sur lequel ou lesquels de ces portails une alerte doit apparaître.
 
-**Une seule popup et une seule bannière publiée par portail**
+**Une seule fenêtre modale et une seule bannière publiée par portail**
 
-Un portail ne peut afficher qu'une seule popup et qu'une seule bannière à la fois. Geotrek-admin empêche donc d'enregistrer une popup (respectivement une bannière) publiée si une autre popup (respectivement bannière) est déjà publiée sur l'un des portails sélectionnés. Le formulaire affiche alors une erreur listant les éléments en conflit et les portails concernés.
+Un portail ne peut afficher qu'une seule fenêtre modale et qu'une seule bannière à la fois. Geotrek-admin empêche donc d'enregistrer une fenêtre modale (respectivement une bannière) publiée si une autre fenêtre modale (respectivement bannière) est déjà publiée sur l'un des portails sélectionnés. Le formulaire affiche alors une erreur listant les éléments en conflit et les portails concernés.
 
-Pour remplacer une popup par une autre sur un portail, il faut donc d'abord dépublier l'ancienne (ou la retirer de ce portail), puis publier la nouvelle.
+Pour remplacer une fenêtre modale par une autre sur un portail, il faut donc d'abord dépublier l'ancienne (ou la retirer de ce portail), puis publier la nouvelle.
 
-Si la publication par langue est activée (``PUBLISHED_BY_LANG``), cette contrainte s'applique **langue par langue** : il est possible d'avoir sur un même portail une popup publiée uniquement en français et une autre publiée uniquement en anglais, mais pas deux popups publiées en français.
+Si la publication par langue est activée (``PUBLISHED_BY_LANG``), cette contrainte s'applique **langue par langue** : il est possible d'avoir sur un même portail une fenêtre modale publiée uniquement en français et une autre publiée uniquement en anglais, mais pas deux fenêtre modale publiées en français.
 
-**Popups et bannières sans portail**
+**Alertes sans portail**
 
-Une popup ou une bannière qui n'est associée à **aucun portail** est considérée comme celle **par défaut** : elle est destinée aux plateformes de diffusion n'utilisant pas de portail. Les éléments sans portail forment un groupe à part entière : la même contrainte s'applique, il ne peut y avoir qu'une seule popup et une seule bannière publiées sans portail.
+Une alerte qui n'est associée à **aucun portail** est considérée comme celle **par défaut** : elle est destinée aux plateformes de diffusion n'utilisant pas de portail. Les éléments sans portail forment un groupe à part entière : la même contrainte s'applique, il ne peut y avoir qu'une seule fenêtre modale et une seule bannière publiées sans portail.
 
 .. important::
 
-   Une popup ou une bannière sans portail **n'est pas** un contenu « affiché sur tous les portails ». Elle n'est renvoyée que lorsque le portail ne précise pas d'identifiant de portail. Un portail configuré avec un identifiant de portail ne reçoit **que** les éléments explicitement associés à ce portail : il n'y a pas de repli automatique vers l'élément sans portail.
+   Une fenêtre modale ou une bannière sans portail **n'est pas** un contenu « affiché sur tous les portails ». Elle n'est renvoyée que lorsque le portail ne précise pas d'identifiant de portail. Un portail configuré avec un identifiant de portail ne reçoit **que** les éléments explicitement associés à ce portail : il n'y a pas de repli automatique vers l'élément sans portail.
 
    Pour afficher le même message sur plusieurs portails filtrés, il faut donc sélectionner explicitement chacun de ces portails dans le champ *Portails*.
 
 Accès via l'API
 ---------------
 
-Les popups et les bannières sont disponibles dans l'API v2 sur les points d'entrée suivants :
-
-- ``/api/v2/popup/``
-- ``/api/v2/banner/``
+Les alertes sont disponibles dans l'API v2 sur le points d'entrée suivant : ``/api/v2/alert/``
 
 Seuls les éléments publiés (dans la langue demandée via le paramètre ``language``, le cas échéant) sont renvoyés. Le paramètre ``portals`` permet de préciser un ou plusieurs identifiants de portail, séparés par des virgules :
 
-- ``/api/v2/popup/?portals=2`` renvoie la popup publiée associée au portail n°2 ;
-- ``/api/v2/popup/`` (sans paramètre ``portals``) renvoie la popup publiée qui n'est associée à aucun portail.
+- ``/api/v2/alert/?portals=2`` renvoie les alertes publiées associées au portail n°2 ;
+- ``/api/v2/alert/`` (sans paramètre ``portals``) renvoie les alertes publiée qui ne sont associées à aucun portail.
 
 Si plusieurs identifiants de portail sont fournis, l'API peut renvoyer plusieurs éléments (un par portail au maximum).
