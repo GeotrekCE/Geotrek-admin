@@ -32,6 +32,7 @@ class VigilanceAreaViewSet(api_viewsets.GeotrekGeometricViewset):
             .annotate(geom_transformed=Transform(F("geom"), settings.API_SRID))
             .select_related("vigilance_area_type")
             .prefetch_related("portals", "sources")
+            .defer("geom")
         )
         return qs
 

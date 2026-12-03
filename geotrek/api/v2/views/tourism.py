@@ -162,6 +162,7 @@ class TouristicEventPlaceViewSet(api_viewsets.GeotrekGeometricViewset):
             tourism_models.TouristicEventPlace.objects.prefetch_related(
                 "touristicevents"
             )
+            .defer("geom")
             .annotate(geom_transformed=Transform("geom", settings.API_SRID))
             .order_by("name")
         )
