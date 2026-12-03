@@ -1,8 +1,9 @@
-geotrek-admin (2.128.0+dev) UNRELEASED; urgency=medium
+geotrek-admin (2.128.1) RELEASED; urgency=medium
 
   * Merging improvements
+  * New package release
 
- -- Geotrek Team <support.geotrek@makina-corpus.com>  Tue, 01 Dec 2026 09:49:35 +0000
+ -- Geotrek Team <support.geotrek@makina-corpus.com>  Thu, 03 Dec 2026 14:41:20 +0000
 
 geotrek-admin (2.128.0) RELEASED; urgency=medium
 
