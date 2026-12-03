@@ -153,6 +153,7 @@ class HDViewPointViewSet(api_viewsets.GeotrekGeometricViewset):
         with translation.override(self.request.GET.get("language"), deactivate=True):
             return (
                 common_models.HDViewPoint.objects.prefetch_related("content_object")
+                .defer("geom")
                 .annotate(geom_transformed=Transform(F("geom"), settings.API_SRID))
                 .order_by("title")
             )  # Required for reliable pagination

@@ -3487,13 +3487,10 @@ class APIAccessAnonymousTestCase(BaseApiTest):
             params={"start_date": "2026-10-19", "end_date": "2026-10-21"}
         )
         self.assertEqual(response.json()["count"], 2)
+        results_ids = [result["id"] for result in response.json()["results"]]
         self.assertEqual(
-            response.json()["results"][0]["id"],
-            self.vigilance_area1.pk,
-        )
-        self.assertEqual(
-            response.json()["results"][1]["id"],
-            self.vigilance_area2.pk,
+            sorted(results_ids),
+            sorted([self.vigilance_area1.pk, self.vigilance_area2.pk]),
         )
 
     def test_vigilancearea_filter_invalid_period(self):
@@ -3517,9 +3514,10 @@ class APIAccessAnonymousTestCase(BaseApiTest):
             params={"start_date": "2027-01-20", "end_date": "2027-01-20"}
         )
         self.assertEqual(response.json()["count"], 2)
+        results_ids = [result["id"] for result in response.json()["results"]]
         self.assertEqual(
-            response.json()["results"][0]["id"],
-            self.vigilance_area1.pk,
+            sorted(results_ids),
+            sorted([self.vigilance_area1.pk, self.vigilance_area2.pk]),
         )
 
     def test_vigilancearea_detail(self):
