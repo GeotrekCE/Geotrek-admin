@@ -229,7 +229,7 @@ Comment procéder ?
 Alertes
 =======
 
-En complément des pages statiques et des menus, la section **Contenu éditorial** du site d'administration permet de gérer des alertes destinés à être mis en avant auprès des visiteurs d'un portail. Ces alertes peuvent être de deux types :
+En complément des pages statiques et des menus, la section **Contenu éditorial** du site d'administration permet de gérer des alertes destinées à être mises en avant auprès des visiteurs sur toutes les pages d'un portail. Ces alertes peuvent être de deux types :
 
 - les **fenêtres modales** : une fenêtre affichée par-dessus le contenu du portail, à l'arrivée du visiteur (message d'accueil, alerte météo, fermeture temporaire d'un secteur, etc.) ;
 - les **bannières** : un bandeau d'information court, affiché sur la page d'accueil du portail (annonce d'un événement, rappel réglementaire, etc.).
