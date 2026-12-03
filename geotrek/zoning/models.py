@@ -9,7 +9,6 @@ from django.core.exceptions import ValidationError
 from django.db.models import Index
 from django.db.models.functions import Now
 from django.utils.translation import gettext_lazy as _
-from django.views.generic.dates import timezone_today
 from mapentity.models import DuplicateMixin
 from treebeard.al_tree import AL_Node
 
@@ -310,7 +309,6 @@ class VigilancePeriod(DuplicateMixin, models.Model):
     )
     start_date = models.DateField(
         verbose_name=_("Start date"),
-        default=timezone_today,
         db_default=Now(),
         db_index=True,
     )
