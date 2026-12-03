@@ -207,16 +207,16 @@ class AlertForm(forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
         portals = cleaned_data.get("portals")
-        type = cleaned_data.get("type")
+        alert_type = cleaned_data.get("type")
 
         if settings.PUBLISHED_BY_LANG:
             for lang in settings.MODELTRANSLATION_LANGUAGES:
                 field = build_localized_fieldname("published", lang)
                 if cleaned_data.get(field):
-                    self.check_portals_conflicts(portals, type, field)
+                    self.check_portals_conflicts(portals, alert_type, field)
                     self.check_content_by_language(cleaned_data, field, lang)
         elif cleaned_data.get("published"):
-            self.check_portals_conflicts(portals, type, "published")
+            self.check_portals_conflicts(portals, alert_type, "published")
 
         return cleaned_data
 
