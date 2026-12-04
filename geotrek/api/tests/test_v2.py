@@ -5029,6 +5029,65 @@ class MenuItemTestCase(TestCase):
         self.assertEqual(menu_item_repr["parent"], None)
 
 
+class AlertTestCase(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.portal = common_factory.TargetPortalFactory.create()
+        cls.other_portal = common_factory.TargetPortalFactory.create()
+        cls.alert = flatpages_factory.AlertFactory.create(
+            portals=[cls.portal], published=True
+        )
+        cls.other_alert = flatpages_factory.AlertFactory.create(
+            portals=[cls.other_portal], published=True
+        )
+        cls.alert_without_portal = flatpages_factory.AlertFactory.create(published=True)
+
+    def test_list(self):
+        response = self.client.get("/api/v2/alert/")
+        self.assertEqual(response.status_code, 200)
+        json_response = response.json()
+        results = json_response.get("results")
+
+        self.assertEqual(
+            sorted(results[0].keys()), ["content", "date_update", "id", "name", "type"]
+        )
+
+    def test_detail(self):
+        response = self.client.get(f"/api/v2/alert/{self.alert.pk}/")
+        self.assertEqual(response.status_code, 200)
+        result = response.json()
+
+        self.assertEqual(
+            sorted(result.keys()), ["content", "date_update", "id", "name", "type"]
+        )
+
+    def test_filter_portals(self):
+        response = self.client.get("/api/v2/alert/", {"portals": self.portal.pk})
+        self.assertEqual(response.status_code, 200)
+        json_response = response.json()
+        self.assertEqual(json_response.get("count"), 1)
+        alert_content = json_response.get("results")[0]
+        self.assertEqual(alert_content["id"], self.alert.pk)
+
+    def test_filter_multiple_portals(self):
+        portals = [str(self.portal.pk), str(self.other_portal.pk)]
+        response = self.client.get("/api/v2/alert/", {"portals": ",".join(portals)})
+        self.assertEqual(response.status_code, 200)
+        json_response = response.json()
+        self.assertEqual(json_response.get("count"), 2)
+        alert_content = json_response.get("results")
+        self.assertEqual(alert_content[0]["id"], self.alert.pk)
+        self.assertEqual(alert_content[1]["id"], self.other_alert.pk)
+
+    def test_filter_without_portals(self):
+        response = self.client.get("/api/v2/alert/")
+        self.assertEqual(response.status_code, 200)
+        json_response = response.json()
+        self.assertEqual(json_response.get("count"), 1)
+        alert_content = json_response.get("results")[0]
+        self.assertEqual(alert_content["id"], self.alert_without_portal.pk)
+
+
 class ReportStatusTestCase(TestCase):
     @classmethod
     def setUpTestData(cls):

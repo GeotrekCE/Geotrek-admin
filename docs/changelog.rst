@@ -15,6 +15,10 @@ CHANGELOG
 * Fix import of zipped shapefiles whose ``.shp`` file is not named like the archive
 * Remove default start date in vigilance period model
 
+**Improvements**
+
+* Add alerts administration for portals diffusion
+
 
 2.128.0         (2026-12-01)
 ----------------------------

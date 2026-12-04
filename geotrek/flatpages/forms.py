@@ -8,7 +8,7 @@ from modeltranslation.utils import build_localized_fieldname
 from treebeard.forms import MoveNodeForm
 
 from geotrek.common.models import Attachment, FileType
-from geotrek.flatpages.models import FlatPage, MenuItem
+from geotrek.flatpages.models import Alert, FlatPage, MenuItem
 from geotrek.flatpages.widgets import FlatPageTinyMCE
 
 
@@ -155,3 +155,71 @@ class MenuItemForm(MoveNodeForm):
                 raise ValidationError(
                     {link_url_loc_fieldname: "This field is required."}
                 )
+
+
+class AlertForm(forms.ModelForm):
+    """Ensures that only one object of the form's model is published per portal, per type (and per language
+    if PUBLISHED_BY_LANG is enabled). Objects without portal are considered as a distinct group.
+    """
+
+    conflict_error_message = _(
+        "Each platform (rando, widget, mobile instance) can only have one modal and one banner. The following alerts are already published on the selected platforms: %(conflicts)s"
+    )
+    content_error_message = _(
+        "The alert is published in language '%(lang)s' but no content is given in this language."
+    )
+
+    def check_portals_conflicts(self, own_portals, own_type, published_field):
+        conflicts = self._meta.model.objects.filter(
+            **{published_field: True, "type": own_type}
+        )
+        if own_portals:
+            conflicts = conflicts.filter(portals__in=own_portals)
+        else:
+            conflicts = conflicts.filter(portals__isnull=True)
+        if self.instance.pk:
+            conflicts = conflicts.exclude(pk=self.instance.pk)
+        conflicts = conflicts.distinct()
+
+        if conflicts.exists():
+            lines = []
+            for obj in conflicts.prefetch_related("portals"):
+                portals_names = ", ".join(
+                    portal.name for portal in obj.portals.filter(pk__in=own_portals)
+                ) or _("no portal")
+                lines.append(f"{obj.name} ({portals_names})")
+            raise ValidationError(
+                self.conflict_error_message,
+                params={"conflicts": ", ".join(lines)},
+            )
+
+    def check_content_by_language(self, cleaned_data, published_field, language):
+        published = cleaned_data.get(published_field)
+        content_fieldname = build_localized_fieldname("content", language)
+        content = cleaned_data.get(content_fieldname)
+
+        if published and not content:
+            raise ValidationError(
+                self.content_error_message,
+                params={"lang": language},
+            )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        portals = cleaned_data.get("portals")
+        alert_type = cleaned_data.get("type")
+
+        if settings.PUBLISHED_BY_LANG:
+            for lang in settings.MODELTRANSLATION_LANGUAGES:
+                field = build_localized_fieldname("published", lang)
+                if cleaned_data.get(field):
+                    self.check_portals_conflicts(portals, alert_type, field)
+                    self.check_content_by_language(cleaned_data, field, lang)
+        elif cleaned_data.get("published"):
+            self.check_portals_conflicts(portals, alert_type, "published")
+
+        return cleaned_data
+
+    class Meta:
+        model = Alert
+        fields = ("name", "type", "portals", "published", "content")
