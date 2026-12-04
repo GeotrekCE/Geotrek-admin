@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 09:33+0000\n"
+"POT-Creation-Date: 2026-12-04 14:31+0000\n"
 "PO-Revision-Date: 2025-10-22 09:01+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Italian <https://weblate.makina-corpus.net/projects/geotrek-admin/flatpages/it/>\n"
@@ -40,7 +40,7 @@ msgid "Thumbnail"
 msgstr ""
 
 #, python-format
-msgid "Each platform (rando, widget, mobile instance) can only have one alert per object type. The following alerts are already published on the selected platforms: %(conflicts)s"
+msgid "Each platform (rando, widget, mobile instance) can only have one modal and one banner. The following alerts are already published on the selected platforms: %(conflicts)s"
 msgstr ""
 
 #, python-format
@@ -110,10 +110,13 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-msgid "Content of the alert"
+msgid "Alert content"
 msgstr ""
 
 msgid "Alert"
+msgstr ""
+
+msgid "Alerts"
 msgstr ""
 
 msgid "Button Link"

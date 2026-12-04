@@ -110,19 +110,19 @@ class Alert(BasePublishableMixin, TimeStampedModelMixin):
     )
     content = models.TextField(
         verbose_name=_("Content"),
-        help_text=_("Content of the alert"),
+        help_text=_("Alert content"),
     )
-    # If no portal is specified in the request, the published alert that have no associated portal is returned
+    # If no portal is specified in the request, the published alert that has no associated portal is returned
     portals = models.ManyToManyField(
         "common.TargetPortal",
         blank=True,
-        related_name="alert",
+        related_name="alerts",
         verbose_name=_("Portals"),
     )
 
     class Meta:
         verbose_name = _("Alert")
-        verbose_name_plural = _("Alert")
+        verbose_name_plural = _("Alerts")
 
     def __str__(self):
         return self.name

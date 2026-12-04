@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 09:33+0000\n"
+"POT-Creation-Date: 2026-12-04 14:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,7 +40,7 @@ msgid "Thumbnail"
 msgstr ""
 
 #, python-format
-msgid "Each platform (rando, widget, mobile instance) can only have one alert per object type. The following alerts are already published on the selected platforms: %(conflicts)s"
+msgid "Each platform (rando, widget, mobile instance) can only have one modal and one banner. The following alerts are already published on the selected platforms: %(conflicts)s"
 msgstr ""
 
 #, python-format
@@ -110,10 +110,13 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-msgid "Content of the alert"
+msgid "Alert content"
 msgstr ""
 
 msgid "Alert"
+msgstr ""
+
+msgid "Alerts"
 msgstr ""
 
 msgid "Button Link"

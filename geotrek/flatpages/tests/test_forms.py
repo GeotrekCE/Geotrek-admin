@@ -11,7 +11,7 @@ from geotrek.flatpages.tests.factories import AlertFactory
 
 class AlertFormMixin:
     conflict_message = (
-        "Each platform (rando, widget, mobile instance) can only have one alert per object type. "
+        "Each platform (rando, widget, mobile instance) can only have one modal and one banner. "
         "The following alerts are already published on the selected platforms: "
     )
     content_message = "The alert is published in language '%(lang)s' but no content is given in this language."

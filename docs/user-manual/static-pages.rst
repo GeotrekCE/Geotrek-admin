@@ -203,7 +203,7 @@ Les pages statiques sont organisées dans une structure arborescente. Une page s
 Les pages enfants sont accessibles depuis le bas d'une page parente dans Geotrek-rando.
 
 Compatibilité de contenu créé avec l'ancien éditeur
-===================================================
+---------------------------------------------------
 
 L'ancien éditeur de contenu des pages statiques (éditeur de grille avec Bootstrap) a été supprimé avec la déprécation de Geotrek-rando-v2.
 
@@ -274,7 +274,7 @@ Alertes et portails
 
 Un même Geotrek-admin peut alimenter plusieurs portails (plusieurs Geotrek-rando, des widgets, une application mobile…), déclarés dans la section *Portails cibles* (voir la configuration des portails dans :doc:`configuration-ttw`). Le champ *Portails* permet de choisir sur lequel ou lesquels de ces portails une alerte doit apparaître.
 
-**Une seule fenêtre modale et une seule bannière publiée par portail**
+**Une seule fenêtre modale et une seule bannière publiées par portail**
 
 Un portail ne peut afficher qu'une seule fenêtre modale et qu'une seule bannière à la fois. Geotrek-admin empêche donc d'enregistrer une fenêtre modale (respectivement une bannière) publiée si une autre fenêtre modale (respectivement bannière) est déjà publiée sur l'un des portails sélectionnés. Le formulaire affiche alors une erreur listant les éléments en conflit et les portails concernés.
 
@@ -288,18 +288,18 @@ Une alerte qui n'est associée à **aucun portail** est considérée comme celle
 
 .. important::
 
-   Une fenêtre modale ou une bannière sans portail **n'est pas** un contenu « affiché sur tous les portails ». Elle n'est renvoyée que lorsque le portail ne précise pas d'identifiant de portail. Un portail configuré avec un identifiant de portail ne reçoit **que** les éléments explicitement associés à ce portail : il n'y a pas de repli automatique vers l'élément sans portail.
+   Une fenêtre modale ou une bannière sans portail **n'est pas** un contenu « affiché sur toutes les plateformes de diffusion ». Elle n'est renvoyée que lorsque la plateforme ne précise pas d'identifiant de portail. Une plateforme configurée avec un identifiant de portail ne reçoit **que** les éléments explicitement associés à ce portail : il n'y a pas de repli automatique vers l'élément sans portail.
 
    Pour afficher le même message sur plusieurs portails filtrés, il faut donc sélectionner explicitement chacun de ces portails dans le champ *Portails*.
 
 Accès via l'API
 ---------------
 
-Les alertes sont disponibles dans l'API v2 sur le points d'entrée suivant : ``/api/v2/alert/``
+Les alertes sont disponibles dans l'API v2 sur le point d'entrée suivant : ``/api/v2/alert/``
 
 Seuls les éléments publiés (dans la langue demandée via le paramètre ``language``, le cas échéant) sont renvoyés. Le paramètre ``portals`` permet de préciser un ou plusieurs identifiants de portail, séparés par des virgules :
 
 - ``/api/v2/alert/?portals=2`` renvoie les alertes publiées associées au portail n°2 ;
-- ``/api/v2/alert/`` (sans paramètre ``portals``) renvoie les alertes publiée qui ne sont associées à aucun portail.
+- ``/api/v2/alert/`` (sans paramètre ``portals``) renvoie les alertes publiées qui ne sont associées à aucun portail.
 
 Si plusieurs identifiants de portail sont fournis, l'API peut renvoyer plusieurs éléments (un par portail au maximum).

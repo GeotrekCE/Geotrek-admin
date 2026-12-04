@@ -163,7 +163,7 @@ class AlertForm(forms.ModelForm):
     """
 
     conflict_error_message = _(
-        "Each platform (rando, widget, mobile instance) can only have one alert per object type. The following alerts are already published on the selected platforms: %(conflicts)s"
+        "Each platform (rando, widget, mobile instance) can only have one modal and one banner. The following alerts are already published on the selected platforms: %(conflicts)s"
     )
     content_error_message = _(
         "The alert is published in language '%(lang)s' but no content is given in this language."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 09:33+0000\n"
+"POT-Creation-Date: 2026-12-04 14:31+0000\n"
 "PO-Revision-Date: 2025-10-22 09:00+0000\n"
 "Last-Translator: J-E Castagnede <jean-etienne.castagnede@makina-corpus.com>\n"
 "Language-Team: French <https://weblate.makina-corpus.net/projects/geotrek-admin/flatpages/fr/>\n"
@@ -40,8 +40,8 @@ msgid "Thumbnail"
 msgstr "Miniature"
 
 #, python-format
-msgid "Each platform (rando, widget, mobile instance) can only have one alert per object type. The following alerts are already published on the selected platforms: %(conflicts)s"
-msgstr "Chaque plateforme (instance rando, widget, mobile) ne peut comporter qu'une seule alerte par type d'objet. Les alertes suivantes sont déjà publiées sur les plateformes sélectionnées : %(conflicts)s"
+msgid "Each platform (rando, widget, mobile instance) can only have one modal and one banner. The following alerts are already published on the selected platforms: %(conflicts)s"
+msgstr "Chaque plateforme (instance rando, widget, mobile) ne peut comporter qu'une modale et une bannière. Les alertes suivantes sont déjà publiées sur les plateformes sélectionnées : %(conflicts)s"
 
 #, python-format
 msgid "The alert is published in language '%(lang)s' but no content is given in this language."
@@ -110,11 +110,14 @@ msgstr "Nom"
 msgid "Type"
 msgstr "Type"
 
-msgid "Content of the alert"
+msgid "Alert content"
 msgstr "Contenu de l'alerte"
 
 msgid "Alert"
 msgstr "Alerte"
+
+msgid "Alerts"
+msgstr "Alertes"
 
 msgid "Button Link"
 msgstr "Lien bouton"
