@@ -260,9 +260,7 @@ class PathViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = PathGeojsonSerializer
     filterset_class = PathFilterSet
     mapentity_list_class = PathList
-
-    def get_layer_classes(self):
-        return [PathVectorLayer]
+    layer_classes = [PathVectorLayer]
 
     def get_permissions(self):
         if self.action in ["route_geometry", "topology_to_feature_collection"]:

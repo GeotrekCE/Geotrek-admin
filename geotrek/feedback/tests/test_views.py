@@ -445,6 +445,38 @@ class SuricateViewPermissions(AuthentFixturesMixin, TestCase):
         self.assertEqual(len(response.json()["features"]), 1)
 
     @test_for_workflow_mode
+    def test_normal_user_mvt_filters_by_assigned_handler(self):
+        import uuid
+
+        import mercantile
+        from django.contrib.gis.geos import Point
+
+        unassigned_report = feedback_factories.ReportFactory(
+            external_uuid=uuid.uuid4(),
+            geom=Point(900000, 6500000, srid=settings.SRID),
+            status=self.classified_status,
+        )
+        pt = unassigned_report.geom.transform(4326, clone=True)
+        tile = mercantile.tile(pt.x, pt.y, 12)
+        mvt_url = reverse(
+            "feedback:report-drf-mvt",
+            kwargs={"z": tile.z, "x": tile.x, "y": tile.y},
+        )
+
+        self.client.force_login(user=self.workflow_manager_user)
+        manager_response = self.client.get(mvt_url)
+        self.assertEqual(manager_response.status_code, 200)
+        self.assertGreater(len(manager_response.content), 0)
+
+        self.client.force_login(user=self.normal_user)
+        normal_response = self.client.get(mvt_url)
+        self.assertEqual(normal_response.status_code, 204)
+
+        tilejson_response = self.client.get(reverse("feedback:report-drf-tilejson"))
+        self.assertEqual(tilejson_response.status_code, 200)
+        self.assertEqual(tilejson_response.json()["vector_layers"][0]["fields"], {})
+
+    @test_for_workflow_mode
     def test_super_user_sees_everything(self):
         self.client.force_login(user=self.super_user)
         response = self.client.get(reverse("feedback:report_list"), follow=True)

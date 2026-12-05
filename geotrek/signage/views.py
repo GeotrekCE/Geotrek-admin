@@ -154,6 +154,7 @@ class SignageViewSet(AttachmentsMixin, GeotrekMapentityViewSet):
     gtam_serializer_class = SignageGTAMSerializer
     filterset_class = SignageFilterSet
     mapentity_list_class = SignageList
+    vector_tiles_simplify_tolerance = None
 
     def get_queryset(self):
         qs = self.model.objects.existing()
@@ -373,7 +374,8 @@ class BladeViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = BladeGeojsonSerializer
     filterset_class = BladeFilterSet
     mapentity_list_class = BladeList
-    vector_tiles_fields = ("id", "number")
+    vector_tiles_fields = ("number",)
+    vector_tiles_simplify_tolerance = None
 
     def get_queryset(self):
         qs = self.model.objects.existing()

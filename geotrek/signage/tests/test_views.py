@@ -1087,12 +1087,14 @@ class BladeViewsTest(CommonTest):
             "signage:blade-drf-mvt", kwargs={"z": 10, "x": 0, "y": 0}
         )
         empty_response = self.client.get(empty_mvt_url)
-        self.assertEqual(empty_response.status_code, 200)
+        self.assertEqual(empty_response.status_code, 204)
         self.assertEqual(empty_response.content, b"")
 
         tilejson_url = reverse("signage:blade-drf-tilejson")
         tilejson_response = self.client.get(tilejson_url)
         self.assertEqual(tilejson_response.status_code, 200)
+        tilejson = tilejson_response.json()
+        self.assertEqual(tilejson["vector_layers"][0]["fields"], {"number": "String"})
 
 
 class BladeTemplatesTest(TestCase):

@@ -517,6 +517,7 @@ class POIViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = POIGeojsonSerializer
     filterset_class = POIFilterSet
     mapentity_list_class = POIList
+    vector_tiles_simplify_tolerance = None
 
     def get_queryset(self):
         qs = self.model.objects.existing()
@@ -659,7 +660,8 @@ class ServiceViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = ServiceGeojsonSerializer
     filterset_class = ServiceFilterSet
     mapentity_list_class = ServiceList
-    vector_tiles_fields = ("id",)
+    vector_tiles_fields = ()
+    vector_tiles_simplify_tolerance = None
 
     def get_queryset(self):
         qs = self.model.objects.existing().select_related("type")

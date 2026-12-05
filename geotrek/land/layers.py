@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.core.cache import cache
 from django.db.models import Case, CharField, F, Value, When
-from vectortiles import VectorLayer
+from mapentity.layers import MapEntityVectorLayer
 
 from . import models
 
@@ -17,6 +17,7 @@ class EdgeVectorLayerMixin:
     """
 
     model = None
+    tile_fields = ("name", "color")
     type_related_name = None
     type_value_field = None
     style_key = None
@@ -50,7 +51,7 @@ class EdgeVectorLayerMixin:
         ]
         return whens
 
-    def get_queryset(self):
+    def get_queryset(self, *args, **kwargs):
         color_by_type = self.get_color_by_type()
         default_color = settings.MAPENTITY_CONFIG["MAP_STYLES"][self.style_key][
             "default_color"
@@ -71,61 +72,55 @@ class EdgeVectorLayerMixin:
         )
 
 
-class PhysicalEdgeVectorLayer(EdgeVectorLayerMixin, VectorLayer):
+class PhysicalEdgeVectorLayer(EdgeVectorLayerMixin, MapEntityVectorLayer):
     model = models.PhysicalEdge
     id = f"{models.PhysicalEdge.__name__.lower()}"
     geom_field = models.PhysicalEdge.main_geom_field
-    tile_fields = ("id", "name", "color")
     type_related_name = "physical_type"
     type_value_field = "physical_type__name"
     style_key = "physicaledge"
 
 
-class LandEdgeVectorLayer(EdgeVectorLayerMixin, VectorLayer):
+class LandEdgeVectorLayer(EdgeVectorLayerMixin, MapEntityVectorLayer):
     model = models.LandEdge
     id = f"{models.LandEdge.__name__.lower()}"
     geom_field = models.LandEdge.main_geom_field
-    tile_fields = ("id", "name", "color")
     type_related_name = "land_type"
     type_value_field = "land_type__name"
     style_key = "landedge"
 
 
-class CirculationEdgeVectorLayer(EdgeVectorLayerMixin, VectorLayer):
+class CirculationEdgeVectorLayer(EdgeVectorLayerMixin, MapEntityVectorLayer):
     model = models.CirculationEdge
     id = f"{models.CirculationEdge.__name__.lower()}"
     geom_field = models.CirculationEdge.main_geom_field
-    tile_fields = ("id", "name", "color")
     type_related_name = "circulation_type"
     type_value_field = "circulation_type__name"
     style_key = "circulationedge"
 
 
-class CompetenceEdgeVectorLayer(EdgeVectorLayerMixin, VectorLayer):
+class CompetenceEdgeVectorLayer(EdgeVectorLayerMixin, MapEntityVectorLayer):
     model = models.CompetenceEdge
     id = f"{models.CompetenceEdge.__name__.lower()}"
     geom_field = models.CompetenceEdge.main_geom_field
-    tile_fields = ("id", "name", "color")
     type_related_name = "organization"
     type_value_field = "organization__organism"
     style_key = "competenceedge"
 
 
-class SignageManagementEdgeVectorLayer(EdgeVectorLayerMixin, VectorLayer):
+class SignageManagementEdgeVectorLayer(EdgeVectorLayerMixin, MapEntityVectorLayer):
     model = models.SignageManagementEdge
     id = f"{models.SignageManagementEdge.__name__.lower()}"
     geom_field = models.SignageManagementEdge.main_geom_field
-    tile_fields = ("id", "name", "color")
     type_related_name = "organization"
     type_value_field = "organization__organism"
     style_key = "signagemanagementedge"
 
 
-class WorkManagementEdgeVectorLayer(EdgeVectorLayerMixin, VectorLayer):
+class WorkManagementEdgeVectorLayer(EdgeVectorLayerMixin, MapEntityVectorLayer):
     model = models.WorkManagementEdge
     id = f"{models.WorkManagementEdge.__name__.lower()}"
     geom_field = models.WorkManagementEdge.main_geom_field
-    tile_fields = ("id", "name", "color")
     type_related_name = "organization"
     type_value_field = "organization__organism"
     style_key = "workmanagementedge"

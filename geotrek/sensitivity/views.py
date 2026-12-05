@@ -119,6 +119,7 @@ class SensitiveAreaViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = SensitiveAreaGeojsonSerializer
     filterset_class = SensitiveAreaFilterSet
     mapentity_list_class = SensitiveAreaList
+    layer_classes = [SensitivityVectorLayer]
 
     def get_queryset(self):
         qs = self.model.objects.existing().select_related("species")
@@ -128,9 +129,6 @@ class SensitiveAreaViewSet(GeotrekMapentityViewSet):
             )
             qs = qs.only("id", "species")
         return qs
-
-    def get_layer_classes(self):
-        return [SensitivityVectorLayer]
 
 
 class SensitiveAreaKMLDetail(LastModifiedMixin, PublicOrReadPermMixin, BaseDetailView):

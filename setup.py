@@ -30,7 +30,7 @@ setup(
         "Pillow",
         "simplekml",
         "pygal",
-        "paperclip",
+        "paperclip>=2.8.0",
         "django-modelcluster",
         "geojson",
         "tif2geojson",

@@ -74,9 +74,7 @@ class PhysicalEdgeViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = serializers.PhysicalEdgeGeojsonSerializer
     filterset_class = filters.PhysicalEdgeFilterSet
     mapentity_list_class = PhysicalEdgeList
-
-    def get_layer_classes(self):
-        return [layers.PhysicalEdgeVectorLayer]
+    layer_classes = [layers.PhysicalEdgeVectorLayer]
 
     def get_queryset(self):
         qs = self.model.objects.existing().select_related("physical_type")
@@ -147,9 +145,7 @@ class LandEdgeViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = serializers.LandEdgeGeojsonSerializer
     filterset_class = filters.LandEdgeFilterSet
     mapentity_list_class = LandEdgeList
-
-    def get_layer_classes(self):
-        return [layers.LandEdgeVectorLayer]
+    layer_classes = [layers.LandEdgeVectorLayer]
 
     def get_queryset(self):
         qs = self.model.objects.existing().select_related("land_type")
@@ -217,9 +213,7 @@ class CirculationEdgeViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = serializers.CirculationEdgeGeojsonSerializer
     filterset_class = filters.CirculationEdgeFilterSet
     mapentity_list_class = CirculationEdgeList
-
-    def get_layer_classes(self):
-        return [layers.CirculationEdgeVectorLayer]
+    layer_classes = [layers.CirculationEdgeVectorLayer]
 
     def get_queryset(self):
         qs = self.model.objects.existing().select_related("circulation_type")
@@ -285,9 +279,7 @@ class CompetenceEdgeViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = serializers.CompetenceEdgeGeojsonSerializer
     filterset_class = filters.CompetenceEdgeFilterSet
     mapentity_list_class = CompetenceEdgeList
-
-    def get_layer_classes(self):
-        return [layers.CompetenceEdgeVectorLayer]
+    layer_classes = [layers.CompetenceEdgeVectorLayer]
 
     def get_queryset(self):
         qs = self.model.objects.existing().select_related("organization")
@@ -353,9 +345,7 @@ class WorkManagementEdgeViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = serializers.WorkManagementEdgeGeojsonSerializer
     filterset_class = filters.WorkManagementEdgeFilterSet
     mapentity_list_class = WorkManagementEdgeList
-
-    def get_layer_classes(self):
-        return [layers.WorkManagementEdgeVectorLayer]
+    layer_classes = [layers.WorkManagementEdgeVectorLayer]
 
     def get_queryset(self):
         qs = self.model.objects.existing().select_related("organization")
@@ -423,9 +413,7 @@ class SignageManagementEdgeViewSet(GeotrekMapentityViewSet):
     geojson_serializer_class = serializers.SignageManagementEdgeGeojsonSerializer
     filterset_class = filters.SignageManagementEdgeFilterSet
     mapentity_list_class = SignageManagementEdgeList
-
-    def get_layer_classes(self):
-        return [layers.SignageManagementEdgeVectorLayer]
+    layer_classes = [layers.SignageManagementEdgeVectorLayer]
 
     def get_queryset(self):
         qs = self.model.objects.existing().select_related("organization")

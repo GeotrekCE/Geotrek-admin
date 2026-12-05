@@ -4,11 +4,9 @@ import os
 import shutil
 import uuid
 
-import mercantile
 from django.conf import settings
 from django.contrib.gis.db import models
 from django.contrib.gis.db.models.functions import Envelope, Transform
-from django.contrib.gis.geos import Polygon
 from django.core.exceptions import FieldDoesNotExist, FieldError
 from django.core.files.storage import default_storage
 from django.core.mail import mail_managers
@@ -25,6 +23,7 @@ from easy_thumbnails.files import get_thumbnailer
 from mapentity.models import MapEntityMixin
 from mapentity.settings import app_settings
 from modeltranslation.utils import build_localized_fieldname
+from vectortiles.backends.postgis.functions import TileEnvelope
 
 from geotrek.common.mixins.managers import NoDeleteManager
 from geotrek.common.utils import classproperty, logger
@@ -78,23 +77,18 @@ class TimeStampedModelMixin(models.Model):
 
             z, x, y = kwargs.get("z"), kwargs.get("x"), kwargs.get("y")
             if z is not None and x is not None and y is not None:
-                extent = Polygon.from_bbox(mercantile.xy_bounds(int(x), int(y), int(z)))
-                extent.srid = 3857
-
-                # Get the SRID of the geometry field to transform extent to the correct SRID
                 geom_field = getattr(
                     cls, "main_geom_field", app_settings["GEOM_FIELD_NAME"]
                 )
-                model = cls
-                for field_name in geom_field.split("__"):
-                    geom_field_obj = model._meta.get_field(field_name)
-                    model = getattr(geom_field_obj, "related_model", None)
-                target_srid = getattr(geom_field_obj, "srid", 4326) or 4326
-                extent.transform(target_srid)
-                qs = qs.filter(**{f"{geom_field}__intersects": extent})
+                qs = qs.filter(
+                    **{
+                        f"{geom_field}__bboverlaps": TileEnvelope(
+                            int(z), int(x), int(y), margin=256 / 4096
+                        )
+                    }
+                )
 
             # Aggregate Max date and Count in one query
-
             date_field = app_settings["DATE_UPDATE_FIELD_NAME"]
             agg = qs.aggregate(latest=Max(date_field), count=Count("pk"))
             return agg["latest"], agg["count"]

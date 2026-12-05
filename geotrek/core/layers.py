@@ -1,15 +1,15 @@
 from django.utils.translation import gettext as _
-from vectortiles import VectorLayer
+from mapentity.layers import MapEntityVectorLayer
 
 from geotrek.core.models import Path
 
 
-class PathVectorLayer(VectorLayer):
+class PathVectorLayer(MapEntityVectorLayer):
     model = Path
     id = "path"  # id for data layer in vector tile
-    tile_fields = ("name", "id")
+    tile_fields = ("name",)
 
-    def get_queryset(self):
+    def get_queryset(self, *args, **kwargs):
         """Hide all ``Path`` records that are not marked as visible."""
         qs = Path.objects.filter(visible=True)
         qs = qs.extra(

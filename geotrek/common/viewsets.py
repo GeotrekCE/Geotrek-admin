@@ -19,6 +19,11 @@ class GeotrekMapentityViewSet(MapEntityViewSet):
     gtam_serializer_class = None
     renderer_classes = MapEntityViewSet.renderer_classes + [GTAMRenderer]
 
+    def get_vector_tiles_queryset(self):
+        if self.model is not None and hasattr(self.model.objects, "existing"):
+            return self.model.objects.existing()
+        return super().get_vector_tiles_queryset()
+
     def get_columns(self):
         return self.mapentity_list_class.columns
 

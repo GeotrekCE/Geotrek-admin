@@ -1,5 +1,7 @@
+import mercantile
 from django.core.cache import cache
 from django.test import TestCase, override_settings
+from mapentity.layers import MapEntityVectorLayer
 
 from geotrek.land.layers import (
     CirculationEdgeVectorLayer,
@@ -63,6 +65,21 @@ class EdgeVectorLayerTest(TestCase):
             WorkManagementEdgeVectorLayer(),
         ]
         for layer in layers:
+            self.assertIsInstance(layer, MapEntityVectorLayer)
+            self.assertEqual(layer.get_id_field(), "id")
+            self.assertEqual(layer.get_tile_fields(), ("name", "color"))
+            self.assertEqual(
+                layer.get_tilejson_vector_layer()["fields"],
+                {"name": "String", "color": "String"},
+            )
             qs = list(layer.get_queryset().values(*layer.tile_fields))
             self.assertEqual(len(qs), 1)
             self.assertTrue(qs[0]["color"])
+
+        centroid = self.physical_edge.geom.centroid.transform(4326, clone=True)
+        tile_coords = mercantile.tile(centroid.x, centroid.y, 10)
+        tile = PhysicalEdgeVectorLayer().get_tile(
+            tile_coords.x, tile_coords.y, tile_coords.z
+        )
+        self.assertIsInstance(tile, bytes)
+        self.assertGreater(len(tile), 0)

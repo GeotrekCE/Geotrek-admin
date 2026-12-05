@@ -4,6 +4,7 @@ import mercantile
 from django.conf import settings
 from django.contrib.gis.geos import Point
 from django.test import TestCase
+from mapentity.layers import MapEntityVectorLayer
 
 from geotrek.sensitivity.tests.factories import SensitiveAreaFactory, SpeciesFactory
 from geotrek.sensitivity.vector_layers import SensitivityVectorLayer
@@ -72,10 +73,14 @@ class SensitivityVectorLayerTest(TestCase):
             geom=Point(700000, 6600000, srid=settings.SRID), species=species
         )
         point_wgs84 = area.geom.transform(4326, clone=True)
-        tile_coords = mercantile.tile(point_wgs84.x, point_wgs84.y, 12)
 
         layer = SensitivityVectorLayer()
-        tile = layer.get_tile(tile_coords.x, tile_coords.y, tile_coords.z)
-
-        self.assertIsInstance(tile, bytes)
-        self.assertGreater(len(tile), 0)
+        self.assertIsInstance(layer, MapEntityVectorLayer)
+        self.assertEqual(layer.get_id_field(), "id")
+        self.assertEqual(layer.get_tile_fields(), ())
+        self.assertEqual(layer.get_tilejson_vector_layer()["fields"], {})
+        for zoom in (10, 12):
+            coords = mercantile.tile(point_wgs84.x, point_wgs84.y, zoom)
+            tile = layer.get_tile(coords.x, coords.y, coords.z)
+            self.assertIsInstance(tile, bytes)
+            self.assertGreater(len(tile), 0)

@@ -1,4 +1,6 @@
+import mercantile
 from django.test import TestCase
+from mapentity.layers import MapEntityVectorLayer
 
 from geotrek.core.layers import PathVectorLayer
 from geotrek.core.tests.factories import PathFactory
@@ -22,3 +24,23 @@ class PathVectorLayerTest(TestCase):
                 self.assertEqual(obj.name, "Sentier des crêtes")
             elif obj.pk == path_unnamed.pk:
                 self.assertEqual(obj.name, f"path {path_unnamed.pk}")
+
+    def test_vectortiles_v2_config_and_generation(self):
+        path = PathFactory.create(name="GR 54", visible=True)
+        centroid = path.geom.centroid.transform(4326, clone=True)
+
+        layer = PathVectorLayer()
+        self.assertIsInstance(layer, MapEntityVectorLayer)
+        self.assertEqual(layer.get_id_field(), "id")
+        self.assertEqual(layer.get_tile_fields(), ("name",))
+        self.assertEqual(
+            layer.get_tilejson_vector_layer()["fields"], {"name": "String"}
+        )
+        self.assertIsNotNone(layer.get_simplify_tolerance(10))
+        self.assertIsNone(layer.get_simplify_tolerance(12))
+
+        for zoom in (10, 12):
+            tile_coords = mercantile.tile(centroid.x, centroid.y, zoom)
+            tile = layer.get_tile(tile_coords.x, tile_coords.y, tile_coords.z)
+            self.assertIsInstance(tile, bytes)
+            self.assertGreater(len(tile), 0)

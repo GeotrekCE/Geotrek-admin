@@ -153,22 +153,31 @@ class ReportViewSet(AttachmentsMixin, GeotrekMapentityViewSet):
     gtam_serializer_class = feedback_serializers.ReportGTAMSerializer
     filterset_class = ReportEmailFilterSet
     mapentity_list_class = ReportList
-    vector_tiles_fields = ("id",)
+    vector_tiles_fields = ()
 
-    def get_queryset(self):
-        qs = self.model.objects.existing().select_related("status")
-        renderer, media_type = self.perform_content_negotiation(self.request)
-        if not self.request.user.is_superuser:
+    def _filter_suricate_workflow(self, qs):
+        request = getattr(self, "request", None)
+        if request is not None and not request.user.is_superuser:
             if (
                 settings.SURICATE_WORKFLOW_ENABLED
                 and not settings.SURICATE_WORKFLOW_SETTINGS.get(
                     "SKIP_MANAGER_MODERATION"
                 )
                 and not feedback_models.WorkflowManager.objects.filter(
-                    user_id=self.request.user.pk
+                    user_id=request.user.pk
                 ).exists()
             ):
-                qs = qs.filter(assigned_handler=self.request.user)
+                qs = qs.filter(assigned_handler=request.user)
+        return qs
+
+    def get_vector_tiles_queryset(self):
+        return self._filter_suricate_workflow(super().get_vector_tiles_queryset())
+
+    def get_queryset(self):
+        qs = self._filter_suricate_workflow(
+            self.model.objects.existing().select_related("status")
+        )
+        renderer, media_type = self.perform_content_negotiation(self.request)
 
         if getattr(renderer, "format") == "geojson":
             number = "eid" if settings.SURICATE_WORKFLOW_ENABLED else "id"

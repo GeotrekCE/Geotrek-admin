@@ -649,12 +649,20 @@ class HDViewPointViewTest(TestCase):
             "common:hdviewpoint-drf-mvt", kwargs={"z": 10, "x": 0, "y": 0}
         )
         empty_response = self.client.get(empty_mvt_url)
-        self.assertEqual(empty_response.status_code, 200)
+        self.assertEqual(empty_response.status_code, 204)
         self.assertEqual(empty_response.content, b"")
+
+        invalid_mvt_url = reverse(
+            "common:hdviewpoint-drf-mvt", kwargs={"z": 2, "x": 99, "y": 0}
+        )
+        invalid_response = self.client.get(invalid_mvt_url)
+        self.assertEqual(invalid_response.status_code, 400)
 
         tilejson_url = reverse("common:hdviewpoint-drf-tilejson")
         tilejson_response = self.client.get(tilejson_url)
         self.assertEqual(tilejson_response.status_code, 200)
+        tilejson = tilejson_response.json()
+        self.assertEqual(tilejson["vector_layers"][0]["fields"], {"title": "String"})
 
 
 class ConfigViewTest(AuthentFixturesMixin, TestCase):
@@ -927,3 +935,51 @@ class CommonReferencesTest(TestCase):
             data["accessmean"][0],
             {"id": self.access_mean.id, "name": self.access_mean.label},
         )
+
+
+class GeotrekVectorTilesTest(TestCase):
+    def setUp(self):
+        self.user = SuperUserFactory.create()
+        self.client.force_login(user=self.user)
+
+    def test_soft_deleted_objects_excluded_from_mvt(self):
+        trek = TrekFactory.create()
+        centroid = trek.geom.centroid.transform(4326, clone=True)
+        tile = mercantile.tile(centroid.x, centroid.y, 10)
+        mvt_url = reverse(
+            "trekking:trek-drf-mvt",
+            kwargs={"z": tile.z, "x": tile.x, "y": tile.y},
+        )
+
+        response = self.client.get(mvt_url)
+        self.assertEqual(response.status_code, 200)
+        self.assertGreater(len(response.content), 0)
+
+        trek.delete()
+        response_after_delete = self.client.get(mvt_url)
+        self.assertEqual(response_after_delete.status_code, 204)
+        self.assertEqual(response_after_delete.content, b"")
+
+    def test_point_topology_viewsets_disable_simplification(self):
+        from geotrek.signage.views import BladeViewSet, SignageViewSet
+        from geotrek.trekking.views import POIViewSet, ServiceViewSet
+
+        for viewset_cls in (POIViewSet, ServiceViewSet, SignageViewSet, BladeViewSet):
+            layer = viewset_cls().get_layers()[0]
+            self.assertEqual(layer.get_id_field(), "id")
+            self.assertIsNone(layer.get_simplify_tolerance(6))
+
+    def test_geometry_collection_mvt_with_simplification(self):
+        from geotrek.outdoor.tests.factories import SiteFactory
+
+        site = SiteFactory.create()
+        centroid = site.geom.centroid.transform(4326, clone=True)
+        for zoom in (10, 12):
+            tile = mercantile.tile(centroid.x, centroid.y, zoom)
+            mvt_url = reverse(
+                "outdoor:site-drf-mvt",
+                kwargs={"z": tile.z, "x": tile.x, "y": tile.y},
+            )
+            response = self.client.get(mvt_url)
+            self.assertEqual(response.status_code, 200)
+            self.assertGreater(len(response.content), 0)
