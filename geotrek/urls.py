@@ -4,8 +4,6 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.contrib.staticfiles.urls import staticfiles_urlpatterns
 from django.urls import include, path
-from mapentity.forms import AttachmentForm
-from paperclip import views as paperclip_views
 
 from geotrek.common import views as common_views
 
@@ -23,18 +21,6 @@ urlpatterns += [
     path("", include("geotrek.common.urls", namespace="common")),
     path("", include("geotrek.altimetry.urls", namespace="altimetry")),
     path("", include(("mapentity.urls", "mapentity"), namespace="mapentity")),
-    path(
-        "paperclip/add-for/<str:app_label>/<str:model_name>/<int:pk>/",
-        paperclip_views.add_attachment,
-        kwargs={"attachment_form": AttachmentForm},
-        name="add_attachment",
-    ),
-    path(
-        "paperclip/update/<int:attachment_pk>/",
-        paperclip_views.update_attachment,
-        kwargs={"attachment_form": AttachmentForm},
-        name="update_attachment",
-    ),
     path("paperclip/", include("paperclip.urls")),
     path("admin/doc/", include("django.contrib.admindocs.urls")),
     path("admin/clearcache/", include("clearcache.urls")),

@@ -400,6 +400,7 @@ PAPERCLIP_ENABLE_LINK = True
 PAPERCLIP_FILETYPE_MODEL = "common.FileType"
 PAPERCLIP_LICENSE_MODEL = "common.License"
 PAPERCLIP_ATTACHMENT_MODEL = "common.Attachment"
+PAPERCLIP_TEMPLATE_PACK = "bootstrap4"
 
 # Data projection
 SRID = int(os.getenv("SRID") or 2154)  # Lambert-93 for Metropolitan France

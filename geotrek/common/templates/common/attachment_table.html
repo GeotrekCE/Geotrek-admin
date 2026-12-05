@@ -1,15 +1,15 @@
-{% extends "paperclip/_attachment_table.html" %}
+{% extends "paperclip/bootstrap4/_attachment_table.html" %}
 {% load i18n %}
 
 
 {% block actions_attachment_header %}
-    {% if user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
-        <th>{% trans "Actions" %}</th>
+    {% if not object.structure or user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
+        {{ block.super }}
     {% endif %}
 {% endblock actions_attachment_header %}
 
 {% block actions_attachment_data %}
-    {% if user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
+    {% if not object.structure or user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
         {{ block.super }}
     {% endif %}
 {% endblock actions_attachment_data %}

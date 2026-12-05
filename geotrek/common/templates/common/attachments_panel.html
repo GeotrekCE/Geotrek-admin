@@ -1,0 +1,50 @@
+{% load i18n geotrek_tags %}
+{% if show_accessibility %}{% is_photos_accessibilities_enabled as accessibility_enabled %}{% endif %}
+{% if show_hdviews %}{% are_hdviews_enabled as hdviews_enabled %}{% endif %}
+
+{% if accessibility_enabled or hdviews_enabled %}
+    <ul class="nav nav-pills mb-3" id="attachments-subtabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="subtab-attachments-files" data-toggle="pill" href="#attachments-files" role="tab" aria-controls="attachments-files" aria-selected="true">
+                <i class="bi bi-paperclip mr-1"></i>{% trans "Attached files" %}
+                <span class="badge badge-pill badge-light text-dark border ml-1">{{ object.attachments.count }}</span>
+            </a>
+        </li>
+        {% if accessibility_enabled %}
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="subtab-attachments-accessibility" data-toggle="pill" href="#attachments-accessibility" role="tab" aria-controls="attachments-accessibility" aria-selected="false">
+                    <i class="bi bi-universal-access mr-1"></i>{% trans "Photos accessibility" %}
+                    <span class="badge badge-pill badge-light text-dark border ml-1">{{ object.attachments_accessibility.count }}</span>
+                </a>
+            </li>
+        {% endif %}
+        {% if hdviews_enabled %}
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="subtab-attachments-hdviews" data-toggle="pill" href="#attachments-hdviews" role="tab" aria-controls="attachments-hdviews" aria-selected="false">
+                    <i class="bi bi-images mr-1"></i>{% trans "HD Views" %}
+                    <span class="badge badge-pill badge-light text-dark border ml-1">{{ object.view_points.count }}</span>
+                </a>
+            </li>
+        {% endif %}
+    </ul>
+
+    <div class="tab-content" id="attachments-subtabs-content">
+        <div class="tab-pane fade show active" id="attachments-files" role="tabpanel" aria-labelledby="subtab-attachments-files">
+            {% if show_ratio_info %}{% include "trekking/ratio_info_fragment.html" %}{% endif %}
+            {% include "common/attachment_list.html" with attachment_form_next=object.get_detail_url|add:"?tab=attachments" %}
+        </div>
+        {% if accessibility_enabled %}
+            <div class="tab-pane fade" id="attachments-accessibility" role="tabpanel" aria-labelledby="subtab-attachments-accessibility">
+                {% include "common/attachment_accessibility_list.html" %}
+            </div>
+        {% endif %}
+        {% if hdviews_enabled %}
+            <div class="tab-pane fade" id="attachments-hdviews" role="tabpanel" aria-labelledby="subtab-attachments-hdviews">
+                {% include "common/hdviewpoint_detail_fragment.html" %}
+            </div>
+        {% endif %}
+    </div>
+{% else %}
+    {% if show_ratio_info %}{% include "trekking/ratio_info_fragment.html" %}{% endif %}
+    {% include "common/attachment_list.html" with attachment_form_next=object.get_detail_url|add:"?tab=attachments" %}
+{% endif %}

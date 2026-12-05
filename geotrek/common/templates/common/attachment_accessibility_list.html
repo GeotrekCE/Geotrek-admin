@@ -1,95 +1,157 @@
 {% load crispy_forms_tags i18n attachments_tags thumbnail static %}
 
-<div class="alert alert-info">
-    <strong>{% trans "Photos to illustrate information related to the accessibility of treks." %}</strong>
-</div>
 <div class="file-attachment-accessibility file-attachment-accessibility-detail">
-    <h3>{% trans "Photos accessibility" %}</h3>
-    {% if not user.profile.structure == object.structure and not perms.authent.can_bypass_structure %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">{% trans "Photos accessibility" %}</h3>
+        {% if perms|add_attachment %}
+            {% if not object.structure or user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
+                <button type="button"
+                        class="btn btn-primary btn-sm add-accessibility-action"
+                        data-toggle="modal"
+                        data-target="#attachment-accessibility-form-modal">
+                    {% trans "Add attachment" %}
+                </button>
+            {% endif %}
+        {% endif %}
+    </div>
+    <div class="alert alert-info">
+        <strong>{% trans "Photos to illustrate information related to the accessibility of treks." %}</strong>
+    </div>
+    {% if object.structure and not user.profile.structure == object.structure and not perms.authent.can_bypass_structure %}
         <div class="alert alert-warning">
             {% trans "You are not allowed to modify attachments on this object, this object is not from the same structure." %}
         </div>
     {% endif %}
     {% if perms|read_attachment %}
-
         {% if object.attachments_accessibility.exists %}
-            <table class="table">
-                <thead>
-                <th>{% trans "Filename" %}</th>
-                <th>{% trans "Accessibility type" %}</th>
-                <th>{% trans "Legend" %}</th>
-                <th>{% trans "Author" %}</th>
-                <th>{% trans "Insertion date" %}</th>
-                <th>{% trans "Update date" %}</th>
-                {% if user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
-                    <th>{% trans "Actions" %}</th>
-                {% endif %}
-                </thead>
-                <tbody>
-                {% for att in object.attachments_accessibility.all %}
-
-                <tr data-id="{{ att.pk }}"
-                    data-title="{{ att.filename }}">
-                    <td>
-                        {% if att.attachment_accessibility_file %}
-                        <a href="{{ att.attachment_accessibility_file.url }}" target="_blank">
-                            <img class="img-thumbnail" src="{{ att.attachment_accessibility_file|thumbnail_url:'thumbnail' }}"
-                                 alt="{{ att.title|default:att.filename }}" title="{{ att.title|default:att.filename }}">
-                        </a>
-                        {% endif %}
-                    </td>
-                    <td>{{ att.info_accessibility_display }}</td>
-                    <td>{{ att.legend }}</td>
-                    <td>{{ att.author }}</td>
-                    <td>{{ att.date_insert }}</td>
-                    <td>{{ att.date_update }}</td>
-                    {% block extra_column_data %}{% endblock %}
-                    {% if user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
-                        <td>
-                            {% if perms|change_attachment %}
-                                <a href="#"
-                                   class="update-accessibility-action"
-                                   data-update-url="{% url 'common:update_attachment_accessibility' att.pk %}">
-                                    {% trans "Update" %}
-                                </a>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th scope="col" class="w-auto">{% trans "Name" %}</th>
+                            <th scope="col" class="w-auto">{% trans "Accessibility type" %}</th>
+                            <th scope="col" class="w-auto">{% trans "Legend" %}</th>
+                            <th scope="col" class="w-auto">{% trans "Author" %}</th>
+                            <th scope="col" class="w-auto">{% trans "Updated on" %}</th>
+                            {% block extra_column_header %}{% endblock %}
+                            {% if not object.structure or user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
+                                <th scope="col" class="w-auto">{% trans "Actions" %}</th>
                             {% endif %}
-
-                            {% if perms|delete_attachment %}
-                                &nbsp;
-                                <a href="#"
-                                   class="delete-accessibility-action"
-                                   data-delete-url="{% url 'common:delete_attachment_accessibility' att.pk %}">
-                                    {% trans "Delete" %}
-                                </a>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for att in object.attachments_accessibility.all %}
+                    <tr data-id="{{ att.pk }}"
+                        data-title="{{ att.filename }}">
+                        <td class="align-middle">
+                            {% if att.attachment_accessibility_file %}
+                            <a href="{{ att.attachment_accessibility_file.url }}"
+                               class="attachment-lightbox-trigger d-inline-flex flex-column align-items-start"
+                               data-src="{{ att.attachment_accessibility_file.url }}"
+                               data-title="{{ att.title|default:att.filename }}"
+                               data-legend="{{ att.legend|default:'' }}"
+                               data-author="{{ att.author|default:'' }}">
+                                <img class="img-thumbnail" style="max-width: 120px; max-height: 90px; object-fit: contain;"
+                                     src="{{ att.attachment_accessibility_file|thumbnail_url:'thumbnail' }}"
+                                     alt="{{ att.title|default:att.filename }}" title="{{ att.title|default:att.filename }}">
+                                <span class="small text-break mt-1">{{ att.title|default:att.filename }}</span>
+                            </a>
                             {% endif %}
                         </td>
-                    {% endif %}
-                </tr>
-                {% endfor %}
-            </table>
+                        <td class="align-middle">{{ att.info_accessibility_display }}</td>
+                        <td class="align-middle text-break">{{ att.legend }}</td>
+                        <td class="align-middle">{{ att.author }}</td>
+                        <td class="align-middle">{{ att.date_update }}</td>
+                        {% block extra_column_data %}{% endblock %}
+                        {% if not object.structure or user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
+                            <td class="align-middle text-nowrap">
+                                {% if perms|change_attachment or perms|delete_attachment %}
+                                    <div class="btn-group" role="group">
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                                                data-toggle="dropdown"
+                                                data-boundary="window"
+                                                aria-haspopup="true"
+                                                aria-expanded="false"
+                                                title="{% trans "Actions" %}">
+                                            <i class="bi bi-gear" aria-hidden="true"></i>
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-right">
+                                            {% if perms|change_attachment %}
+                                                <a href="#"
+                                                   class="dropdown-item update-accessibility-action"
+                                                   data-update-url="{% url 'common:update_attachment_accessibility' att.pk %}">
+                                                    <i class="bi bi-pencil-square mr-2 text-primary" aria-hidden="true"></i>{% trans "Update" %}
+                                                </a>
+                                            {% endif %}
+                                            {% if perms|delete_attachment %}
+                                                <a href="#"
+                                                   class="dropdown-item text-danger delete-accessibility-action"
+                                                   data-delete-url="{% url 'common:delete_attachment_accessibility' att.pk %}">
+                                                    <i class="bi bi-trash mr-2" aria-hidden="true"></i>{% trans "Delete" %}
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         {% else %}
-            {% trans "No file attached for accessibility" %}
+            <div class="alert alert-info mb-0">
+                {% trans "No file attached for accessibility" %}
+            </div>
         {% endif %}
     {% else %}
-        {% trans "You are not allowed to see attachments." %}
+        <div class="alert alert-danger mb-0">
+            {% trans "You are not allowed to see attachments." %}
+        </div>
     {% endif %}
 </div>
 
-{% if perms|add_attachment %}
-    {% if user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
-        <div class="file-attachment-accessibility-form">
-            <div class="create">
-                {% crispy accessibility_form %}
+{% if perms|add_attachment or perms|change_attachment %}
+    {% if not object.structure or user.profile.structure == object.structure or perms.authent.can_bypass_structure %}
+    <div class="modal fade" id="attachment-accessibility-form-modal" tabindex="-1" role="dialog" aria-labelledby="attachment-accessibility-form-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"
+                        id="attachment-accessibility-form-modal-title"
+                        data-add-title="{% trans "New file attachment" %}"
+                        data-update-title="{% trans "Update" %}">
+                        {% trans "New file attachment" %}
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="{% trans "Close" %}">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body file-attachment-accessibility-form">
+                    {% if perms|add_attachment %}
+                        <div class="create">
+                            {% crispy accessibility_form %}
+                        </div>
+                    {% endif %}
+                    <div class="update d-none"></div>
+                    <div class="loading text-center py-4 d-none">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only">{% trans "Loading..." %}</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="update"></div>
         </div>
+    </div>
     {% endif %}
 {% endif %}
 
 <div class="confirm-modal-accessibility"
-     data-confirm-delete-heading="{% trans " Confirm file deletion" %}"
-data-confirm-delete-msg="{% trans "Are you sure to delete this file {file} ?" %}"
-data-confirm-delete-close-button="{% trans "Cancel" %}"
-data-confirm-delete-confirm-button="{% trans "Delete" %}"></div>
+     data-confirm-delete-heading="{% trans "Confirm file deletion" %}"
+     data-confirm-delete-msg="{% trans "Are you sure to delete this file {file} ?" %}"
+     data-confirm-delete-close-button="{% trans "Cancel" %}"
+     data-confirm-delete-confirm-button="{% trans "Delete" %}"></div>
 
 <script type="text/javascript" src="{% static "trekking/js/attachment_accessibility.js" %}"></script>

@@ -140,9 +140,9 @@ class EntityAttachmentTestCase(TestCase):
             f'<form  action="/add-accessibility-for/trekking/trek/{self.object.pk}/"'.encode(),
             html.content,
         )
-        self.assertIn(
-            f'<form  action="/paperclip/add-for/trekking/trek/{self.object.pk}/"'.encode(),
-            html.content,
+        self.assertRegex(
+            html.content.decode(),
+            rf'<form\s+action="/paperclip/add-for/trekking/trek/{self.object.pk}/"',
         )
 
     def test_create_attachments_accessibility_object_other_structure(self):
@@ -245,6 +245,107 @@ class EntityAttachmentTestCase(TestCase):
             b"You are not allowed to modify attachments on this object, this object is not from the same structure.",
             html,
         )
+
+    def test_bootstrap4_attachment_templates_same_structure(self):
+        self.createAttachment(self.object)
+        user = UserFactory()
+        profile = user.profile
+        profile.structure = self.object.structure
+        profile.save()
+        for codename in (
+            "read_trek",
+            "read_attachment",
+            "add_attachment",
+            "change_attachment",
+            "delete_attachment",
+        ):
+            user.user_permissions.add(Permission.objects.get(codename=codename))
+        self.client.force_login(user)
+        response = self.client.get(self.object.get_detail_url())
+
+        html = response.content
+        self.assertTemplateUsed(
+            response, template_name="paperclip/bootstrap4/attachment_list.html"
+        )
+        self.assertTemplateUsed(response, template_name="common/attachment_table.html")
+        self.assertTemplateUsed(
+            response, template_name="paperclip/bootstrap4/_attachment_table.html"
+        )
+        self.assertIn(b"add-attachment-action", html)
+        self.assertIn(b'id="attachment-form-modal"', html)
+        self.assertIn(b'id="attachment-lightbox-modal"', html)
+        self.assertIn(b"update-action", html)
+        self.assertIn(b"delete-action", html)
+        modal_html = html.split(b'id="attachment-form-modal"', 1)[1].split(
+            b'id="attachment-lightbox-modal"', 1
+        )[0]
+        self.assertIn(b"attachment-modal-submit", modal_html)
+        self.assertNotIn(b'name="submit_attachment"', modal_html)
+
+    def test_bootstrap4_attachment_templates_other_structure_with_write_perms(self):
+        self.createAttachment(self.object)
+        user = UserFactory()
+        for codename in (
+            "read_trek",
+            "read_attachment",
+            "add_attachment",
+            "change_attachment",
+            "delete_attachment",
+        ):
+            user.user_permissions.add(Permission.objects.get(codename=codename))
+        self.client.force_login(user)
+        response = self.client.get(self.object.get_detail_url())
+
+        html = response.content
+        self.assertTemplateUsed(
+            response, template_name="paperclip/bootstrap4/attachment_list.html"
+        )
+        self.assertTemplateUsed(response, template_name="common/attachment_table.html")
+        self.assertTemplateUsed(
+            response, template_name="paperclip/bootstrap4/_attachment_table.html"
+        )
+        self.assertIn(
+            b"You are not allowed to modify attachments on this object, this object is not from the same structure.",
+            html,
+        )
+        self.assertNotIn(b"add-attachment-action", html)
+        self.assertNotIn(b"update-action", html)
+        self.assertNotIn(b"delete-action", html)
+
+    @override_settings(
+        ACCESSIBILITY_ATTACHMENTS_ENABLED=True,
+        ENABLE_HD_VIEWS=True,
+    )
+    def test_attachments_subtabs_shown_when_extra_sections_enabled(self):
+        self.user.user_permissions.add(Permission.objects.get(codename="read_trek"))
+        self.user.user_permissions.add(
+            Permission.objects.get(codename="read_attachment")
+        )
+        self.client.force_login(self.user)
+        response = self.client.get(self.object.get_detail_url())
+
+        html = response.content
+        self.assertTemplateUsed(response, template_name="common/attachments_panel.html")
+        self.assertIn(b'id="attachments-subtabs"', html)
+        self.assertIn(b'id="subtab-attachments-files"', html)
+        self.assertIn(b'id="subtab-attachments-accessibility"', html)
+        self.assertIn(b'id="subtab-attachments-hdviews"', html)
+
+    @override_settings(
+        ACCESSIBILITY_ATTACHMENTS_ENABLED=False,
+        ENABLE_HD_VIEWS=False,
+    )
+    def test_attachments_subtabs_hidden_when_only_standard_attachments(self):
+        self.user.user_permissions.add(Permission.objects.get(codename="read_trek"))
+        self.user.user_permissions.add(
+            Permission.objects.get(codename="read_attachment")
+        )
+        self.client.force_login(self.user)
+        response = self.client.get(self.object.get_detail_url())
+
+        html = response.content
+        self.assertTemplateUsed(response, template_name="common/attachments_panel.html")
+        self.assertNotIn(b'id="attachments-subtabs"', html)
 
 
 class SetUpTestDataMixin:
