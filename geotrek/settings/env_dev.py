@@ -33,6 +33,8 @@ def show_toolbar(request):
 
     if 'auth_token' in request.GET:
         return False
+    if '/mvt/' in request.path or request.path.endswith(('/tilejson', '/filter_infos.json')):
+        return False
     return default_show_toolbar(request)
 
 
@@ -42,7 +44,9 @@ DEBUG_TOOLBAR_CONFIG = {
 
 ALLOWED_HOSTS = ['*']
 
-MIDDLEWARE += (
+MIDDLEWARE = (
+    'django.middleware.gzip.GZipMiddleware',
+    *MIDDLEWARE,
     'debug_toolbar.middleware.DebugToolbarMiddleware',
 )
 

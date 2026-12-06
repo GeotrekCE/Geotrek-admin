@@ -23,7 +23,7 @@ class PathVectorLayerTest(TestCase):
             if obj.pk == path_named.pk:
                 self.assertEqual(obj.name, "Sentier des crêtes")
             elif obj.pk == path_unnamed.pk:
-                self.assertEqual(obj.name, f"path {path_unnamed.pk}")
+                self.assertEqual(obj.name, "")
 
     def test_vectortiles_v2_config_and_generation(self):
         path = PathFactory.create(name="GR 54", visible=True)
@@ -32,6 +32,7 @@ class PathVectorLayerTest(TestCase):
         layer = PathVectorLayer()
         self.assertIsInstance(layer, MapEntityVectorLayer)
         self.assertEqual(layer.get_id_field(), "id")
+        self.assertEqual(layer.get_max_zoom(), 15)
         self.assertEqual(layer.get_tile_fields(), ("name",))
         self.assertEqual(
             layer.get_tilejson_vector_layer()["fields"], {"name": "String"}
