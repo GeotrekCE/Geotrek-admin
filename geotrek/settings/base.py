@@ -365,6 +365,9 @@ CACHES = {
         "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
         "LOCATION": os.path.join(CACHE_ROOT, "fat"),
         "TIMEOUT": 2592000,  # 30 days
+        "OPTIONS": {
+            "MAX_ENTRIES": 50000,
+        },
     },
     "api_v2": {
         "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
