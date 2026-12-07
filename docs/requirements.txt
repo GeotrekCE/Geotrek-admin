@@ -33,7 +33,7 @@ docutils==0.21.2
     # via sphinx
 h11==0.16.0
     # via uvicorn
-idna==3.20
+idna==3.21
     # via
     #   -c ../requirements.txt
     #   anyio
