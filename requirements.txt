@@ -287,7 +287,7 @@ packaging==26.4
     #   onnxruntime
 palettable==3.3.3
     # via large-image
-paperclip==2.7.4
+paperclip==2.8.0
     # via
     #   geotrek (setup.py)
     #   mapentity
