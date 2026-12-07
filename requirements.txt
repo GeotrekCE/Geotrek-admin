@@ -472,7 +472,7 @@ webencodings==0.6.1
     #   cssselect2
     #   tinycss2
     #   tinyhtml5
-xmltodict==1.0.4
+xmltodict==1.0.5
     # via tif2geojson
 zc-lockfile==4.1
     # via zodb
