@@ -18,6 +18,7 @@ CHANGELOG
 **Improvements**
 
 * Defer unused raw geometry fields (``geom``, ``geom_3d``) in API v2 querysets, geometries being served from reprojected annotations
+* Serialize API v2 geometries directly in PostGIS via ``AsGeoJSON`` with raw JSON rendering (including reprojection of ``city`` and ``district`` endpoints to ``API_SRID``)
 
 
 2.128.0         (2026-12-01)
