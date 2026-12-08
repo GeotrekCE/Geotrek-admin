@@ -1,0 +1,67 @@
+{
+    "type": "FeatureCollection",
+    "name": "vigilance_area",
+    "features": [
+        {
+            "type": "Feature",
+            "properties":
+            {
+                "id": 3,
+                "name": "area 2",
+                "description": "description",
+                "impracticable": true,
+                "level": "Alerte",
+                "type": "Ecobuage",
+                "info": "ceci est une info pratique",
+                "url": "https://url.com",
+                "comment": "ceci est un commentaire privé",
+                "portals": "portail 1",
+                "sources": "source 2",
+                "start": "2026-11-03",
+            },
+            "geometry":
+            {
+                "type": "Polygon",
+                "coordinates":
+                [
+                    [
+                        [ -0.2286192, 44.5449901 ],
+                        [ 0.5143932, 44.1772278 ],
+                        [ 1.1811993, 46.5722731 ],
+                        [ -0.2286192, 44.5449901 ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties":
+            {
+                "id": 4,
+                "name": "area",
+                "description": null,
+                "impracticable": false,
+                "level": null,
+                "type": "Ecobuage",
+                "info": null,
+                "url": null,
+                "comment": null,
+                "portals": null,
+                "sources": null,
+            },
+            "geometry":
+            {
+                "type": "MultiPolygon",
+                "coordinates":
+                [
+                    [
+                        [ -0.2286192, 44.5449901 ],
+                        [ 0.5143932, 44.1772278 ],
+                        [ 1.1811993, 46.5722731 ],
+                        [ -0.2286192, 44.5449901 ]
+                    ]
+                ]
+            }
+        }
+    ]
+}

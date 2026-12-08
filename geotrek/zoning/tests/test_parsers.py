@@ -263,6 +263,29 @@ class VigilanceAreaParserTest(TestCase):
             point = Point(0, 0, settings.SRID)
             parser.filter_geom("geom", point)
 
+    def test_wrong_period_definition(self):
+        filename = os.path.join(
+            os.path.dirname(__file__), "data", "vigilance_area_wrong_period.geojson"
+        )
+        call_command(
+            "import",
+            "geotrek.zoning.parsers.VigilanceAreaGeoFileParser",
+            filename,
+            verbosity=0,
+        )
+        # only start is define
+        vigilance_area = VigilanceArea.objects.get(eid="3")
+        period = vigilance_area.periods.first()
+        self.assertEqual(period.start_date, datetime.date(2026, 11, 3))
+        self.assertEqual(period.end_date, None)
+        self.assertEqual(period.active_days, [])
+        self.assertEqual(period.annual, False)
+
+        # nothing is defined
+        vigilance_area = VigilanceArea.objects.get(eid="4")
+        period = vigilance_area.periods.count()
+        self.assertEqual(vigilance_area.periods.count(), 0)
+
 
 class TestDistrictOpenStreetMapParser(OpenStreetMapDistrictParser):
     provider = "OpenStreetMap"

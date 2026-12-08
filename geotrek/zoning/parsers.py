@@ -277,12 +277,18 @@ class VigilanceAreaGeoFileParser(ShapeParser):
 
     def save_periods(self, src, val):
         start_date, end_date, active_days, annual = val
+        if not start_date:
+            return None
         period = VigilancePeriod.objects.create(
             vigilance_area=self.obj,
             start_date=start_date,
             end_date=end_date or None,
-            active_days=active_days.split(self.separator),
-            annual=annual,
+            active_days=[
+                day.strip()
+                for day in (active_days or "").split(self.separator)
+                if day.strip()
+            ],
+            annual=annual or False,
         )
         return [period]
 

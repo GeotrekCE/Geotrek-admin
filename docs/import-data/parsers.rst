@@ -221,9 +221,40 @@ To import vigilance areas from a geo file (Geojson, Geopackage), make sure that:
 - ``info``: Practical information (text or HTML).
 - ``url``: URL of an external information page (text).
 - ``comment``: Private comment (text or HTML).
-- ``start``, ``end``, ``active_days``, ``annual``: Period definition. Only one period can be defined.
 - ``portals``: Target portals (text). To set several portals, separate them with commas.
 - ``sources``: Record sources (text). To set several sources, separate them with commas.
+
+**Period definition**
+
+A vigilance area can have at most one period when imported from a geo file.
+The period is optional: if ``start`` is empty or missing, no period is created
+and the values of the other period fields are ignored.
+
+- ``start``: Start date of the period (text, ISO 8601 format ``YYYY-MM-DD``, e.g. ``2026-12-08``).
+  Required to create a period.
+- ``end``: End date of the period (text, ISO 8601 format ``YYYY-MM-DD``).
+  If empty, the period has no end date.
+- ``active_days``: Days of the week when the vigilance area is active (text).
+  Separate the days with commas, each day being a number from ``0`` (Monday) to ``6`` (Sunday):
+
+  ============  ======  =======  =========  ========  ======  ========  ======
+  Value         ``0``   ``1``    ``2``      ``3``     ``4``   ``5``     ``6``
+  Day           Monday  Tuesday  Wednesday  Thursday  Friday  Saturday  Sunday
+  ============  ======  =======  =========  ========  ======  ========  ======
+
+  For example, ``0,1,2,3,4`` means from Monday to Friday. If empty, the area is active every day of the week.
+- ``annual``: Whether the period repeats every year (boolean). If empty, defaults to ``false``.
+
+Example of the period properties of a GeoJSON feature:
+
+.. code-block:: json
+
+   {
+       "start": "2026-11-03",
+       "end": "2026-11-25",
+       "active_days": "0,1,2,3,4",
+       "annual": true
+   }
 
 .. warning::
 
