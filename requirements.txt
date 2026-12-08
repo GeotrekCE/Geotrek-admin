@@ -13,7 +13,7 @@ attrs==26.1.0
     #   fiona
     #   jsonschema
     #   referencing
-bcrypt==5.0.0
+bcrypt==5.1.0
     # via django-flask-authent-backend
 beautifulsoup4==4.15.0
     # via mapentity
