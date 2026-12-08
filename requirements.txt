@@ -227,7 +227,7 @@ greenlet==3.5.6
     # via gevent
 gunicorn==27.0.1
     # via geotrek (setup.py)
-idna==3.20
+idna==3.21
     # via requests
 importlib-metadata==10.2.0
     # via pygal
