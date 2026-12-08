@@ -34,6 +34,7 @@ class InfrastructureViewSet(api_viewsets.GeotrekGeometricViewset):
             ),
             "conditions",
         )
+        .defer("geom", "geom_3d", "topo_object__geom", "topo_object__geom_3d")
         .order_by("pk")
     )
 

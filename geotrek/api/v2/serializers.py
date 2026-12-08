@@ -1160,6 +1160,7 @@ if "geotrek.trekking" in settings.INSTALLED_APPS:
                         )
                     ),
                 )
+                .defer("geom_3d", "topo_object__geom_3d")
             )
             FinalClass = override_serializer(
                 self.context.get("request").GET.get("format"), TrekSerializer

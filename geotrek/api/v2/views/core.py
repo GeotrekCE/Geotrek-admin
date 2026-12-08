@@ -28,6 +28,7 @@ class PathViewSet(api_viewsets.GeotrekGeometricViewset):
             .annotate(
                 geom3d_transformed=Transform(F("geom_3d"), settings.API_SRID),
             )
+            .defer("geom", "geom_3d")
             .order_by("pk")
         )  # Required for reliable pagination
         return queryset

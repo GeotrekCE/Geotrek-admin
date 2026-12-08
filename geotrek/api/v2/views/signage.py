@@ -40,6 +40,7 @@ class SignageViewSet(api_viewsets.GeotrekGeometricViewset):
                 ),
             ),
         )
+        .defer("geom", "geom_3d", "topo_object__geom", "topo_object__geom_3d")
         .order_by("pk")
     )
 

@@ -43,7 +43,9 @@ class SiteViewSet(api_viewsets.GeotrekGeometricViewset):
                         "view_points",
                         queryset=HDViewPoint.objects.select_related(
                             "content_type", "license"
-                        ).annotate(
+                        )
+                        .defer("geom")
+                        .annotate(
                             geom_transformed=Transform(F("geom"), settings.API_SRID)
                         ),
                     ),

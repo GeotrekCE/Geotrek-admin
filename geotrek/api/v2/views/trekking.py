@@ -39,7 +39,7 @@ class TrekViewSet(api_viewsets.GeotrekGeometricViewset):
         impracticable_vigilance_areas = get_impracticable_vigilance_areas(self.request)
 
         with translation.override(self.request.GET.get("language"), deactivate=True):
-            return (
+            qs = (
                 trekking_models.Trek.objects.existing()
                 .select_related("topo_object")
                 .prefetch_related(
@@ -67,7 +67,9 @@ class TrekViewSet(api_viewsets.GeotrekGeometricViewset):
                         "view_points",
                         queryset=HDViewPoint.objects.select_related(
                             "content_type", "license"
-                        ).annotate(
+                        )
+                        .defer("geom")
+                        .annotate(
                             geom_transformed=Transform(F("geom"), settings.API_SRID)
                         ),
                     ),
@@ -82,6 +84,9 @@ class TrekViewSet(api_viewsets.GeotrekGeometricViewset):
                 )
                 .order_by("name")
             )  # Required for reliable pagination
+            if self.action not in ("dem", "profile"):
+                qs = qs.defer("geom_3d", "topo_object__geom_3d")
+            return qs
 
     @cache_response_detail()
     def retrieve(self, request, pk=None, format=None):
@@ -276,12 +281,13 @@ class POIViewSet(api_viewsets.GeotrekGeometricViewset):
             ),
             Prefetch(
                 "view_points",
-                queryset=HDViewPoint.objects.select_related(
-                    "content_type", "license"
-                ).annotate(geom_transformed=Transform(F("geom"), settings.API_SRID)),
+                queryset=HDViewPoint.objects.select_related("content_type", "license")
+                .defer("geom")
+                .annotate(geom_transformed=Transform(F("geom"), settings.API_SRID)),
             ),
         )
         .annotate(geom3d_transformed=Transform(F("geom_3d"), settings.API_SRID))
+        .defer("geom", "geom_3d", "topo_object__geom", "topo_object__geom_3d")
         .order_by("pk")
     )  # Required for reliable pagination
 
@@ -374,5 +380,6 @@ class ServiceViewSet(api_viewsets.GeotrekGeometricViewset):
             ),
         )
         .annotate(geom3d_transformed=Transform(F("geom_3d"), settings.API_SRID))
+        .defer("geom", "geom_3d", "topo_object__geom", "topo_object__geom_3d")
         .order_by("pk")
     )

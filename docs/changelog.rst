@@ -15,6 +15,10 @@ CHANGELOG
 * Fix import of zipped shapefiles whose ``.shp`` file is not named like the archive
 * Remove default start date in vigilance period model
 
+**Improvements**
+
+* Defer unused raw geometry fields (``geom``, ``geom_3d``) in API v2 querysets, geometries being served from reprojected annotations
+
 
 2.128.0         (2026-12-01)
 ----------------------------
