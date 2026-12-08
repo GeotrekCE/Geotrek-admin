@@ -5,6 +5,14 @@ CHANGELOG
 2.128.1+dev     (XXXX-XX-XX)
 ----------------------------
 
+**Bug fixes**
+
+* Vigilance areas geo file import: only create a period when ``start`` is defined, and handle empty ``end``, ``active_days`` and ``annual`` values
+
+**Improvements**
+
+* Clarify the error message when a vigilance period start date is after its end date ("Start date must be before end date")
+
 
 2.128.1         (2026-12-03)
 ----------------------------
