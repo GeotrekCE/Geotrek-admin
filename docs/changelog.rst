@@ -5,6 +5,11 @@ CHANGELOG
 2.128.1+dev     (XXXX-XX-XX)
 ----------------------------
 
+**UI/UX**
+
+* Admin: display translated fields in tabs for feedback report statuses and sensitivity rules, species and sport practices
+* Admin: show the ID in the first column and make both the ID and the name clickable in the lists of touristic content categories, practices and difficulty levels
+
 
 2.128.1         (2026-12-03)
 ----------------------------
