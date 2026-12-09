@@ -5,6 +5,10 @@ CHANGELOG
 2.128.1+dev     (XXXX-XX-XX)
 ----------------------------
 
+**Improvements**
+
+* Add filter on structures in the users list of the Django admin
+
 
 2.128.1         (2026-12-03)
 ----------------------------

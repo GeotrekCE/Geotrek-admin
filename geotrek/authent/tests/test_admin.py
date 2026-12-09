@@ -71,3 +71,16 @@ class UserAdminTestCase(TestCase):
         response = self.client.get(f"/admin/auth/user/{self.user.pk}/change/")
         self.assertContains(response, "Save")
         self.assertContains(response, "Delete")
+
+    def test_user_list_filter_by_structure(self):
+        structure = factories.StructureFactory(name="Filtered structure")
+        other_structure = factories.StructureFactory(name="Other structure")
+        profile = factories.UserProfileFactory(structure=structure)
+        other_profile = factories.UserProfileFactory(structure=other_structure)
+        response = self.client.get(
+            f"/admin/auth/user/?userprofile__structure__id__exact={structure.pk}"
+        )
+        self.assertEqual(response.status_code, 200)
+        users = response.context["cl"].result_list
+        self.assertIn(profile.user, users)
+        self.assertNotIn(other_profile.user, users)

@@ -32,6 +32,8 @@ class UserProfileAdmin(UserAdmin):
         "is_staff",
         "is_superuser",
     )
+    list_filter = UserAdmin.list_filter + ("userprofile__structure",)
+    list_select_related = ("userprofile__structure",)
     inlines = [UserProfileInline]
 
     def get_readonly_fields(self, request, obj=None):
