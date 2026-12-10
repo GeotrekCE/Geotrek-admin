@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib.admin.sites import AdminSite
 from django.contrib.contenttypes.models import ContentType
 from django.test import TestCase
 from django.urls import reverse
@@ -7,8 +8,13 @@ from mapentity.tests.factories import SuperUserFactory
 from geotrek.common.models import Attachment, FileType
 from geotrek.common.tests.factories import TargetPortalFactory
 from geotrek.common.utils.testdata import get_dummy_uploaded_image
-from geotrek.flatpages.models import FlatPage, MenuItem
-from geotrek.flatpages.tests.factories import FlatPageFactory, MenuItemFactory
+from geotrek.flatpages.admin import AlertAdmin
+from geotrek.flatpages.models import Alert, FlatPage, MenuItem
+from geotrek.flatpages.tests.factories import (
+    AlertFactory,
+    FlatPageFactory,
+    MenuItemFactory,
+)
 
 
 def _flatten(fieldsets):
@@ -353,3 +359,38 @@ class MenuItemAdminFormViewsTestCase(TestCase):
             object_id=menu_item.id, content_type=menu_item_content_type
         ).all()
         self.assertEqual(len(qs), 0)
+
+
+class AlertAdminTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = SuperUserFactory.create()
+        cls.portal = TargetPortalFactory.create(name="portal")
+
+    def setUp(self):
+        self.client.force_login(self.user)
+
+    def test_creation(self):
+        post_data = {
+            "name_fr": "Alert fr",
+            "name_en": "Alert en",
+            "type": "modal",
+            "portals": [self.portal.id],
+            "published_fr": True,
+            "published_en": True,
+            "content_fr": "<p>Content fr</p>",
+            "content_en": "<p>Content en</p>",
+        }
+
+        self.client.post(reverse("admin:flatpages_alert_add"), post_data)
+        self.assertEqual(Alert.objects.get().name_en, "Alert en")
+
+    def test_portals_display_as_list(self):
+        portal1 = TargetPortalFactory(name="Portal1")
+        portal2 = TargetPortalFactory(name="Portal2")
+        alert = AlertFactory.create(portals=[portal1, portal2])
+
+        admin = AlertAdmin(Alert, AdminSite())
+        portals = admin.portals_for_display(alert)
+
+        self.assertEqual(portals, "Portal1, Portal2")

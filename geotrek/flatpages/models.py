@@ -94,3 +94,35 @@ class MenuItem(
 
     def __str__(self):
         return self.title
+
+
+class Alert(BasePublishableMixin, TimeStampedModelMixin):
+    class Type(models.TextChoices):
+        MODAL = "modal", _("Modal window")
+        BANNER = "banner", _("Banner")
+
+    name = models.CharField(verbose_name=_("Name"), max_length=128)
+    type = models.CharField(
+        choices=Type.choices,
+        default=Type.MODAL,
+        max_length=8,
+        verbose_name=_("Type"),
+    )
+    content = models.TextField(
+        verbose_name=_("Content"),
+        help_text=_("Alert content"),
+    )
+    # If no portal is specified in the request, the published alert that has no associated portal is returned
+    portals = models.ManyToManyField(
+        "common.TargetPortal",
+        blank=True,
+        related_name="alerts",
+        verbose_name=_("Portals"),
+    )
+
+    class Meta:
+        verbose_name = _("Alert")
+        verbose_name_plural = _("Alerts")
+
+    def __str__(self):
+        return self.name
