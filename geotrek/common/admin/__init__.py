@@ -183,7 +183,7 @@ class ProviderAdmin(admin.ModelAdmin):
     search_fields = ("name",)
 
 
-class PracticeCategoryAdmin(admin.ModelAdmin):
+class PracticeCategoryAdmin(TabbedTranslationAdmin):
     list_display = ("name", "trek_practices", "outdoor_practices")
     search_fields = ("name",)
 
