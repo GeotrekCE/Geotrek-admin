@@ -479,6 +479,18 @@ class AccessMean(TimeStampedModelMixin):
         return self.label
 
 
+class PracticeCategory(TimeStampedModelMixin):
+    name = models.CharField(verbose_name=_("Name"), max_length=128)
+
+    class Meta:
+        verbose_name = _("Practice category")
+        verbose_name_plural = _("Practice categories")
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+
 class Provider(TimeStampedModelMixin):
     name = models.CharField(verbose_name=_("Name"), max_length=1024, unique=True)
     link_template = models.TextField(

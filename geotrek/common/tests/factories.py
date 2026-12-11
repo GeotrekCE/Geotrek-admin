@@ -172,3 +172,10 @@ class AnnotationCategoryFactory(factory.django.DjangoModelFactory):
 
     label = factory.Sequence(lambda n: f"Annotation Type {n}")
     pictogram = factory.django.ImageField()
+
+
+class PracticeCategoryFactory(factory.django.DjangoModelFactory):
+    class Meta:
+        model = models.PracticeCategory
+
+    name = factory.Sequence(lambda n: f"Practice category {n}")
