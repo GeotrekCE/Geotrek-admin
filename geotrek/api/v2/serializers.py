@@ -1626,7 +1626,7 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
 
         class Meta:
             model = outdoor_models.Practice
-            fields = ("id", "name", "sector", "pictogram", "practice_category")
+            fields = ("id", "name", "pictogram", "practice_category")
 
     class SiteTypeSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
         name = serializers.SerializerMethodField()
@@ -1648,16 +1648,6 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
             model = outdoor_models.CourseType
             fields = ("id", "name", "practice")
 
-    class SectorSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
-        name = serializers.SerializerMethodField()
-
-        def get_name(self, obj):
-            return get_translation_or_dict("name", self, obj)
-
-        class Meta:
-            model = outdoor_models.Practice
-            fields = ("id", "name")
-
     class SiteSerializer(
         PDFSerializerMixin,
         DynamicFieldsMixin,
@@ -1678,7 +1668,7 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
             read_only=True, source="geom_transformed", precision=7
         )
         attachments = AttachmentSerializer(many=True, source="sorted_attachments")
-        sector = serializers.SerializerMethodField()
+        practice_category = serializers.SerializerMethodField()
         courses = serializers.SerializerMethodField()
         courses_uuids = serializers.SerializerMethodField()
         children = serializers.SerializerMethodField()
@@ -1760,9 +1750,9 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
                 obj.get_children(), "uuid"
             )
 
-        def get_sector(self, obj):
-            if obj.practice and obj.practice.sector:
-                return obj.practice.sector_id
+        def get_practice_category(self, obj):
+            if obj.practice and obj.practice.practice_category:
+                return obj.practice.practice_category.id
             return None
 
         class Meta:
@@ -1794,9 +1784,9 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
                 "parent_uuid",
                 "portal",
                 "practice",
+                "practice_category",
                 "provider",
                 "ratings",
-                "sector",
                 "source",
                 "structure",
                 "themes",

@@ -78,7 +78,6 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
         OutdoorPracticeViewSet,  # noqa
         OutdoorRatingScaleViewSet,  # noqa
         OutdoorRatingViewSet,  # noqa
-        SectorViewSet,  # noqa
         SiteTypeViewSet,  # noqa
         SiteViewSet,  # noqa
     )

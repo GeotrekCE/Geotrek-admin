@@ -353,10 +353,10 @@ SITE_PROPERTIES_JSON_STRUCTURE = sorted(
         "period",
         "portal",
         "practice",
+        "practice_category",
         "provider",
         "pdf",
         "ratings",
-        "sector",
         "source",
         "structure",
         "themes",
@@ -372,10 +372,8 @@ SITE_PROPERTIES_JSON_STRUCTURE = sorted(
 )
 
 OUTDOORPRACTICE_PROPERTIES_JSON_STRUCTURE = sorted(
-    ["id", "name", "practice_category", "sector", "pictogram"]
+    ["id", "name", "practice_category", "pictogram"]
 )
-
-OUTDOOR_SECTOR_PROPERTIES_JSON_STRUCTURE = sorted(["id", "name"])
 
 SITETYPE_PROPERTIES_JSON_STRUCTURE = sorted(["id", "name", "practice"])
 
@@ -960,8 +958,7 @@ class BaseApiTest(TestCase):
         cls.signage = signage_factory.SignageFactory(
             type=cls.signagetype, published=True
         )
-        cls.sector = outdoor_factory.SectorFactory()
-        cls.outdoor_practice = outdoor_factory.PracticeFactory(sector=cls.sector)
+        cls.outdoor_practice = outdoor_factory.PracticeFactory()
         cls.site2 = outdoor_factory.SiteFactory(practice=None)
         cls.site2.portal.set([cls.portal])
         cls.theme3 = common_factory.ThemeFactory()
@@ -1513,14 +1510,6 @@ class BaseApiTest(TestCase):
         return self.client.get(
             reverse("apiv2:signage-direction-detail", args=(id_signagedirection,)),
             params,
-        )
-
-    def get_sector_list(self, params=None):
-        return self.client.get(reverse("apiv2:outdoor-sector-list"), params)
-
-    def get_sector_detail(self, id_sector, params=None):
-        return self.client.get(
-            reverse("apiv2:outdoor-sector-detail", args=(id_sector,)), params
         )
 
     def get_hdviewpoint_list(self, params=None):
@@ -2322,15 +2311,6 @@ class APIAccessAnonymousTestCase(BaseApiTest):
 
     def test_route_list(self):
         self.check_number_elems_response(self.get_route_list(), trek_models.Route)
-
-    def test_sector_detail(self):
-        self.check_structure_response(
-            self.get_sector_detail(self.sector.pk),
-            OUTDOOR_SECTOR_PROPERTIES_JSON_STRUCTURE,
-        )
-
-    def test_sector_list(self):
-        self.check_number_elems_response(self.get_sector_list(), outdoor_models.Sector)
 
     def test_hdviewpoint_detail(self):
         self.check_structure_response(
