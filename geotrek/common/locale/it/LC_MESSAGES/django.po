@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:24+0000\n"
+"POT-Creation-Date: 2026-12-10 13:38+0000\n"
 "PO-Revision-Date: 2025-10-22 09:00+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Italian <https://weblate.makina-corpus.net/projects/geotrek-admin/common/it/>\n"
@@ -28,6 +28,12 @@ msgid "Title"
 msgstr ""
 
 msgid "Related to"
+msgstr ""
+
+msgid "Trek practices"
+msgstr ""
+
+msgid "Outdoor practices"
 msgstr ""
 
 msgid "Common"
@@ -325,6 +331,12 @@ msgid "Access mean"
 msgstr ""
 
 msgid "Access means"
+msgstr ""
+
+msgid "Practice category"
+msgstr ""
+
+msgid "Practice categories"
 msgstr ""
 
 msgid "Link template"

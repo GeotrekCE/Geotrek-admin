@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:24+0000\n"
+"POT-Creation-Date: 2026-12-10 13:38+0000\n"
 "PO-Revision-Date: 2025-10-22 09:00+0000\n"
 "Last-Translator: Emmanuelle Helly <emmanuelle.helly@makina-corpus.com>\n"
 "Language-Team: French <https://weblate.makina-corpus.net/projects/geotrek-admin/common/fr/>\n"
@@ -29,6 +29,12 @@ msgstr "Titre"
 
 msgid "Related to"
 msgstr "Associé à"
+
+msgid "Trek practices"
+msgstr "Pratiques d'itinéraire"
+
+msgid "Outdoor practices"
+msgstr "Pratiques outdoor"
 
 msgid "Common"
 msgstr "Commun"
@@ -326,6 +332,12 @@ msgstr "Moyen d'accès"
 
 msgid "Access means"
 msgstr "Moyens d'accès"
+
+msgid "Practice category"
+msgstr "Catégorie de pratique"
+
+msgid "Practice categories"
+msgstr "Catégories de pratique"
 
 msgid "Link template"
 msgstr "Modèle du lien"
