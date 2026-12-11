@@ -12,6 +12,7 @@ from .common import (
     HDViewPointViewSet,  # noqa
     LabelViewSet,  # noqa
     OrganismViewSet,  # noqa
+    PracticeCategoryViewSet,  # noqa
     ReservationSystemViewSet,  # noqa
     SourceViewSet,  # noqa
     TargetPortalViewSet,  # noqa

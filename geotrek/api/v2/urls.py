@@ -24,6 +24,11 @@ router.register(
     api_views.AnnotationCategoryViewSet,
     basename="annotation-category",
 )
+router.register(
+    "practice_category",
+    api_views.PracticeCategoryViewSet,
+    basename="practice-category",
+)
 if "geotrek.core" in settings.INSTALLED_APPS:
     router.register("path", api_views.PathViewSet, basename="path")
 if "geotrek.infrastructure" in settings.INSTALLED_APPS:

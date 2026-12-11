@@ -162,3 +162,8 @@ class AnnotationCategoryViewSet(api_viewsets.GeotrekViewSet):
     filter_backends = api_viewsets.GeotrekViewSet.filter_backends
     serializer_class = api_serializers.AnnotationCategorySerializer
     queryset = common_models.AnnotationCategory.objects.all()
+
+
+class PracticeCategoryViewSet(api_viewsets.GeotrekViewSet):
+    serializer_class = api_serializers.PracticeCategorySerializer
+    queryset = common_models.PracticeCategory.objects.all()

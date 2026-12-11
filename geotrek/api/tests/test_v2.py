@@ -72,6 +72,10 @@ from geotrek.zoning.tests import factories as zoning_factory
 
 ANNOTATION_CATEGORY_DETAIL_JSON_STRUCTURE = sorted(["id", "label", "pictogram"])
 
+PRACTICE_CATEGORY_DETAIL_JSON_STRUCTURE = sorted(
+    ["id", "name", "trek_practices", "outdoor_practices"]
+)
+
 PAGINATED_JSON_STRUCTURE = sorted(
     [
         "count",
@@ -368,7 +372,7 @@ SITE_PROPERTIES_JSON_STRUCTURE = sorted(
 )
 
 OUTDOORPRACTICE_PROPERTIES_JSON_STRUCTURE = sorted(
-    ["id", "name", "sector", "pictogram"]
+    ["id", "name", "practice_category", "sector", "pictogram"]
 )
 
 OUTDOOR_SECTOR_PROPERTIES_JSON_STRUCTURE = sorted(["id", "name"])
@@ -967,6 +971,13 @@ class BaseApiTest(TestCase):
         cls.annotationcategory = common_factory.AnnotationCategoryFactory(
             label="A category"
         )
+        cls.practicecategory = common_factory.PracticeCategoryFactory(
+            name="A practice category"
+        )
+        cls.practice.practice_category = cls.practicecategory
+        cls.practice.save()
+        cls.outdoor_practice.practice_category = cls.practicecategory
+        cls.outdoor_practice.save()
         annotations = {
             "type": "FeatureCollection",
             "features": [
@@ -1526,6 +1537,15 @@ class BaseApiTest(TestCase):
     def get_annotationcategory_detail(self, id_annotationcategory, params=None):
         return self.client.get(
             reverse("apiv2:annotation-category-detail", args=(id_annotationcategory,)),
+            params,
+        )
+
+    def get_practicecategory_list(self, params=None):
+        return self.client.get(reverse("apiv2:practice-category-list"), params)
+
+    def get_practicecategory_detail(self, id_practicecategory, params=None):
+        return self.client.get(
+            reverse("apiv2:practice-category-detail", args=(id_practicecategory,)),
             params,
         )
 
@@ -2332,6 +2352,19 @@ class APIAccessAnonymousTestCase(BaseApiTest):
     def test_annotationcategory_list(self):
         self.check_number_elems_response(
             self.get_annotationcategory_list(), common_models.AnnotationCategory
+        )
+
+    def test_practicecategory_detail(self):
+        response = self.get_practicecategory_detail(self.practicecategory.pk)
+        self.check_structure_response(response, PRACTICE_CATEGORY_DETAIL_JSON_STRUCTURE)
+        json_response = response.json()
+        self.assertEqual(json_response["name"], self.practicecategory.name)
+        self.assertEqual(json_response["trek_practices"], [self.practice.pk])
+        self.assertEqual(json_response["outdoor_practices"], [self.outdoor_practice.pk])
+
+    def test_practicecategory_list(self):
+        self.check_number_elems_response(
+            self.get_practicecategory_list(), common_models.PracticeCategory
         )
 
     def test_route_detail(self):

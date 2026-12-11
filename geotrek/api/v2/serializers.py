@@ -128,6 +128,7 @@ if "geotrek.trekking" in settings.INSTALLED_APPS:
                 "name",
                 "order",
                 "pictogram",
+                "practice_category",
             )
 
     class TrekRatingScaleSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
@@ -367,6 +368,15 @@ class LabelSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
     class Meta:
         model = common_models.Label
         fields = ("id", "advice", "filter", "name", "pictogram")
+
+
+class PracticeCategorySerializer(DynamicFieldsMixin, serializers.ModelSerializer):
+    class Meta:
+        model = common_models.PracticeCategory
+
+        fields = ("id", "name", "trek_practices")
+        if "geotrek.outdoor" in settings.INSTALLED_APPS:
+            fields += ("outdoor_practices",)
 
 
 class HDViewPointSerializer(TimeStampedSerializer):
@@ -1616,7 +1626,7 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
 
         class Meta:
             model = outdoor_models.Practice
-            fields = ("id", "name", "sector", "pictogram")
+            fields = ("id", "name", "sector", "pictogram", "practice_category")
 
     class SiteTypeSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
         name = serializers.SerializerMethodField()
