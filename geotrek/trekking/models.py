@@ -84,6 +84,14 @@ class OrderedTrekChild(models.Model):
 
 class Practice(TimeStampedModelMixin, PictogramMixin):
     name = models.CharField(verbose_name=_("Name"), max_length=128)
+    practice_category = models.ForeignKey(
+        "common.PracticeCategory",
+        verbose_name=_("Practice category"),
+        related_name="trek_practices",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+    )
     distance = models.IntegerField(
         verbose_name=_("Distance"),
         blank=True,
