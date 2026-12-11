@@ -68,3 +68,9 @@ ALTER TABLE outdoor_course ALTER COLUMN descent SET DEFAULT 0;
 ALTER TABLE outdoor_course ALTER COLUMN min_elevation SET DEFAULT 0;
 ALTER TABLE outdoor_course ALTER COLUMN max_elevation SET DEFAULT 0;
 ALTER TABLE outdoor_course ALTER COLUMN slope SET DEFAULT 0.0;
+
+-- Practice
+-----------
+-- name
+-- sector
+-- practice_category
