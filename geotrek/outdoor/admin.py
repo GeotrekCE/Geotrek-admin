@@ -31,7 +31,7 @@ class SectorAdmin(MergeActionMixin, TabbedTranslationAdmin):
 
 @admin.register(Practice)
 class PracticeAdmin(MergeActionMixin, TabbedTranslationAdmin):
-    list_display = ("name", "sector", "pictogram_img")
+    list_display = ("name", "practice_category", "sector", "pictogram_img")
     list_filter = ("sector",)
     search_fields = ("name",)
     merge_field = "name"

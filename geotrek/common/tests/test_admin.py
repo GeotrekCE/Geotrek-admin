@@ -1,22 +1,31 @@
 from django.conf import settings
+from django.contrib import admin
 from django.contrib.contenttypes.models import ContentType
 from django.test import TestCase
 from django.urls import reverse
 from mapentity.tests.factories import SuperUserFactory
 from paperclip.models import random_suffix_regexp
 
-from geotrek.common.models import Attachment, FileType, Theme
+from geotrek.common.admin import PracticeCategoryAdmin
+from geotrek.common.models import Attachment, FileType, PracticeCategory, Theme
 from geotrek.common.tests.factories import (
     AnnotationCategoryFactory,
     AttachmentImageFactory,
     HDViewPointFactory,
+    PracticeCategoryFactory,
     ThemeFactory,
+)
+from geotrek.outdoor.tests.factories import (
+    PracticeFactory as OutdoorPracticeFactory,
 )
 from geotrek.trekking.models import POI, DifficultyLevel, Trek
 from geotrek.trekking.tests.factories import (
     DifficultyLevelFactory,
     POIFactory,
     TrekFactory,
+)
+from geotrek.trekking.tests.factories import (
+    PracticeFactory as TrekPracticeFactory,
 )
 
 
@@ -255,3 +264,38 @@ class HDViewPointAdminTest(TestCase):
         )
         response = self.client.get(delete_url)
         self.assertEqual(response.status_code, 200)
+
+
+class PracticeCategoryAdminTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = SuperUserFactory.create()
+        cls.category = PracticeCategoryFactory.create(name="A practice category")
+        cls.trek_practice = TrekPracticeFactory.create(
+            name="Walking", practice_category=cls.category
+        )
+        cls.outdoor_practice = OutdoorPracticeFactory.create(
+            name="Hiking", practice_category=cls.category
+        )
+
+    def setUp(self):
+        self.client.force_login(self.user)
+
+    def test_changelist_practicecategory(self):
+        list_url = reverse("admin:common_practicecategory_changelist")
+        response = self.client.get(list_url)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.category.name)
+        self.assertContains(response, self.trek_practice.name)
+        self.assertContains(response, self.outdoor_practice.name)
+
+    def test_search_practicecategory(self):
+        list_url = reverse("admin:common_practicecategory_changelist")
+        response = self.client.get(list_url, {"q": "practice category"})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.category.name)
+
+    def test_outdoor_practices_without_outdoor_module(self):
+        model_admin = PracticeCategoryAdmin(PracticeCategory, admin.site)
+        with self.modify_settings(INSTALLED_APPS={"remove": "geotrek.outdoor"}):
+            self.assertEqual(model_admin.outdoor_practices(self.category), "-")

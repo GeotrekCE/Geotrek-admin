@@ -45,7 +45,15 @@ class TrekNetworkAdmin(MergeActionMixin, TabbedTranslationAdmin):
 
 
 class PracticeAdmin(MergeActionMixin, TabbedTranslationAdmin):
-    list_display = ("id", "name", "order", "cirkwi", "distance", "pictogram_img")
+    list_display = (
+        "id",
+        "name",
+        "practice_category",
+        "order",
+        "cirkwi",
+        "distance",
+        "pictogram_img",
+    )
     search_fields = ("name",)
     merge_field = "name"
 
