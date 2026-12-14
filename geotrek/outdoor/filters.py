@@ -7,8 +7,8 @@ from django_filters.filters import (
 )
 
 from geotrek.authent.filters import StructureRelatedFilterSet
-from geotrek.common.models import Organism, Provider
-from geotrek.outdoor.models import Course, Practice, Sector, Site
+from geotrek.common.models import Organism, PracticeCategory, Provider
+from geotrek.outdoor.models import Course, Practice, Site
 from geotrek.zoning.filters import ZoningFilterSet
 
 
@@ -28,10 +28,10 @@ class SiteFilterSet(ZoningFilterSet, StructureRelatedFilterSet):
         method="filter_super",
         widget=autocomplete.Select2Multiple(),
     )
-    sector = ModelMultipleChoiceFilter(
-        queryset=Sector.objects.all(),
-        method="filter_sector",
-        label=_("Sector"),
+    practice_category = ModelMultipleChoiceFilter(
+        queryset=PracticeCategory.objects.all(),
+        method="filter_practice_category",
+        label=_("Practice category"),
         widget=autocomplete.Select2Multiple(),
     )
     managers = ModelMultipleChoiceFilter(
@@ -51,7 +51,7 @@ class SiteFilterSet(ZoningFilterSet, StructureRelatedFilterSet):
         fields = [
             *StructureRelatedFilterSet.Meta.fields,
             "published",
-            "sector",
+            "practice_category",
             "practice",
             "labels",
             "themes",
@@ -76,10 +76,12 @@ class SiteFilterSet(ZoningFilterSet, StructureRelatedFilterSet):
             return qs
         return qs.filter(**{f"{name}__in": values}).get_ancestors(include_self=True)
 
-    def filter_sector(self, qs, name, values):
+    def filter_practice_category(self, qs, name, values):
         if not values:
             return qs
-        return qs.filter(practice__sector__in=values).get_ancestors(include_self=True)
+        return qs.filter(practice__practice_category__in=values).get_ancestors(
+            include_self=True
+        )
 
     def filter_manager(self, qs, name, values):
         if not values:
@@ -112,7 +114,7 @@ class CourseFilterSet(ZoningFilterSet, StructureRelatedFilterSet):
             *StructureRelatedFilterSet.Meta.fields,
             "published",
             "parent_sites",
-            "parent_sites__practice__sector",
+            "parent_sites__practice__practice_category",
             "parent_sites__practice",
             "parent_sites__labels",
             "parent_sites__themes",

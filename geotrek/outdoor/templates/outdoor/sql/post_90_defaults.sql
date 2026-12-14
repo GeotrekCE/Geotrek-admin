@@ -72,5 +72,4 @@ ALTER TABLE outdoor_course ALTER COLUMN slope SET DEFAULT 0.0;
 -- Practice
 -----------
 -- name
--- sector
 -- practice_category

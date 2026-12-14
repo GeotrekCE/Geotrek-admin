@@ -4,23 +4,16 @@ from django.contrib.contenttypes.models import ContentType
 from mapentity.tests.factories import UserFactory
 
 from geotrek.authent.tests.factories import StructureRelatedDefaultFactory
+from geotrek.common.tests.factories import PracticeCategoryFactory
 from geotrek.outdoor.models import (
     Course,
     CourseType,
     Practice,
     Rating,
     RatingScale,
-    Sector,
     Site,
     SiteType,
 )
-
-
-class SectorFactory(factory.django.DjangoModelFactory):
-    class Meta:
-        model = Sector
-
-    name = "Sector"
 
 
 class PracticeFactory(factory.django.DjangoModelFactory):
@@ -28,7 +21,7 @@ class PracticeFactory(factory.django.DjangoModelFactory):
         model = Practice
 
     name = "Practice"
-    sector = factory.SubFactory(SectorFactory)
+    practice_category = factory.SubFactory(PracticeCategoryFactory)
 
 
 class RatingScaleFactory(factory.django.DjangoModelFactory):

@@ -1,0 +1,19 @@
+{
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+        {
+            "id": 1,
+            "name": "White water",
+            "trek_practices": [],
+            "outdoor_practices": []
+        },
+        {
+            "id": 2,
+            "name": "Vertical",
+            "trek_practices": [],
+            "outdoor_practices": []
+        }
+    ]
+}

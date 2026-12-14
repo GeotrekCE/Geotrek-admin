@@ -23,11 +23,11 @@
             <td>{% if object.children.exists %}{% valuelist object.get_children field='name_display' %}{% else %}<span class="none">{% trans "None" %}</span>{% endif %}</td>
         </tr>
         <tr>
-            <th>{% trans "Sectors" %}</th>
+            <th>{% trans "Practice categories" %}</th>
             <td>
-                {% for sector in object.super_sectors %}
+                {% for practice_category in object.super_practice_categories %}
                     {% if forloop.first %}<ul>{% endif %}
-                        <li{% if sector.pk != object.practice.sector.pk %} style="font-style: italic;"{% endif %}>{{ sector }}</li>
+                        <li{% if practice_category.pk != object.practice.practice_category_id %} style="font-style: italic;"{% endif %}>{{ practice_category }}</li>
                     {% if forloop.last %}</ul>{% endif %}
                 {% empty %}
                     <span class="none">{% trans "None" %}</span>

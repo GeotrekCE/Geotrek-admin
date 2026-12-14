@@ -13,7 +13,7 @@ class SiteFilterSetTest(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.practice = PracticeFactory(
-            name="Child practice", sector__name="Child sector"
+            name="Child practice", practice_category__name="Child category"
         )
         cls.org_a = OrganismFactory(organism="a")
         cls.org_b = OrganismFactory(organism="b")
@@ -43,8 +43,10 @@ class SiteFilterSetTest(TestCase):
             [self.parent.pk, self.child.pk],
         )
 
-    def test_sector_filter(self):
-        filterset = SiteFilterSet(QueryDict(f"sector={self.practice.sector.pk}"))
+    def test_practice_category_filter(self):
+        filterset = SiteFilterSet(
+            QueryDict(f"practice_category={self.practice.practice_category.pk}")
+        )
         self.assertTrue(filterset.is_valid(), filterset.errors)
         self.assertEqual(len(filterset.qs), 2)
         self.assertListEqual(

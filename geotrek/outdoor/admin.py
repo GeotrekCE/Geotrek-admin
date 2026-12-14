@@ -11,7 +11,6 @@ from geotrek.outdoor.models import (
     Practice,
     Rating,
     RatingScale,
-    Sector,
     SiteType,
 )
 
@@ -22,17 +21,10 @@ else:
     from django.contrib.admin import TabularInline as TranslationTabularInline
 
 
-@admin.register(Sector)
-class SectorAdmin(MergeActionMixin, TabbedTranslationAdmin):
-    list_display = ("name",)
-    search_fields = ("name",)
-    merge_field = "name"
-
-
 @admin.register(Practice)
 class PracticeAdmin(MergeActionMixin, TabbedTranslationAdmin):
-    list_display = ("name", "practice_category", "sector", "pictogram_img")
-    list_filter = ("sector",)
+    list_display = ("name", "practice_category", "pictogram_img")
+    list_filter = ("practice_category",)
     search_fields = ("name",)
     merge_field = "name"
 

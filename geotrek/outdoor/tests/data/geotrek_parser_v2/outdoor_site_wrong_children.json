@@ -91,7 +91,6 @@
             "practice": null,
             "provider": "",
             "ratings": [],
-            "sector": null,
             "source": [],
             "structure": 1,
             "themes": [],
@@ -194,7 +193,6 @@
             "practice": null,
             "provider": "",
             "ratings": [],
-            "sector": null,
             "source": [],
             "structure": 1,
             "themes": [],
@@ -299,7 +297,6 @@
             "practice": null,
             "provider": "",
             "ratings": [],
-            "sector": null,
             "source": [],
             "structure": 1,
             "themes": [],
@@ -398,7 +395,6 @@
             "practice": 1,
             "provider": "",
             "ratings": [],
-            "sector": 2,
             "source": [],
             "structure": 1,
             "themes": [],
@@ -505,7 +501,6 @@
             "practice": null,
             "provider": "",
             "ratings": [],
-            "sector": null,
             "source": [],
             "structure": 1,
             "themes": [],
@@ -642,7 +637,6 @@
                 36,
                 38
             ],
-            "sector": 2,
             "source": [
                 1
             ],

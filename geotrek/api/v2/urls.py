@@ -25,7 +25,7 @@ router.register(
     basename="annotation-category",
 )
 router.register(
-    "practice_category",
+    "practicecategory",
     api_views.PracticeCategoryViewSet,
     basename="practice-category",
 )

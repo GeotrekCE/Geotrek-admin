@@ -19,7 +19,7 @@ SELECT a.id,
         a.name_{{ lang }} AS "Name {{lang}}",
        {% endfor %}
        g.site AS "Sites",
-       i.filieres AS "Sectors",
+       i.practice_categories AS "Practice categories",
        h.pratique AS "Practice",
        {% for lang in MODELTRANSLATION_LANGUAGES %}
         a.ratings_description_{{ lang }} AS "Ratings description {{ lang }}",
@@ -118,7 +118,7 @@ LEFT JOIN
                JOIN outdoor_practice b ON a.practice_id = b.id
                GROUP BY a.id) b ON a.id = b.id) b ON a.site= b.site) h ON a.id = h.id
 LEFT JOIN
-    (WITH site_filieres AS
+    (WITH site_practice_categories AS
          (SELECT b.id,
                  array_to_string(ARRAY_AGG (c.name ORDER BY c.id), ', ', '_') site
           FROM outdoor_course_parent_sites a
@@ -126,10 +126,10 @@ LEFT JOIN
           JOIN outdoor_site c ON a.site_id = c.id
           GROUP BY b.id) SELECT a.id,
                                 a.site,
-                                b.filieres
-     FROM site_filieres a
+                                b.practice_categories
+     FROM site_practice_categories a
      JOIN
-         (WITH filieres AS
+         (WITH practice_categories AS
               (SELECT c.id,
                       array_to_string(ARRAY_AGG (c.name ORDER BY c.id), ', ', '_') site
                FROM outdoor_course_parent_sites a
@@ -137,14 +137,14 @@ LEFT JOIN
                JOIN outdoor_site c ON a.site_id = c.id
                GROUP BY c.id) SELECT a.id,
                                      a.site,
-                                     b.filieres
-          FROM filieres a
+                                     b.practice_categories
+          FROM practice_categories a
           JOIN
               (SELECT a.id,
-                      array_to_string(ARRAY_AGG (c.name ORDER BY c.id), ', ', '_') filieres
+                      array_to_string(ARRAY_AGG (c.name ORDER BY c.id), ', ', '_') practice_categories
                FROM outdoor_site a
                JOIN outdoor_practice b ON a.practice_id = b.id
-               JOIN outdoor_sector c ON b.sector_id = c.id
+               JOIN common_practicecategory c ON b.practice_category_id = c.id
                GROUP BY a.id) b ON a.id = b.id) b ON a.site = b.site) i ON a.id = i.id;
 
 
@@ -170,7 +170,7 @@ SELECT a.id,
        {% endfor %}
        n.enfants AS "Children",
        o.parents AS "Parents",
-       p.filieres AS "Sectors",
+       p.practice_categories AS "Practice categories",
        f.name AS "Practice",
        m."Ratings",
        e.name AS "Type",
@@ -298,8 +298,8 @@ LEFT JOIN
      GROUP BY b.id) o ON a.id = o.id
 LEFT JOIN
     (SELECT a.id,
-            array_to_string(ARRAY_AGG (c.name ORDER BY c.id), ', ', '_') filieres
+            array_to_string(ARRAY_AGG (c.name ORDER BY c.id), ', ', '_') practice_categories
      FROM outdoor_site a
      JOIN outdoor_practice b ON a.practice_id = b.id
-     JOIN outdoor_sector c ON b.sector_id = c.id
+     JOIN common_practicecategory c ON b.practice_category_id = c.id
      GROUP BY a.id) p ON a.id = p.id;

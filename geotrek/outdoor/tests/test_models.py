@@ -25,7 +25,6 @@ from geotrek.outdoor.tests.factories import (
     PracticeFactory,
     RatingFactory,
     RatingScaleFactory,
-    SectorFactory,
     SiteFactory,
     SiteTypeFactory,
 )
@@ -227,7 +226,7 @@ class SiteSuperTest(TestCase):
         cls.alone = SiteFactory(practice=None)
         cls.parent = SiteFactory(
             practice__name="Bbb",
-            practice__sector__name="Bxx",
+            practice__practice_category__name="Bxx",
             managers=[org_a, org_b],
             orientation=["N", "S"],
             wind=["N", "S"],
@@ -235,7 +234,7 @@ class SiteSuperTest(TestCase):
         cls.child = SiteFactory(
             parent=cls.parent,
             practice__name="Aaa",
-            practice__sector__name="Axx",
+            practice__practice_category__name="Axx",
             managers=[org_b, org_c],
             orientation=["E", "S"],
             wind=["E", "S"],
@@ -261,15 +260,20 @@ class SiteSuperTest(TestCase):
             list(self.grandchild2.super_practices.values_list("pk", flat=True)), []
         )
 
-    def test_super_sectors_descendants(self):
+    def test_super_practice_categories_descendants(self):
         self.assertListEqual(
-            list(self.parent.super_sectors.values_list("name", flat=True)),
+            list(self.parent.super_practice_categories.values_list("name", flat=True)),
             ["Axx", "Bxx"],
         )
 
-    def test_super_sectors_ascendants(self):
+    def test_super_practice_categories_ascendants(self):
         self.assertListEqual(
-            list(self.grandchild2.super_sectors.values_list("name", flat=True)), []
+            list(
+                self.grandchild2.super_practice_categories.values_list(
+                    "name", flat=True
+                )
+            ),
+            [],
         )
 
     def test_super_orientation_descendants(self):
@@ -303,11 +307,7 @@ class SiteSuperTest(TestCase):
         self.assertEqual(self.grandchild2.super_practices_display, "")
 
 
-class SectorTest(TestCase):
-    def test_sector_str(self):
-        sector = SectorFactory.create(name="Baz")
-        self.assertEqual(str(sector), "Baz")
-
+class PracticeTest(TestCase):
     def test_cascading_deletion(self):
         practice = PracticeFactory()
         rating_scale = RatingScaleFactory(practice=practice)
