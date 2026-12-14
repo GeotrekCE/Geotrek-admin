@@ -2338,9 +2338,16 @@ class APIAccessAnonymousTestCase(BaseApiTest):
         response = self.get_practicecategory_detail(self.practicecategory.pk)
         self.check_structure_response(response, PRACTICE_CATEGORY_DETAIL_JSON_STRUCTURE)
         json_response = response.json()
-        self.assertEqual(json_response["name"], self.practicecategory.name)
+        self.assertEqual(json_response["name"]["en"], self.practicecategory.name_en)
         self.assertEqual(json_response["trek_practices"], [self.practice.pk])
         self.assertEqual(json_response["outdoor_practices"], [self.outdoor_practice.pk])
+
+    def test_practicecategory_detail_in_requested_language(self):
+        response = self.get_practicecategory_detail(
+            self.practicecategory.pk, {"language": "en"}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["name"], self.practicecategory.name_en)
 
     def test_practicecategory_list(self):
         self.check_number_elems_response(

@@ -371,6 +371,11 @@ class LabelSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
 
 
 class PracticeCategorySerializer(DynamicFieldsMixin, serializers.ModelSerializer):
+    name = serializers.SerializerMethodField()
+
+    def get_name(self, obj):
+        return get_translation_or_dict("name", self, obj)
+
     class Meta:
         model = common_models.PracticeCategory
 
