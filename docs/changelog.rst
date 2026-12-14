@@ -5,6 +5,11 @@ CHANGELOG
 2.128.1+dev     (XXXX-XX-XX)
 ----------------------------
 
+**BREAKING CHANGES**
+
+* API v2: remove the ``/api/v2/outdoor_sector/`` endpoint, as well as the ``sector`` field of outdoor sites and practices
+* SQL views ``v_outdoor_sites`` and ``v_outdoor_courses``: the ``Sectors`` column is renamed to ``Practice categories``
+
 
 2.128.1         (2026-12-03)
 ----------------------------
