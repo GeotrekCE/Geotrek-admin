@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 13:38+0000\n"
+"POT-Creation-Date: 2026-12-11 09:42+0000\n"
 "PO-Revision-Date: 2025-10-22 09:01+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: German <https://weblate.makina-corpus.net/projects/geotrek-admin/outdoor/de/>\n"
@@ -24,7 +24,7 @@ msgstr ""
 msgid "Outdoor"
 msgstr ""
 
-msgid "Sector"
+msgid "Practice category"
 msgstr ""
 
 msgid "Manager"
@@ -59,12 +59,6 @@ msgid "Cannot use parent course %(name)s as a child course."
 msgstr ""
 
 msgid "Name"
-msgstr ""
-
-msgid "Sectors"
-msgstr ""
-
-msgid "Practice category"
 msgstr ""
 
 msgid "Practice"
@@ -367,6 +361,9 @@ msgid "Attached files"
 msgstr ""
 
 msgid "Parents"
+msgstr ""
+
+msgid "Practice categories"
 msgstr ""
 
 msgid "Published"
