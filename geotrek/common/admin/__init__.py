@@ -183,9 +183,10 @@ class ProviderAdmin(admin.ModelAdmin):
     search_fields = ("name",)
 
 
-class PracticeCategoryAdmin(TabbedTranslationAdmin):
+class PracticeCategoryAdmin(MergeActionMixin, TabbedTranslationAdmin):
     list_display = ("name", "code", "trek_practices", "outdoor_practices")
     search_fields = ("name", "code")
+    merge_field = "name"
 
     @admin.display(description=_("Trek practices"))
     def trek_practices(self, obj):
