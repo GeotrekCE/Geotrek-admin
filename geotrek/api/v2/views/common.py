@@ -166,4 +166,11 @@ class AnnotationCategoryViewSet(api_viewsets.GeotrekViewSet):
 
 class PracticeCategoryViewSet(api_viewsets.GeotrekViewSet):
     serializer_class = api_serializers.PracticeCategorySerializer
-    queryset = common_models.PracticeCategory.objects.all()
+
+    def get_queryset(self):
+        qs = common_models.PracticeCategory.objects.all().prefetch_related(
+            "trek_practices"
+        )
+        if "geotrek.outdoor" in settings.INSTALLED_APPS:
+            qs = qs.prefetch_related("outdoor_practices")
+        return qs
