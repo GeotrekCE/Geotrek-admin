@@ -633,6 +633,7 @@ VIGILANCE_AREA_PROPERTIES_GEOJSON_STRUCTURE = sorted(
         "vigilance_level",
         "periods",
         "practical_info",
+        "practice_categories",
         "published",
         "sources",
         "structure",
@@ -802,12 +803,14 @@ class BaseApiTest(TestCase):
 
         geom = "SRID=4326;MULTIPOLYGON (((-2 -6, -2 5, 1 5, 1 -6, -2 -6)))"
         cls.vigilance_area_type = zoning_factory.VigilanceAreaTypeFactory()
+        cls.practice_category = common_factory.PracticeCategoryFactory.create()
         cls.vigilance_area1 = zoning_factory.VigilanceAreaFactory(
             structure=cls.structure,
             published=True,
             impracticable=True,
             periods=[],
         )
+        cls.vigilance_area1.practice_categories.set([cls.practice_category])
         cls.vigilance_area2 = zoning_factory.VigilanceAreaFactory(
             structure=cls.structure,
             geom=geom,
@@ -3474,6 +3477,33 @@ class APIAccessAnonymousTestCase(BaseApiTest):
         self.assertEqual(
             response.json()["results"][0]["id"],
             vigilancearea_other_vigilance_level.id,
+        )
+
+    def test_vigilancearea_filter_practice_category(self):
+        other_practice_category = common_factory.PracticeCategoryFactory.create(
+            name="other"
+        )
+        vigilancearea_other_practice_category = (
+            zoning_factory.VigilanceAreaFactory.create(
+                published=True,
+            )
+        )
+        vigilancearea_other_practice_category.practice_categories.set(
+            [other_practice_category]
+        )
+        response = self.get_vigilancearea_list(
+            params={"practice_categories": other_practice_category.pk}
+        )
+        self.assertEqual(response.json()["count"], 2)
+        ids = [result["id"] for result in response.json()["results"]]
+        self.assertEqual(
+            sorted(ids),
+            sorted(
+                [
+                    vigilancearea_other_practice_category.id,
+                    self.vigilance_area2.id,
+                ]
+            ),
         )
 
     def test_vigilancearea_filter_type(self):

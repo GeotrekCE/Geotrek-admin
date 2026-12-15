@@ -1588,6 +1588,7 @@ if "geotrek.zoning" in settings.INSTALLED_APPS:
                 "name",
                 "periods",
                 "practical_info",
+                "practice_categories",
                 "published",
                 "sources",
                 "structure",

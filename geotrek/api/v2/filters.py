@@ -284,6 +284,12 @@ class GeotrekVigilanceAreaFilter(BaseFilterBackend):
         vigilance_levels = request.GET.get("vigilance_levels")
         if vigilance_levels:
             qs = qs.filter(vigilance_level__in=vigilance_levels.split(","))
+        practice_categories = request.GET.get("practice_categories")
+        if practice_categories:
+            ids = practice_categories.split(",")
+            qs = qs.filter(
+                Q(practice_categories__in=ids) | Q(practice_categories__isnull=True)
+            )
         types = request.GET.get("types")
         if types:
             qs = qs.filter(vigilance_area_type__in=types.split(","))
@@ -332,6 +338,15 @@ class GeotrekVigilanceAreaFilter(BaseFilterBackend):
                 "in": "query",
                 "description": _(
                     "Filter by one or more vigilance levels id, comma-separated."
+                ),
+                "schema": {"type": "string"},
+            },
+            {
+                "name": "practice_categories",
+                "required": False,
+                "in": "query",
+                "description": _(
+                    "Filter by one or more practice categories id, comma-separated."
                 ),
                 "schema": {"type": "string"},
             },
