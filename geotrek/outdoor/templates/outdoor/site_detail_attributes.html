@@ -27,7 +27,7 @@
             <td>
                 {% for practice_category in object.super_practice_categories %}
                     {% if forloop.first %}<ul>{% endif %}
-                        <li{% if practice_category.pk != object.practice.practice_category_id %} style="font-style: italic;"{% endif %}>{{ practice_category }}</li>
+                        <li{% if object.practice and practice_category.pk != object.practice.practice_category_id %} style="font-style: italic;"{% endif %}>{{ practice_category }}</li>
                     {% if forloop.last %}</ul>{% endif %}
                 {% empty %}
                     <span class="none">{% trans "None" %}</span>

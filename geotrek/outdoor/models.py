@@ -402,7 +402,7 @@ class Site(
         """Return practice categories of itself and its descendants as objects"""
         categories_id = (
             self.get_descendants(include_self=True)
-            .exclude(practice=None)
+            .exclude(practice=None, practice__practice_category=None)
             .values_list("practice__practice_category_id", flat=True)
         )
 
