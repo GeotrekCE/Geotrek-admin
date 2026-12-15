@@ -122,6 +122,7 @@ class VigilanceAreaForm(CommonForm):
             "impracticable",
             "vigilance_area_type",
             "vigilance_level",
+            "practice_categories",
             "published",
             Fieldset(_("Periods")),
             "description",
@@ -147,9 +148,17 @@ class VigilanceAreaForm(CommonForm):
             "impracticable",
             "vigilance_level",
             "practical_info",
+            "practice_categories",
             "sources",
             "portals",
             "published",
             "private_comment",
             "geom",
         ]
+        widgets = {
+            "practice_categories": autocomplete.Select2Multiple(
+                attrs={
+                    "data-placeholder": _("All practices"),
+                }
+            ),
+        }
