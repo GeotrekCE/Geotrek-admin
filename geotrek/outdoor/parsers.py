@@ -106,8 +106,8 @@ class GeotrekOutdoorParser(GeotrekParser):
 
     def start(self):
         super().start()
-        self.init_outdoor_category("practicecategory", PracticeCategory)
-        self.init_outdoor_category("practice", Practice, join_field="practicecategory")
+        self.init_outdoor_category("practice_category", PracticeCategory)
+        self.init_outdoor_category("practice", Practice, join_field="practice_category")
         self.init_outdoor_category("scale", RatingScale, join_field="practice")
         self.init_outdoor_category(
             "ratings",

@@ -7,7 +7,7 @@
         ],
         "create": true,
         "mapping": {
-            "practice_category": {
+            "practicecategory": {
                 "Renamed Practice category": [
                     "Vertical"
                 ]
