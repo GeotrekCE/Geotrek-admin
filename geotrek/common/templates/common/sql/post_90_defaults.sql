@@ -92,4 +92,5 @@ ALTER TABLE common_hdviewpoint ALTER COLUMN annotations_categories SET DEFAULT '
 
 -- PracticeCategory
 -------------------
+-- code
 -- name

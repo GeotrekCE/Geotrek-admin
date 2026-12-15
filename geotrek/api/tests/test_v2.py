@@ -73,7 +73,7 @@ from geotrek.zoning.tests import factories as zoning_factory
 ANNOTATION_CATEGORY_DETAIL_JSON_STRUCTURE = sorted(["id", "label", "pictogram"])
 
 PRACTICE_CATEGORY_DETAIL_JSON_STRUCTURE = sorted(
-    ["id", "name", "trek_practices", "outdoor_practices"]
+    ["id", "code", "name", "trek_practices", "outdoor_practices"]
 )
 
 PAGINATED_JSON_STRUCTURE = sorted(

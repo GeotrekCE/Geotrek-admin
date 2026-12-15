@@ -184,8 +184,8 @@ class ProviderAdmin(admin.ModelAdmin):
 
 
 class PracticeCategoryAdmin(TabbedTranslationAdmin):
-    list_display = ("name", "trek_practices", "outdoor_practices")
-    search_fields = ("name",)
+    list_display = ("name", "code", "trek_practices", "outdoor_practices")
+    search_fields = ("name", "code")
 
     @admin.display(description=_("Trek practices"))
     def trek_practices(self, obj):

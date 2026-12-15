@@ -40,6 +40,12 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 ("name", models.CharField(max_length=128, verbose_name="Name")),
+                (
+                    "code",
+                    models.CharField(
+                        max_length=4, blank=True, default="", verbose_name="Code"
+                    ),
+                ),
             ],
             options={
                 "verbose_name": "Practice category",

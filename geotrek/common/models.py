@@ -480,6 +480,9 @@ class AccessMean(TimeStampedModelMixin):
 
 
 class PracticeCategory(TimeStampedModelMixin):
+    code = models.CharField(
+        verbose_name=_("Code"), blank=True, default="", max_length=4
+    )
     name = models.CharField(verbose_name=_("Name"), max_length=128)
 
     class Meta:

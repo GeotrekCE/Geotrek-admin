@@ -379,7 +379,7 @@ class PracticeCategorySerializer(DynamicFieldsMixin, serializers.ModelSerializer
     class Meta:
         model = common_models.PracticeCategory
 
-        fields = ("id", "name", "trek_practices")
+        fields = ("id", "code", "name", "trek_practices")
         if "geotrek.outdoor" in settings.INSTALLED_APPS:
             fields += ("outdoor_practices",)
 
