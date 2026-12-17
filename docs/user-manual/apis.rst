@@ -16,7 +16,7 @@ Cette API permet à toute structure tierce de récupérer des données et de les
 L'API Geotrek est le point central pour permettre les interconnexions avec divers services. Grâce à cette interface de données, Geotrek s'est positionné comme un point central dans un écosystème de solutions de gestion et promotion des activités de pleine nature.
 
 - L'API d'une instance Geotrek-admin et sa documentation sont disponibles à l'adresse ``[URL_GEOTREK-ADMIN]/api/v2/``.  
-- Exemple de l'instance Geotrek-admin de démo : https://geotrekdemo.ecrins-parcnational.fr/api/v2/.
+- Exemple de l'instance Geotrek-admin de démo : https://demo-admin.geotrek.fr/api/v2/.
 - Les objets principaux de valorisation sont accessibles sur les routes ``/trek`` (itinéraires de rando), ``/poi`` (points d'intérêt de itinéraires), ``/outdoor_site`` et ``/outdoor_course`` (sites et parcours Outdoor), ``/touristiccontent`` et ``/touristicevent``. 
 - Ils sont filtrables par Bbox géographique, par zonage géographique ou autour d'un point, par langue, par thème, par structure ou portail, par proximité ou lien avec d'autres objets, par date de création ou de mise à jour, en plus des champs de filtrage spécifiques aux champs de chaque objet (type, pratique, niveau, etc.). 
 - Il est aussi possible de limiter les champs renvoyés pour réduire la taille des réponses de l'API, ou de choisir si la réponse est au format JSON ou GeoJSON.
@@ -24,8 +24,8 @@ L'API Geotrek est le point central pour permettre les interconnexions avec diver
 - Plusieurs champs sont liés à des typologies (pratiques, niveaux de difficultés, communes, thèmes, types de parcours, types de POI...). Celles-ci sont renvoyées sous forme d'identifiant faisant référence à une autre route dédiée pour en avoir le détail et notamment le libellé correspondant.
 - Chaque instance de Geotrek-admin a la même structure d'API (sous réserve d'être dans une version identique, identifiable sur la route ``[URL_GEOTREK-ADMIN]/api/v2/version``, mais les valeurs des typologies peuvent varier d'une instance à une autre si elles ont été adaptées au contexte local.
 - Des routes complémentaires permettent d'accéder à des objets complémentaires comme les lieux de renseignement, les signalétiques et aménagements publiés, les vues HD, les zones de vigilance, etc.
-- Exemple des itinéraires de VTT du Geotrek-admin du Parc national des Cévennes, de niveau facile et moyen (au format GeoJSON et limité aux 3 premiers résultats) : https://geotrek-admin.cevennes-parcnational.net/api/v2/trek/?format=geojson&difficulty_min=2&difficulty_max=3&practices=1&page_size=3
-- A noter que ce n'est pas parce que les contenus d'un Geotrek-admin sont accessibles sur son API qu'elles sont librement réutilisables. Sauf mention contraire ou indication d'une licence libre, des droits d'auteur peuvent s'appliquer et sont à vérifier avec les gestionnaires et propriétaires des données. 
+- Exemple des itinéraires de VTT du Geotrek-admin du Parc national des Écrins, de niveau facile et moyen (au format GeoJSON et limité aux 3 premiers résultats) : https://geotrek-admin.ecrins-parcnational.fr/api/v2/trek/?format=geojson&difficulty_min=2&difficulty_max=3&practices=2&page_size=3.
+- A noter que ce n'est pas parce que les contenus d'un Geotrek-admin sont accessibles sur son API qu'ils sont librement réutilisables. Sauf mention contraire ou indication d'une licence libre, des droits d'auteur peuvent s'appliquer sur les textes et médias, et sont à vérifier avec les gestionnaires et propriétaires des données. 
 
 .. seealso::
 
