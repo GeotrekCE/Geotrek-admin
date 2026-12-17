@@ -99,7 +99,7 @@ Set to ``True`` if you want the API V2 to be available for everyone without auth
 
             .. code-block:: python
     
-                API_IS_PUBLIC = False
+                API_IS_PUBLIC = True
 
     .. md-tab-item:: Example
 
