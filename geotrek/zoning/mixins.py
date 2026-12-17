@@ -1,11 +1,13 @@
 import hashlib
 
 from django.core.cache import cache
+from django.db.models import Q
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
 from geotrek.common.utils import intersecting, uniquify
 
+from ..common.models import PracticeCategory
 from .models import City, District, RestrictedArea, VigilanceArea
 
 
@@ -104,12 +106,59 @@ class ZoningPropertiesMixin:
             return self.cities
         return [city for city in self.cities if city.published]
 
+    def get_practice_categories_ids(self):
+        """Return the practice categories the object is related to.
+
+        Possible cases:
+
+        - The object has a ``practice`` field:
+
+          - the practice is set and belongs to a practice category: return the
+            id of that category;
+          - the practice is not set, or does not belong to any practice
+            category: return all the practice categories.
+
+        - The object is an outdoor course, which takes its practices from its
+          parent sites:
+
+          - at least one parent site has a practice belonging to a practice
+            category: return the ids of those categories;
+          - no parent site has such a practice: return all the practice
+            categories.
+
+        - The object is anything else: return all the practice categories.
+        """
+        practice = getattr(self, "practice", None)
+        if practice is not None and practice.practice_category_id:
+            return [practice.practice_category_id]
+
+        # Imported here because geotrek.outdoor.models imports this module.
+        from geotrek.outdoor.models import Course
+
+        if isinstance(self, Course):
+            categories_ids = (
+                self.parent_sites.exclude(practice__isnull=True)
+                .exclude(practice__practice_category__isnull=True)
+                .values_list("practice__practice_category_id", flat=True)
+            )
+            if categories_ids:
+                return categories_ids
+
+        return PracticeCategory.objects.all().values_list("id", flat=True)
+
     def get_vigilance_areas(self):
         if self.geom:
             qs = VigilanceArea.objects.exclude(finished=True)
             qs = qs.filter(geom__intersects=self.geom)
+
+            category_ids = self.get_practice_categories_ids()
+            qs = qs.filter(
+                Q(practice_categories__in=category_ids)
+                | Q(practice_categories__isnull=True)
+            ).distinct()
         else:
             qs = VigilanceArea.objects.none()
+
         return qs
 
     @cached_property
