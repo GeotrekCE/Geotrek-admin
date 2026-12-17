@@ -11,7 +11,7 @@ Geotrek dispose d’une API (Application Programming Interface) qui sert à expo
 
 Cette API permet à toute structure tierce de récupérer des données et de les intégrer dans son système ou ses applications.
 
-À ce jour de nombreux partenaires des structures utilisatrices de l’application Geotrek ont déjà utilisé cette API pour intégrer les données dans leurs outils. C'est aussi cette API qui est utilisée pour alimenter dynamiquement les outils Geotrek-rando-v3 et Geotrek-rwidget.
+À ce jour de nombreux partenaires des structures utilisatrices de l’application Geotrek ont déjà utilisé cette API pour intégrer les données dans leurs outils. C'est aussi cette API qui est utilisée pour alimenter dynamiquement les outils Geotrek-rando-v3 et Geotrek-widget.
 
 L'API Geotrek est le point central pour permettre les interconnexions avec divers services. Grâce à cette interface de données, Geotrek s'est positionné comme un point central dans un écosystème de solutions de gestion et promotion des activités de pleine nature.
 
