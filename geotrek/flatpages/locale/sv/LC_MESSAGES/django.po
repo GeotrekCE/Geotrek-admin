@@ -1,0 +1,135 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-04-16 18:12+0200\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Portals"
+msgstr "Portaler"
+
+msgid "Page"
+msgstr "Sida"
+
+msgid "Link"
+msgstr "Länk"
+
+msgid "Flatpages"
+msgstr "Statiska sidor"
+
+msgid "Cover image"
+msgstr "Omslagsbild"
+
+msgid "Cover image author"
+msgstr "Fotograf för omslagsbild"
+
+msgid "Thumbnail"
+msgstr "Miniatyrbild"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Content"
+msgstr "Innehåll"
+
+msgid "HTML content"
+msgstr "HTML-innehåll"
+
+msgid "Source"
+msgstr "Källa"
+
+msgid "Flat page"
+msgstr "Statisk sida"
+
+msgid "Flat pages"
+msgstr "Statiska sidor"
+
+msgid "Empty"
+msgstr "Tom"
+
+msgid "All"
+msgstr "Alla"
+
+msgid "Mobile"
+msgstr "Mobil"
+
+msgid "Web"
+msgstr "Webb"
+
+msgid "Target type"
+msgstr "Måltyp"
+
+msgid "Link URL"
+msgstr "Länk-URL"
+
+msgid "Platform"
+msgstr "Plattform"
+
+msgid "Open the link in a new tab"
+msgstr "Öppna länken i en ny flik"
+
+msgid "Menu item"
+msgstr "Menyalternativ"
+
+msgid "Menu items"
+msgstr "Menyalternativ"
+
+msgid "Button Link"
+msgstr "Knapplänk"
+
+msgid "Label"
+msgstr "Etikett"
+
+msgid "Open in a new tab"
+msgstr "Öppna i en ny flik"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Suggestions"
+msgstr "Förslag"
+
+msgid "Suggestions title"
+msgstr "Rubrik för förslag"
+
+msgid "ID list (separated by comma)"
+msgstr "ID-lista (kommaseparerad)"
+
+msgid "Trek"
+msgstr "Vandringsled"
+
+msgid "Touristic content"
+msgstr "Turistinformation"
+
+msgid "Touristic event"
+msgstr "Evenemang"
+
+msgid "Outdoor Site"
+msgstr "Friluftsplats"
+
+msgid "Submit"
+msgstr "Spara"
+
+msgid "Manage the Image Gallery"
+msgstr "Hantera bildgalleriet"
+
+msgid "Image gallery"
+msgstr "Bildgalleri"
+
+msgid "Add an image"
+msgstr "Lägg till en bild"
+
+msgid "Remove"
+msgstr "Ta bort"

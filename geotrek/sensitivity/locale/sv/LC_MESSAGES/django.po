@@ -1,0 +1,220 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-04 17:24+0000\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sensitivity"
+msgstr "Känslighet"
+
+msgctxt "Singular"
+msgid "Species"
+msgstr "Art"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Provider"
+msgstr "Leverantör"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Elevation"
+msgstr "Höjd"
+
+msgid "Pictogram"
+msgstr "Piktogram"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "March"
+msgstr "Mars"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "Maj"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "August"
+msgstr "Augusti"
+
+msgid "September"
+msgstr "September"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "November"
+msgstr "November"
+
+msgid "Decembre"
+msgstr "December"
+
+msgid "Sport practices"
+msgstr "Friluftsaktiviteter"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Rule"
+msgstr "Regel"
+
+msgid "Rules"
+msgstr "Regler"
+
+msgid "Sport practice"
+msgstr "Friluftsaktivitet"
+
+msgid "Regulatory"
+msgstr "Reglerat"
+
+msgid "Bubble radius"
+msgstr "Zonradie"
+
+msgid "meters"
+msgstr "meter"
+
+msgid "External id"
+msgstr "Externt ID"
+
+msgid "Species"
+msgstr "Arter"
+
+msgid "Species or regulatory area"
+msgstr "Art eller reglerat område"
+
+msgid "Published"
+msgstr "Publicerad"
+
+msgid "Visible on Geotrek-rando"
+msgstr "Synlig i Geotrek-rando"
+
+msgid "Publication date"
+msgstr "Publiceringsdatum"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Sensitive area"
+msgstr "Känsligt område"
+
+msgid "Sensitive areas"
+msgstr "Känsliga områden"
+
+msgid "Radius"
+msgstr "Radie"
+
+msgid "Period"
+msgstr "Period"
+
+msgid "Practices"
+msgstr "Aktiviteter"
+
+msgid "Published sensitive areas"
+msgstr "Publicerade känsliga områden"
+
+msgid "Trails"
+msgstr "Leder"
+
+msgid "Infrastructures"
+msgstr "Anläggningar"
+
+msgid "Signages"
+msgstr "Skyltningar"
+
+msgid "Interventions"
+msgstr "Åtgärder"
+
+msgid "Physical edges"
+msgstr "Underlag"
+
+msgid "Land edges"
+msgstr "Markägoförhållanden"
+
+msgid "Competence edges"
+msgstr "Ansvarsområden"
+
+msgid "Work management edges"
+msgstr "Underhållsansvar"
+
+msgid "Signage management edges"
+msgstr "Skyltningsansvar"
+
+msgid "Circulation edges"
+msgstr "Trafikregleringar"
+
+msgid "POIs"
+msgstr "Intressepunkter"
+
+msgid "Treks"
+msgstr "Vandringsleder"
+
+msgid "Services"
+msgstr "Servicepunkter"
+
+msgid "Dives"
+msgstr "Dykplatser"
+
+msgid "Published dives"
+msgstr "Publicerade dykplatser"
+
+msgid "Touristic contents"
+msgstr "Turistinformation"
+
+msgid "Published touristic contents"
+msgstr "Publicerad turistinformation"
+
+msgid "Touristic events"
+msgstr "Evenemang"
+
+msgid "Published touristic events"
+msgstr "Publicerade evenemang"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Species area"
+msgstr "Artområde"
+
+msgid "Regulatory area"
+msgstr "Reglerat område"
+
+msgid "Add a sensitive area (Species)"
+msgstr "Lägg till känsligt område (art)"
+
+msgid "Invalid geometry value."
+msgstr "Ogiltigt geometrivärde."
+
+msgid "This is not an aerial area"
+msgstr "Detta är inte ett luftrumsområde"

@@ -1,0 +1,375 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-28 17:56+0200\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Color"
+msgstr "Färg"
+
+msgid "Outdoor"
+msgstr "Friluftsliv"
+
+msgid "Sector"
+msgstr "Gren"
+
+msgid "Manager"
+msgstr "Ansvarig"
+
+msgid "Provider"
+msgstr "Leverantör"
+
+msgid "Orientation"
+msgstr "Riktning"
+
+msgid "Wind"
+msgstr "Vind"
+
+msgid "One of the rating scale use is not part of the practice chosen"
+msgstr "En av de valda graderingsskalorna ingår inte i den valda aktiviteten"
+
+msgid "Children"
+msgstr "Underordnade"
+
+msgid "Select children in order"
+msgstr "Välj underordnade i ordning"
+
+msgid "Hidden ordered children"
+msgstr "Dolda ordnade underordnade"
+
+msgid "Cannot add children because this course is itself a child."
+msgstr "Det går inte att lägga till underordnade eftersom denna friluftsrutt själv är underordnad."
+
+#, python-format
+msgid "Cannot use parent course %(name)s as a child course."
+msgstr "Det går inte att använda den överordnade friluftsrutten %(name)s som underordnad friluftsrutt."
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Sectors"
+msgstr "Grenar"
+
+msgid "Practice"
+msgstr "Aktivitet"
+
+msgid "Practices"
+msgstr "Aktiviteter"
+
+msgid "Rating scale"
+msgstr "Graderingsskala"
+
+msgid "Rating scales"
+msgstr "Graderingsskalor"
+
+msgid "Scale"
+msgstr "Skala"
+
+msgid "Rating"
+msgstr "Gradering"
+
+msgid "Ratings"
+msgstr "Graderingar"
+
+msgid "Site type"
+msgstr "Platstyp"
+
+msgid "Site types"
+msgstr "Platstyper"
+
+msgid "Course type"
+msgstr "Ruttyp"
+
+msgid "Course types"
+msgstr "Ruttyper"
+
+msgid "↑ N"
+msgstr "↑ N"
+
+msgid "↗ NE"
+msgstr "↗ NÖ"
+
+msgid "→ E"
+msgstr "→ Ö"
+
+msgid "↘ SE"
+msgstr "↘ SÖ"
+
+msgid "↓ S"
+msgstr "↓ S"
+
+msgid "↙ SW"
+msgstr "↙ SV"
+
+msgid "← W"
+msgstr "← V"
+
+msgid "↖ NW"
+msgstr "↖ NV"
+
+msgid "↓ N"
+msgstr "↓ N"
+
+msgid "↙ NE"
+msgstr "↙ NÖ"
+
+msgid "← E"
+msgstr "← Ö"
+
+msgid "↖ SE"
+msgstr "↖ SÖ"
+
+msgid "↑ S"
+msgstr "↑ S"
+
+msgid "↗ SW"
+msgstr "↗ SV"
+
+msgid "→ W"
+msgstr "→ V"
+
+msgid "↘ NW"
+msgstr "↘ NV"
+
+msgid "Location"
+msgstr "Plats"
+
+msgid "Parent"
+msgstr "Överordnad"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Complete description"
+msgstr "Fullständig beskrivning"
+
+msgid "Description teaser"
+msgstr "Ingress"
+
+msgid "A brief summary (map pop-ups)"
+msgstr "Kort sammanfattning (kartpopuper)"
+
+msgid "Ambiance"
+msgstr "Stämning"
+
+msgid "Main attraction and interest"
+msgstr "Främsta sevärdhet och intresse"
+
+msgid "Advice"
+msgstr "Rekommendation"
+
+msgid "Risks, danger, best period, ..."
+msgstr "Risker, faror, bästa period, …"
+
+msgid "Period"
+msgstr "Period"
+
+msgid "Labels"
+msgstr "Etiketter"
+
+msgid "Themes"
+msgstr "Teman"
+
+msgid "Main theme(s)"
+msgstr "Huvudtema(n)"
+
+msgid "Information desks"
+msgstr "Informationsplatser"
+
+msgid "Where to obtain information"
+msgstr "Var du hittar information"
+
+msgid "Portal"
+msgstr "Portal"
+
+msgid "Source"
+msgstr "Källa"
+
+msgid "Excluded POIs"
+msgstr "Uteslutna intressepunkter"
+
+msgid "Web links"
+msgstr "Webblänkar"
+
+msgid "External resources"
+msgstr "Externa resurser"
+
+msgid "Accessibility"
+msgstr "Tillgänglighet"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Managers"
+msgstr "Ansvariga"
+
+msgid "Outdoor site"
+msgstr "Friluftsplats"
+
+msgid "Outdoor sites"
+msgstr "Friluftsplatser"
+
+msgid "Sites"
+msgstr "Platser"
+
+msgid "Treks"
+msgstr "Vandringsleder"
+
+msgid "Services"
+msgstr "Servicepunkter"
+
+msgid "Trails"
+msgstr "Leder"
+
+msgid "Infrastructures"
+msgstr "Anläggningar"
+
+msgid "Signages"
+msgstr "Skyltningar"
+
+msgid "Touristic contents"
+msgstr "Turistinformation"
+
+msgid "Touristic events"
+msgstr "Evenemang"
+
+msgid "Interventions"
+msgstr "Åtgärder"
+
+msgid "Ratings description"
+msgstr "Beskrivning av graderingar"
+
+msgid "Gear"
+msgstr "Utrustning"
+
+msgid "Duration"
+msgstr "Tidsåtgång"
+
+msgid "In hours (1.5 = 1 h 30, 24 = 1 day, 48 = 2 days)"
+msgstr "I timmar (1,5 = 1 tim 30 min, 24 = 1 dag, 48 = 2 dagar)"
+
+msgid "Equipment"
+msgstr "Fast utrustning"
+
+msgid "Height"
+msgstr "Höjd"
+
+msgid "Points of reference"
+msgstr "Referenspunkter"
+
+msgid "Outdoor course"
+msgstr "Friluftsrutt"
+
+msgid "Outdoor courses"
+msgstr "Friluftsrutter"
+
+msgid "Courses"
+msgstr "Rutter"
+
+msgid "Public print"
+msgstr "Publik utskrift"
+
+msgid "Print"
+msgstr "Skriv ut"
+
+msgid "Public print booklet"
+msgstr "Publik broschyrutskrift"
+
+msgid "Print booklet"
+msgstr "Skriv ut broschyr"
+
+msgid "Tree view"
+msgstr "Trädvy"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Itinerancy"
+msgstr "Etappindelning"
+
+msgid "Child of:"
+msgstr "Underordnad:"
+
+msgid "Parent of:"
+msgstr "Överordnad:"
+
+msgid "Powered by geotrek.fr"
+msgstr "Drivs av geotrek.fr"
+
+msgid "Useful information"
+msgstr "Praktisk information"
+
+msgid "Geographical location"
+msgstr "Geografiskt läge"
+
+msgid "All useful information"
+msgstr "All praktisk information"
+
+msgid "On your path..."
+msgstr "Längs vägen…"
+
+msgid "Attribution"
+msgstr "Upphov"
+
+msgid "Add a new outdoor site"
+msgstr "Lägg till ny friluftsplats"
+
+msgid "Add a new outdoor course"
+msgstr "Lägg till ny friluftsrutt"
+
+msgid "Add a course"
+msgstr "Lägg till en friluftsrutt"
+
+msgid "Add a child site"
+msgstr "Lägg till underordnad plats"
+
+msgid "Add a brother site"
+msgstr "Lägg till sidoordnad plats"
+
+#, python-format
+msgid "You can't delete <strong>%(object)s</strong> because it has child outdoor sites associated with it. Modify or delete these child outdoor sites before proceeding."
+msgstr "Du kan inte ta bort <strong>%(object)s</strong> eftersom det finns underordnade friluftsplatser kopplade till den. Ändra eller ta bort dessa underordnade friluftsplatser innan du fortsätter."
+
+msgid "Child outdoor sites linked to this site"
+msgstr "Underordnade friluftsplatser kopplade till denna plats"
+
+msgid "Child outdoor courses linked to this site"
+msgstr "Underordnade friluftsrutter kopplade till denna plats"
+
+#, python-format
+msgid "Do you really wish to delete <strong>%(object)s</strong> ?"
+msgstr "Vill du verkligen ta bort <strong>%(object)s</strong>?"
+
+msgid "Yes, delete"
+msgstr "Ja, ta bort"
+
+msgid "No, back to edit view"
+msgstr "Nej, tillbaka till redigeringsvyn"
+
+msgid "Attached files"
+msgstr "Bifogade filer"
+
+msgid "Parents"
+msgstr "Överordnade"
+
+msgid "Published"
+msgstr "Publicerad"
+
+msgid "Advices"
+msgstr "Rekommendationer"
+
+msgid "Invalid geometry value."
+msgstr "Ogiltigt geometrivärde."

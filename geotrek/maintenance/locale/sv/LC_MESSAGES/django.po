@@ -1,0 +1,392 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-13 13:27+0000\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Maintenance"
+msgstr "Underhåll"
+
+msgid "length 3d"
+msgstr "3D-längd"
+
+msgid "ascent"
+msgstr "stigning"
+
+msgid "descent"
+msgstr "fallhöjd"
+
+msgid "slope"
+msgstr "lutning"
+
+msgid "min"
+msgstr "min"
+
+msgid "max"
+msgstr "max"
+
+msgid "Infrastructure"
+msgstr "Anläggning"
+
+msgid "Signage"
+msgstr "Skyltning"
+
+msgid "Blade"
+msgstr "Skyltblad"
+
+msgid "Path"
+msgstr "Stig"
+
+msgid "Trek"
+msgstr "Vandringsled"
+
+msgid "POI"
+msgstr "Intressepunkt"
+
+msgid "Service"
+msgstr "Servicepunkt"
+
+msgid "Trail"
+msgstr "Led"
+
+msgid "Report"
+msgstr "Felanmälan"
+
+msgid "Outdoor Course"
+msgstr "Friluftsrutt"
+
+msgid "Outdoor Site"
+msgstr "Friluftsplats"
+
+msgid "Filter by begin date range"
+msgstr "Filtrera på intervall för startdatum"
+
+msgid "begin date"
+msgstr "startdatum"
+
+msgid "Filter by end date range"
+msgstr "Filtrera på intervall för slutdatum"
+
+msgid "end date"
+msgstr "slutdatum"
+
+msgid "Year"
+msgstr "År"
+
+msgid "On"
+msgstr "På"
+
+msgid "Restricted area type"
+msgstr "Typ av skyddsområde"
+
+msgid "Restricted area"
+msgstr "Skyddsområde"
+
+msgid "City"
+msgstr "Kommun"
+
+msgid "District"
+msgstr "Område"
+
+msgid "Year of activity"
+msgstr "Verksamhetsår"
+
+msgid "Contractors"
+msgstr "Entreprenörer"
+
+msgid "Days"
+msgstr "Dagar"
+
+msgid "Length"
+msgstr "Längd"
+
+msgid "Project"
+msgstr "Projekt"
+
+msgid "End date"
+msgstr "Slutdatum"
+
+msgid "Mandays"
+msgstr "Arbetsdagar"
+
+#, python-format
+msgid "On: %(target)s"
+msgstr "På: %(target)s"
+
+msgid "Paths"
+msgstr "Stigar"
+
+msgid "Begin date is after end date"
+msgstr "Startdatumet infaller efter slutdatumet"
+
+msgid "End date is required."
+msgstr "Slutdatum är obligatoriskt."
+
+msgid "Fundings"
+msgstr "Finansiering"
+
+msgid "Start year is after end year"
+msgstr "Startåret infaller efter slutåret"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Brief summary"
+msgstr "Kort sammanfattning"
+
+msgid "Begin date"
+msgstr "Startdatum"
+
+msgid "Subcontracting"
+msgstr "Underentreprenad"
+
+msgid "Width"
+msgstr "Bredd"
+
+msgid "Height"
+msgstr "Höjd"
+
+msgid "Area"
+msgstr "Yta"
+
+msgid "Material cost"
+msgstr "Materialkostnad"
+
+msgid "Heliport cost"
+msgstr "Helikopterkostnad"
+
+msgid "Contractor cost"
+msgstr "Entreprenörskostnad"
+
+msgid "3D Length"
+msgstr "3D-längd"
+
+msgid "Stake"
+msgstr "Prioritet"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Disorders"
+msgstr "Skador"
+
+msgid "Jobs"
+msgstr "Arbetsroller"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Remarks and notes"
+msgstr "Anmärkningar och anteckningar"
+
+msgid "Access mean"
+msgstr "Åtkomstsätt"
+
+msgid "External id"
+msgstr "Externt ID"
+
+msgid "Intervention"
+msgstr "Åtgärd"
+
+msgid "Interventions"
+msgstr "Åtgärder"
+
+msgid "Deleted"
+msgstr "Borttagen"
+
+msgid "Mandays cost"
+msgstr "Kostnad för arbetsdagar"
+
+msgid "Total cost"
+msgstr "Totalkostnad"
+
+msgid "Display order"
+msgstr "Visningsordning"
+
+msgid "Intervention's status"
+msgstr "Åtgärdsstatus"
+
+msgid "Intervention's statuses"
+msgstr "Åtgärdsstatusar"
+
+msgid "Intervention's type"
+msgstr "Åtgärdstyp"
+
+msgid "Intervention's types"
+msgstr "Åtgärdstyper"
+
+msgid "Disorder"
+msgstr "Skada"
+
+msgid "Intervention's disorder"
+msgstr "Åtgärdsskada"
+
+msgid "Intervention's disorders"
+msgstr "Åtgärdsskador"
+
+msgid "Job"
+msgstr "Arbetsroll"
+
+msgid "Cost"
+msgstr "Kostnad"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Intervention's job"
+msgstr "Arbetsroll för åtgärd"
+
+msgid "Intervention's jobs"
+msgstr "Arbetsroller för åtgärder"
+
+msgid "Manday"
+msgstr "Arbetsdag"
+
+msgid "Begin year"
+msgstr "Startår"
+
+msgid "End year"
+msgstr "Slutår"
+
+msgid "Constraint"
+msgstr "Begränsning"
+
+msgid "Specific conditions, ..."
+msgstr "Särskilda villkor, …"
+
+msgid "Global cost"
+msgstr "Total kostnad"
+
+msgid "€"
+msgstr "€"
+
+msgid "Comments"
+msgstr "Kommentarer"
+
+msgid "Domain"
+msgstr "Sakområde"
+
+msgid "Project owner"
+msgstr "Projektägare"
+
+msgid "Project manager"
+msgstr "Projektledare"
+
+msgid "Founders"
+msgstr "Finansiärer"
+
+msgid "Projects"
+msgstr "Projekt"
+
+msgid "Intervention contractors"
+msgstr "Entreprenörer för åtgärder"
+
+msgid "Period"
+msgstr "Period"
+
+msgid "Interventions total cost"
+msgstr "Total kostnad för åtgärder"
+
+msgid "Project type"
+msgstr "Projekttyp"
+
+msgid "Project types"
+msgstr "Projekttyper"
+
+msgid "Project domain"
+msgstr "Sakområde för projekt"
+
+msgid "Project domains"
+msgstr "Sakområden för projekt"
+
+msgid "Contractor"
+msgstr "Entreprenör"
+
+msgid "Amount"
+msgstr "Belopp"
+
+msgid "Organism"
+msgstr "Organisation"
+
+msgid "Funding"
+msgstr "Finansiering"
+
+msgid "New intervention geometry must be points"
+msgstr "Geometrin för nya åtgärder måste bestå av punkter"
+
+msgid "End date must occur after start date"
+msgstr "Slutdatumet måste infalla efter startdatumet"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nej"
+
+msgid "Total"
+msgstr "Totalt"
+
+msgid "Related Project"
+msgstr "Tillhörande projekt"
+
+msgid "Related object"
+msgstr "Tillhörande objekt"
+
+msgid "Dimensions"
+msgstr "Mått"
+
+msgid "H:"
+msgstr "H:"
+
+msgid "L:"
+msgstr "L:"
+
+msgid "W:"
+msgstr "B:"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Works"
+msgstr "Arbeten"
+
+msgid "Add a new intervention"
+msgstr "Lägg till ny åtgärd"
+
+#, python-format
+msgid ""
+"\n"
+"                    %(amount)s€ by %(organism)s\n"
+"                    "
+msgstr ""
+"\n"
+"                    %(amount)s € från %(organism)s\n"
+"                    "
+
+msgid "Add funding"
+msgstr "Lägg till finansiering"
+
+msgid "No intervention related."
+msgstr "Ingen kopplad åtgärd."

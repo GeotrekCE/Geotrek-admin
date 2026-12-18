@@ -1,0 +1,468 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-28 17:56+0200\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Tourism"
+msgstr "Turism"
+
+msgid "Provider"
+msgstr "Leverantör"
+
+msgid "After"
+msgstr "Efter"
+
+msgid "Before"
+msgstr "Före"
+
+msgid "Completed"
+msgstr "Avslutade"
+
+msgid "Event"
+msgstr "Evenemang"
+
+msgid "Assessment"
+msgstr "Utvärdering"
+
+msgid "Participants"
+msgstr "Deltagare"
+
+msgid "dd/mm/yyyy"
+msgstr "dd/mm/åååå"
+
+msgid "HH:MM"
+msgstr "TT:MM"
+
+msgid "Please add a participant category in admin interface in order to complete the number of participants."
+msgstr "Lägg till en deltagarkategori i administrationsgränssnittet för att kunna ange antal deltagare."
+
+msgid "Start time is unset"
+msgstr "Starttid saknas"
+
+msgid "Start time is after end time"
+msgstr "Starttiden infaller efter sluttiden"
+
+msgid "Start date is after end date"
+msgstr "Startdatumet infaller efter slutdatumet"
+
+msgid "Label"
+msgstr "Etikett"
+
+msgid "Information desk type"
+msgstr "Typ av informationsplats"
+
+msgid "Information desk types"
+msgstr "Typer av informationsplats"
+
+msgid "Label accessibility"
+msgstr "Tillgänglighetsmärkning"
+
+msgid "Labels accessibility"
+msgstr "Tillgänglighetsmärkningar"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Brief description"
+msgstr "Kort beskrivning"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Email"
+msgstr "E-post"
+
+msgid "Website"
+msgstr "Webbplats"
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "Street"
+msgstr "Gata"
+
+msgid "Postal code"
+msgstr "Postnummer"
+
+msgid "Municipality"
+msgstr "Ort"
+
+msgid "Accessibility"
+msgstr "Tillgänglighet"
+
+msgid "Emplacement"
+msgstr "Plats"
+
+msgid "Information desk"
+msgstr "Informationsplats"
+
+msgid "Information desks"
+msgstr "Informationsplatser"
+
+msgid "Point"
+msgstr "Punkt"
+
+msgid "Line"
+msgstr "Linje"
+
+msgid "Polygon"
+msgstr "Polygon"
+
+msgid "Any"
+msgstr "Alla"
+
+msgid "First list label"
+msgstr "Etikett för första listan"
+
+msgid "Second list label"
+msgstr "Etikett för andra listan"
+
+msgid "Order"
+msgstr "Ordning"
+
+msgid "Alphabetical order if blank"
+msgstr "Alfabetisk ordning om fältet lämnas tomt"
+
+msgid "Color"
+msgstr "Färg"
+
+msgid "Color of the category, only used in mobile."
+msgstr "Färg för kategorin, används endast i mobilappen."
+
+msgid "Touristic content category"
+msgstr "Kategori för turistinformation"
+
+msgid "Touristic content categories"
+msgstr "Kategorier för turistinformation"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "First"
+msgstr "Första"
+
+msgid "Second"
+msgstr "Andra"
+
+msgid "Touristic content type"
+msgstr "Typ av turistinformation"
+
+msgid "Type1"
+msgstr "Typ 1"
+
+msgid "First list types"
+msgstr "Typer i första listan"
+
+msgid "Type2"
+msgstr "Typ 2"
+
+msgid "Second list types"
+msgstr "Typer i andra listan"
+
+msgid "Description teaser"
+msgstr "Ingress"
+
+msgid "A brief summary"
+msgstr "Kort sammanfattning"
+
+msgid "Complete description"
+msgstr "Fullständig beskrivning"
+
+msgid "Themes"
+msgstr "Teman"
+
+msgid "Main theme(s)"
+msgstr "Huvudtema(n)"
+
+msgid "Location"
+msgstr "Plats"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Address, phone, etc."
+msgstr "Adress, telefon m.m."
+
+msgid "Practical info"
+msgstr "Praktisk information"
+
+msgid "Anything worth to know"
+msgstr "Bra att veta"
+
+msgid "Type 1"
+msgstr "Typ 1"
+
+msgid "Type 2"
+msgstr "Typ 2"
+
+msgid "Source"
+msgstr "Källa"
+
+msgid "Portal"
+msgstr "Portal"
+
+msgid "Reservation system"
+msgstr "Bokningssystem"
+
+msgid "Reservation ID"
+msgstr "Boknings-ID"
+
+msgid "Approved"
+msgstr "Certifierad"
+
+msgid "Indicates whether the content has a label or brand"
+msgstr "Anger om innehållet har en märkning eller certifiering"
+
+msgid "Touristic content"
+msgstr "Turistinformation"
+
+msgid "Touristic contents"
+msgstr "Turistinformation"
+
+msgid "Published touristic contents"
+msgstr "Publicerad turistinformation"
+
+msgid "Signages"
+msgstr "Skyltningar"
+
+msgid "Infrastructures"
+msgstr "Anläggningar"
+
+msgid "Touristic event type"
+msgstr "Evenemangstyp"
+
+msgid "Touristic event types"
+msgstr "Evenemangstyper"
+
+msgid "Cancellation reason"
+msgstr "Orsak till inställt evenemang"
+
+msgid "Cancellation reasons"
+msgstr "Orsaker till inställt evenemang"
+
+msgid "Event place"
+msgstr "Evenemangsplats"
+
+msgid "Event places"
+msgstr "Evenemangsplatser"
+
+msgid "Organizer"
+msgstr "Arrangör"
+
+msgid "Organizers"
+msgstr "Arrangörer"
+
+msgid "Begin date"
+msgstr "Startdatum"
+
+msgid "End date"
+msgstr "Slutdatum"
+
+msgid "Duration"
+msgstr "Tidsåtgång"
+
+msgid "3 days, season, ..."
+msgstr "3 dagar, säsong, …"
+
+msgid "Meeting point"
+msgstr "Samlingsplats"
+
+msgid "Where exactly ?"
+msgstr "Var exakt?"
+
+msgid "Start time"
+msgstr "Starttid"
+
+msgid "11:00, 23:30"
+msgstr "11:00, 23:30"
+
+msgid "End time"
+msgstr "Sluttid"
+
+msgid "Speaker"
+msgstr "Föreläsare"
+
+msgid "Capacity"
+msgstr "Antal platser"
+
+msgid "Booking"
+msgstr "Bokning"
+
+msgid "Target audience"
+msgstr "Målgrupp"
+
+msgid "Recommandations / To plan / Advices"
+msgstr "Rekommendationer / Att tänka på / Råd"
+
+msgid "Bookable"
+msgstr "Bokningsbar"
+
+msgid "Cancelled"
+msgstr "Inställt"
+
+msgid "Boolean indicating if Event is cancelled"
+msgstr "Booleskt värde som anger om evenemanget är inställt"
+
+msgid "Preparation duration"
+msgstr "Förberedelsetid"
+
+msgid "In hours (1.5 = 1 h 30, 24 = 1 day, 48 = 2 days)"
+msgstr "I timmar (1,5 = 1 tim 30 min, 24 = 1 dag, 48 = 2 dagar)"
+
+msgid "Intervention duration"
+msgstr "Genomförandetid"
+
+msgid "Price"
+msgstr "Pris"
+
+msgid "0 means free"
+msgstr "0 innebär kostnadsfritt"
+
+msgid "Select a place in the list or locate the event directly on the map"
+msgstr "Välj en plats i listan eller markera evenemanget direkt på kartan"
+
+msgid "Number of participants"
+msgstr "Antal deltagare"
+
+msgid "Touristic event"
+msgstr "Evenemang"
+
+msgid "Touristic events"
+msgstr "Evenemang"
+
+#, python-brace-format
+msgid "starting from {begin}"
+msgstr "från och med {begin}"
+
+#, python-brace-format
+msgid "from {begin} to {end}"
+msgstr "från {begin} till {end}"
+
+msgid "Display order"
+msgstr "Visningsordning"
+
+msgid "Participant category"
+msgstr "Deltagarkategori"
+
+msgid "Participant categories"
+msgstr "Deltagarkategorier"
+
+msgid "Published touristic events"
+msgstr "Publicerade evenemang"
+
+#, python-brace-format
+msgid "Type 1 '{subval}' does not exist for category '{cat}'. Please add it"
+msgstr "Typ 1 '{subval}' finns inte för kategorin '{cat}'. Lägg till den"
+
+#, python-brace-format
+msgid "Type 2 '{subval}' does not exist for category '{cat}'. Please add it"
+msgstr "Typ 2 '{subval}' finns inte för kategorin '{cat}'. Lägg till den"
+
+#, python-format
+msgid "Cannot link information desk to trek: could not find trek with UUID %(uuid)s"
+msgstr "Det gick inte att koppla informationsplatsen till en vandringsled: ingen vandringsled med UUID %(uuid)s hittades"
+
+#, python-format
+msgid "%(housenumber)s %(street)s"
+msgstr "%(street)s %(housenumber)s"
+
+#, python-format
+msgid "%(postcode)s, %(city)s"
+msgstr "%(postcode)s %(city)s"
+
+#, python-format
+msgid ""
+"%(street)s\n"
+"%(city)s"
+msgstr ""
+"%(street)s\n"
+"%(city)s"
+
+msgid "Add a new touristic content"
+msgstr "Lägg till ny turistinformation"
+
+msgid "Add a new touristic event"
+msgstr "Lägg till nytt evenemang"
+
+msgid "Data sources"
+msgstr "Externa datakällor"
+
+msgid "No result"
+msgstr "Inga resultat"
+
+msgid "Choose value(s)"
+msgstr "Välj värde(n)"
+
+msgid "Public print"
+msgstr "Publik utskrift"
+
+msgid "Print"
+msgstr "Skriv ut"
+
+msgid "Public print booklet"
+msgstr "Publik broschyrutskrift"
+
+msgid "Print booklet"
+msgstr "Skriv ut broschyr"
+
+msgid "yes,no"
+msgstr "ja,nej"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Thumbnail"
+msgstr "Miniatyrbild"
+
+msgid "Powered by geotrek.fr"
+msgstr "Drivs av geotrek.fr"
+
+msgid "Attribution"
+msgstr "Upphov"
+
+msgid "Useful information"
+msgstr "Praktisk information"
+
+msgid "Geographical location"
+msgstr "Geografiskt läge"
+
+msgid "All useful information"
+msgstr "All praktisk information"
+
+msgid "Yes,No"
+msgstr "Ja,Nej"
+
+msgid "Number"
+msgstr "Antal"
+
+msgid "Total"
+msgstr "Totalt"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Add Organizer"
+msgstr "Lägg till arrangör"
+
+msgid "Invalid geometry value."
+msgstr "Ogiltigt geometrivärde."

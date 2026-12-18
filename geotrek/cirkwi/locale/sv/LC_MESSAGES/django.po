@@ -1,0 +1,67 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-06 15:41+0000\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Cirkwi"
+msgstr "Cirkwi"
+
+msgid "Cirkwi id"
+msgstr "Cirkwi-ID"
+
+msgid "Cirkwi name"
+msgstr "Cirkwi-namn"
+
+msgid "Cirkwi tag"
+msgstr "Cirkwi-tagg"
+
+msgid "Cirkwi tags"
+msgstr "Cirkwi-taggar"
+
+msgid "Cirkwi locomotion"
+msgstr "Cirkwi-färdsätt"
+
+msgid "Cirkwi locomotions"
+msgstr "Cirkwi-färdsätt"
+
+msgid "Cirkwi POI category"
+msgstr "Cirkwi-kategori för intressepunkter"
+
+msgid "Cirkwi POI categories"
+msgstr "Cirkwi-kategorier för intressepunkter"
+
+#, python-brace-format
+msgid "{model} '{val}' did not exist in Geotrek-admin and was automatically created"
+msgstr "{model} '{val}' fanns inte i Geotrek-admin och skapades automatiskt"
+
+#, python-brace-format
+msgid "{model} '{val}' does not exists in Geotrek-admin. Please add it"
+msgstr "{model} '{val}' finns inte i Geotrek-admin. Lägg till posten"
+
+#, python-brace-format
+msgid "No Practice matching Cirkwi Locomotion '{type}' (id: '{id}') was found. Please add it"
+msgstr "Ingen aktivitet matchar Cirkwi-färdsättet '{type}' (ID: '{id}'). Lägg till den"
+
+msgid "Difficulty Level with Cirkwi Level"
+msgstr "Svårighetsgrad med Cirkwi-nivå"
+
+msgid "Address"
+msgstr "Adress"
+
+#, python-brace-format
+msgid "Type 1 '{type}' does not exist for category '{cat}'. Please add it"
+msgstr "Typ 1 '{type}' finns inte för kategorin '{cat}'. Lägg till den"
