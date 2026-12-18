@@ -1,0 +1,202 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-14 08:17+0000\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Signage"
+msgstr "Skyltning"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Intervention year"
+msgstr "Åtgärdsår"
+
+msgid "Trail"
+msgstr "Led"
+
+msgid "Provider"
+msgstr "Leverantör"
+
+msgid "Filter by one or more structure."
+msgstr "Filtrera på en eller flera förvaltningar."
+
+msgid "Filter by one or more manager."
+msgstr "Filtrera på en eller flera ansvariga."
+
+msgid "This order number is already used by another line."
+msgstr "Detta ordningsnummer används redan av en annan rad."
+
+msgid "Lines"
+msgstr "Rader"
+
+msgid "Position of the blade on the signage (top=1). Assigning a position that has already been used will shift the positions of the other blades"
+msgstr "Skyltbladets position på skyltningen (överst = 1). Om du väljer en position som redan används förskjuts övriga skyltblads positioner"
+
+msgid "This order number is already used by another blade."
+msgstr "Detta ordningsnummer används redan av ett annat skyltblad."
+
+msgid "Blades"
+msgstr "Skyltblad"
+
+msgid "Sealing"
+msgstr "Infästning"
+
+msgid "Sealings"
+msgstr "Infästningar"
+
+msgid "Signage Type"
+msgstr "Skyltningstyp"
+
+msgid "Signage Types"
+msgstr "Skyltningstyper"
+
+msgid "Label"
+msgstr "Etikett"
+
+msgid "Complete description"
+msgstr "Fullständig beskrivning"
+
+msgid "Line pictogram"
+msgstr "Radpiktogram"
+
+msgid "Line pictograms"
+msgstr "Radpiktogram"
+
+msgid "Signage Condition"
+msgstr "Skyltningsskick"
+
+msgid "Signage Conditions"
+msgstr "Skyltningsskick"
+
+msgid "Manager"
+msgstr "Ansvarig"
+
+msgid "Printed elevation"
+msgstr "Angiven höjd"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Coordinates"
+msgstr "Koordinater"
+
+msgid "Condition"
+msgstr "Skick"
+
+msgid "Signages"
+msgstr "Skyltningar"
+
+msgid "Published Signages"
+msgstr "Publicerade skyltningar"
+
+msgid "Direction"
+msgstr "Riktning"
+
+msgid "Directions"
+msgstr "Riktningar"
+
+msgid "Blade color"
+msgstr "Skyltbladsfärg"
+
+msgid "Blade colors"
+msgstr "Skyltbladsfärger"
+
+msgid "Blade type"
+msgstr "Skyltbladstyp"
+
+msgid "Blade types"
+msgstr "Skyltbladstyper"
+
+msgid "Blade Condition"
+msgstr "Skyltbladsskick"
+
+msgid "Blade Conditions"
+msgstr "Skyltbladsskick"
+
+msgid "Number"
+msgstr "Nummer"
+
+msgid "Color"
+msgstr "Färg"
+
+msgid "City"
+msgstr "Kommun"
+
+msgid "Blade"
+msgstr "Skyltblad"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Distance"
+msgstr "Avstånd"
+
+msgid "Pictograms"
+msgstr "Piktogram"
+
+msgctxt "duration"
+msgid "Time"
+msgstr "Tid"
+
+msgid "Hours:Minutes:Seconds"
+msgstr "Timmar:Minuter:Sekunder"
+
+msgid "Time"
+msgstr "Tid"
+
+msgid "Line"
+msgstr "Rad"
+
+msgid "New signage geometry must be points"
+msgstr "Geometrin för nya skyltningar måste bestå av punkter"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Picto"
+msgstr "Piktogram"
+
+msgid "Add a line"
+msgstr "Lägg till en rad"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Conditions"
+msgstr "Skick"
+
+msgid "Add a new blade"
+msgstr "Lägg till nytt skyltblad"
+
+msgid "Add a new signage"
+msgstr "Lägg till ny skyltning"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "meters"
+msgstr "meter"
+
+msgid "Access is restricted because not all selected items belong to your structure. Use the structure filter to select only authorized items."
+msgstr "Åtkomsten är begränsad eftersom alla valda objekt inte tillhör din förvaltning. Använd förvaltningsfiltret för att endast välja behöriga objekt."

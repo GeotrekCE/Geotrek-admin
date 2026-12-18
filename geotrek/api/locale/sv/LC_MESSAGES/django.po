@@ -1,0 +1,441 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 16:10+0000\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Medias syncing ..."
+msgstr "Synkroniserar media…"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Sync mobile ended"
+msgstr "Mobilsynkroniseringen slutfördes"
+
+msgid "Launch Sync Mobile"
+msgstr "Starta mobilsynkronisering"
+
+msgid "Init sync ..."
+msgstr "Startar synkronisering…"
+
+msgid "Show all difficulties"
+msgstr "Visa alla svårighetsgrader"
+
+msgid "Hide all difficulties"
+msgstr "Dölj alla svårighetsgrader"
+
+msgid "Show all lengths"
+msgstr "Visa alla längder"
+
+msgid "Hide all lengths"
+msgstr "Dölj alla längder"
+
+msgid "Show all ascents"
+msgstr "Visa alla stigningar"
+
+msgid "Hide all ascents"
+msgstr "Dölj alla stigningar"
+
+msgid "Show all districts"
+msgstr "Visa alla områden"
+
+msgid "Hide all districts"
+msgstr "Dölj alla områden"
+
+msgid "Show all cities"
+msgstr "Visa alla kommuner"
+
+msgid "Hide all cities"
+msgstr "Dölj alla kommuner"
+
+msgid "Show all accessibilities"
+msgstr "Visa all tillgänglighet"
+
+msgid "Hide all accessibilities"
+msgstr "Dölj all tillgänglighet"
+
+msgid "Show all practices"
+msgstr "Visa alla aktiviteter"
+
+msgid "Hide all practices"
+msgstr "Dölj alla aktiviteter"
+
+msgid "Show all durations"
+msgstr "Visa alla tidsåtgångar"
+
+msgid "Hide all durations"
+msgstr "Dölj alla tidsåtgångar"
+
+msgid "Show all themes"
+msgstr "Visa alla teman"
+
+msgid "Hide all themes"
+msgstr "Dölj alla teman"
+
+msgid "Show all routes"
+msgstr "Visa alla rutter"
+
+msgid "Hide all routes"
+msgstr "Dölj alla rutter"
+
+msgid "Length"
+msgstr "Längd"
+
+msgid "Ascent"
+msgstr "Stigning"
+
+msgid "Duration"
+msgstr "Tidsåtgång"
+
+msgid "Difficulty"
+msgstr "Svårighetsgrad"
+
+msgid "Practice"
+msgstr "Aktivitet"
+
+msgid "Accessibilities"
+msgstr "Tillgänglighet"
+
+msgid "Route"
+msgstr "Rutt"
+
+msgid "Themes"
+msgstr "Teman"
+
+msgid "Networks"
+msgstr "Lednät"
+
+msgid "Information Desks Types"
+msgstr "Typer av informationsplats"
+
+msgid "Districts"
+msgstr "Områden"
+
+msgid "Cities"
+msgstr "Kommuner"
+
+msgid "POI types"
+msgstr "Typer av intressepunkt"
+
+msgid "Touristic content types"
+msgstr "Typer av turistinformation"
+
+msgid "Touristic event types"
+msgstr "Evenemangstyper"
+
+msgid "Touristic content categories"
+msgstr "Kategorier för turistinformation"
+
+msgid "Sensitive area practices"
+msgstr "Aktiviteter i känsligt område"
+
+msgid "Sync verifications"
+msgstr "Kontrollerar synkronisering"
+
+msgid "Sync in progress"
+msgstr "Synkronisering pågår"
+
+msgid "An error occured"
+msgstr "Ett fel uppstod"
+
+msgid "GTM sync"
+msgstr "GTM-synkronisering"
+
+msgid "Confirmation"
+msgstr "Bekräftelse"
+
+msgid "Are you sure you want to sync ?"
+msgstr "Vill du starta synkroniseringen?"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Sync"
+msgstr "Synkronisera"
+
+msgid "Set language for translation. Can be all or a two-letters language code."
+msgstr "Ange språk för översättning. Kan vara all eller en språkkod med två bokstäver."
+
+msgid "Limit required fields to increase performances. Example: id,url,geometry."
+msgstr "Begränsa begärda fält för bättre prestanda. Exempel: id,url,geometry."
+
+msgid "Omit specified fields to increase performance. Example: url,category."
+msgstr "Utelämna angivna fält för bättre prestanda. Exempel: url,category."
+
+msgid "Filter by one or more object id, comma-separated."
+msgstr "Filtrera på ett eller flera objekt-ID, kommaseparerade."
+
+msgid "Set output format (json / geojson). Default: json. Example: geojson."
+msgstr "Ange utdataformat (json / geojson). Standard: json. Exempel: geojson."
+
+msgid "Filter by a bounding box formatted like W-lng,S-lat,E-lng,N-lat (WGS84).Example: 1.15,46.1,1.56,47.6."
+msgstr "Filtrera med en avgränsningsruta i formatet W-lng,S-lat,E-lng,N-lat (WGS84). Exempel: 1.15,46.1,1.56,47.6."
+
+msgid "Filter by maximum distance in meters between a point and elements."
+msgstr "Filtrera på maximalt avstånd i meter mellan en punkt och objekten."
+
+msgid "Reference point to compute distance (WGS84). Example: lng,lat."
+msgstr "Referenspunkt för avståndsberäkning (WGS84). Exempel: lng,lat."
+
+msgid "Filter by period of occupancy. Month numbers (1-12), comma-separated. any = occupied at any time in the year. ignore = occupied or not. Example: 7,8 for july and august."
+msgstr "Filtrera på känslighetsperiod. Månadsnummer (1–12), kommaseparerade. any = aktiv någon gång under året. ignore = oavsett period. Exempel: 7,8 för juli och augusti."
+
+msgid "Filter by one or more practice id, comma-separated."
+msgstr "Filtrera på ett eller flera aktivitets-ID, kommaseparerade."
+
+msgid "Filter by one or more structure id, comma-separated."
+msgstr "Filtrera på ett eller flera förvaltnings-ID, kommaseparerade."
+
+#, python-format
+msgid "(deprecated) replaced by '%(field)s'."
+msgstr "(utfasad) ersatt av '%(field)s'."
+
+msgid "Filter by one or more portal id, comma-separated."
+msgstr "Filtrera på ett eller flera portal-ID, kommaseparerade."
+
+msgid "Filter by practicability status, false=impracticable, true=practicable."
+msgstr "Filtrera på farbarhetsstatus, false=ofarbart, true=farbart."
+
+msgid "Filter by one or more vigilance levels id, comma-separated."
+msgstr "Filtrera på ett eller flera ID för varningsnivå, kommaseparerade."
+
+msgid "Filter by one or more types id, comma-separated."
+msgstr "Filtrera på ett eller flera typ-ID, kommaseparerade."
+
+msgid "Exclude one or more types id, comma-separated."
+msgstr "Uteslut ett eller flera typ-ID, kommaseparerade."
+
+msgid "Filter active vigilance areas for a period. Must be setup with end_date. Format is YYYY-MM-JJ."
+msgstr "Filtrera aktiva varningsområden för en period. Måste användas tillsammans med end_date. Format: ÅÅÅÅ-MM-DD."
+
+msgid "Filter active vigilance areas for a period. Must be setup with start_date. Format is YYYY-MM-JJ."
+msgstr "Filtrera aktiva varningsområden för en period. Måste användas tillsammans med start_date. Format: ÅÅÅÅ-MM-DD."
+
+msgid "Filter by one or more type id, comma-separated."
+msgstr "Filtrera på ett eller flera typ-ID, kommaseparerade."
+
+msgid "Filter by one or multiple site id. It will show only the POIs related to this outdoor site. If multiple sites, they should be separated by commas."
+msgstr "Filtrera på ett eller flera plats-ID. Visar endast intressepunkter kopplade till denna friluftsplats. Flera platser anges kommaseparerade."
+
+msgid "Filter by one or multiple Course id. It will show only the POIs related to this outdoor Course. If multiple courses, they should be separated by commas."
+msgstr "Filtrera på ett eller flera rutt-ID. Visar endast intressepunkter kopplade till denna friluftsrutt. Flera rutter anges kommaseparerade."
+
+msgid "Filter by a trek id. It will only show the contents related to this trek."
+msgstr "Filtrera på ett ID för vandringsled. Visar endast innehåll kopplat till denna vandringsled."
+
+msgid "Filter by a touristic content id. It will only show the contents related to this touristic content."
+msgstr "Filtrera på ett ID för turistinformation. Visar endast innehåll kopplat till denna turistinformation."
+
+msgid "Filter by a touristic event id. It will only show the contents related to this touristic event."
+msgstr "Filtrera på ett evenemangs-ID. Visar endast innehåll kopplat till detta evenemang."
+
+msgid "Filter by an outdoor site id. It will only show the contents related to this outdoor site."
+msgstr "Filtrera på ett ID för friluftsplats. Visar endast innehåll kopplat till denna friluftsplats."
+
+msgid "Filter by an outdoor course id. It will only show the contents related to this outdoor course."
+msgstr "Filtrera på ett ID för friluftsrutt. Visar endast innehåll kopplat till denna friluftsrutt."
+
+msgid "Filter by one or more city id, comma-separated."
+msgstr "Filtrera på ett eller flera kommun-ID, kommaseparerade."
+
+msgid "Filter by one or more district id, comma-separated."
+msgstr "Filtrera på ett eller flera områdes-ID, kommaseparerade."
+
+msgid "Filter by one or more themes id, comma-separated."
+msgstr "Filtrera på ett eller flera tema-ID, kommaseparerade."
+
+msgid "Filter by some case-insensitive text contained in name, description teaser or description."
+msgstr "Filtrera på skiftlägesokänslig text som förekommer i namn, ingress eller beskrivning."
+
+msgid "Filter by one or more types id, comma-separated. Logical OR for types in the same list, AND for types in different lists."
+msgstr "Filtrera på ett eller flera typ-ID, kommaseparerade. Logiskt ELLER för typer i samma lista, OCH för typer i olika listor."
+
+msgid "Filter by one or more labels accessibility id, comma-separated."
+msgstr "Filtrera på ett eller flera ID för tillgänglighetsmärkning, kommaseparerade."
+
+msgid "Filter by one or more category id, comma-separated."
+msgstr "Filtrera på ett eller flera kategori-ID, kommaseparerade."
+
+msgid "Filter by one or more Place id, comma-separated."
+msgstr "Filtrera på ett eller flera ID för evenemangsplats, kommaseparerade."
+
+msgid "Filter by one or more organizer, comma-separated."
+msgstr "Filtrera på en eller flera arrangörer, kommaseparerade."
+
+msgid "Filter events on bookable boolean : true/false expected"
+msgstr "Filtrera evenemang på bokningsbar (booleskt värde): true/false förväntas"
+
+msgid "Filter events on cancelled boolean : true/false expected"
+msgstr "Filtrera evenemang på inställt (booleskt värde): true/false förväntas"
+
+msgid "Filter events happening before or during date, format YYYY-MM-DD"
+msgstr "Filtrera evenemang som äger rum före eller under angivet datum, format ÅÅÅÅ-MM-DD"
+
+msgid "Filter events happening after or during date, format YYYY-MM-DD"
+msgstr "Filtrera evenemang som äger rum efter eller under angivet datum, format ÅÅÅÅ-MM-DD"
+
+msgid "Filter objects updated after or during date, format YYYY-MM-DD"
+msgstr "Filtrera objekt som uppdaterats efter eller under angivet datum, format ÅÅÅÅ-MM-DD"
+
+msgid "Filter objects updated before or during date, format YYYY-MM-DD"
+msgstr "Filtrera objekt som uppdaterats före eller under angivet datum, format ÅÅÅÅ-MM-DD"
+
+msgid "Filter objects created after or during date, format YYYY-MM-DD"
+msgstr "Filtrera objekt som skapats efter eller under angivet datum, format ÅÅÅÅ-MM-DD"
+
+msgid "Filter objects created before or during date, format YYYY-MM-DD"
+msgstr "Filtrera objekt som skapats före eller under angivet datum, format ÅÅÅÅ-MM-DD"
+
+msgid "Filter by practicability status, true=practicable, false=impracticable."
+msgstr "Filtrera på farbarhetsstatus, true=farbart, false=ofarbart."
+
+msgid "Filter treks that are practicable during the specified period. Expected date format: YYYY-MM-DD. By default, the period used is the current day."
+msgstr "Filtrera vandringsleder som är farbara under angiven period. Förväntat datumformat: ÅÅÅÅ-MM-DD. Som standard används dagens datum."
+
+msgid "Filter by one or more vigilance area types id related to a trek, comma-separated."
+msgstr "Filtrera på ett eller flera typ-ID för varningsområde kopplat till en vandringsled, kommaseparerade."
+
+msgid "Exclude by one or more vigilance area types id related to a trek, comma-separated."
+msgstr "Uteslut ett eller flera typ-ID för varningsområde kopplat till en vandringsled, kommaseparerade."
+
+msgid "Filter by minimum duration (hours)."
+msgstr "Filtrera på minsta tidsåtgång (timmar)."
+
+msgid "Filter by maximum duration (hours)."
+msgstr "Filtrera på största tidsåtgång (timmar)."
+
+msgid "Filter by minimum length (meters)."
+msgstr "Filtrera på minsta längd (meter)."
+
+msgid "Filter by maximum length (meters)."
+msgstr "Filtrera på största längd (meter)."
+
+msgid "Filter by minimum difficulty level (id)."
+msgstr "Filtrera på lägsta svårighetsgrad (ID)."
+
+msgid "Filter by maximum difficulty level (id)."
+msgstr "Filtrera på högsta svårighetsgrad (ID)."
+
+msgid "Filter by minimum ascent (meters)."
+msgstr "Filtrera på minsta stigning (meter)."
+
+msgid "Filter by maximum ascent (meters)."
+msgstr "Filtrera på största stigning (meter)."
+
+msgid "Filter by one or more type of accessibility id, comma-separated."
+msgstr "Filtrera på ett eller flera ID för tillgänglighetstyp, kommaseparerade."
+
+msgid "Filter by one or more accessibility level id, comma-separated."
+msgstr "Filtrera på ett eller flera ID för tillgänglighetsnivå, kommaseparerade."
+
+msgid "Filter by one or more theme id, comma-separated."
+msgstr "Filtrera på ett eller flera tema-ID, kommaseparerade."
+
+msgid "Filter by one or more portal id, comma-separateds."
+msgstr "Filtrera på ett eller flera portal-ID, kommaseparerade."
+
+msgid "Filter by one or more route id, comma-separated."
+msgstr "Filtrera på ett eller flera rutt-ID, kommaseparerade."
+
+msgid "Filter by one or more label id, comma-separated."
+msgstr "Filtrera på ett eller flera etikett-ID, kommaseparerade."
+
+msgid "Exclude one or more label id, comma-separated."
+msgstr "Uteslut ett eller flera etikett-ID, kommaseparerade."
+
+msgid "Filter by some case-insensitive text contained in name, description, description teaser or ambiance."
+msgstr "Filtrera på skiftlägesokänslig text som förekommer i namn, beskrivning, ingress eller stämning."
+
+msgid "Filter by one or more ratings id, comma-separated."
+msgstr "Filtrera på ett eller flera graderings-ID, kommaseparerade."
+
+msgid "Filter by one or more networks id, comma-separated."
+msgstr "Filtrera på ett eller flera ID för lednät, kommaseparerade."
+
+msgid "Only return sites that are at the top of the hierarchy and have no parent. Use any string to activate."
+msgstr "Returnera endast platser överst i hierarkin som saknar överordnad plats. Ange valfri sträng för att aktivera."
+
+msgid "Filter by one or more practices id, comma-separated. Return sites that have theses practices OR have at least one child site that does."
+msgstr "Filtrera på ett eller flera aktivitets-ID, kommaseparerade. Returnerar platser som har dessa aktiviteter ELLER har minst en underordnad plats som har dem."
+
+msgid "Filter by one or more site type id, comma-separated."
+msgstr "Filtrera på ett eller flera ID för platstyp, kommaseparerade."
+
+msgid "Filter by one or more ratings id, comma-separated. Return sites that have theses ratings OR have at least one child site that does."
+msgstr "Filtrera på ett eller flera graderings-ID, kommaseparerade. Returnerar platser som har dessa graderingar ELLER har minst en underordnad plats som har dem."
+
+msgid "Filter by one or more course type id, comma-separated."
+msgstr "Filtrera på ett eller flera ID för ruttyp, kommaseparerade."
+
+msgid "A comma-separated list of integers is expected."
+msgstr "En kommaseparerad lista med heltal förväntas."
+
+msgid "Filter by some case-insensitive text contained in name."
+msgstr "Filtrera på skiftlägesokänslig text som förekommer i namnet."
+
+msgid "Filter by the fact that this label can be used as filter. 'y', 'yes', 't', 'true', 'on', '1' are possible values"
+msgstr "Filtrera på om denna etikett kan användas som filter. Möjliga värden är 'y', 'yes', 't', 'true', 'on', '1'"
+
+msgid "Filter by a rating scale id."
+msgstr "Filtrera på ett ID för graderingsskala."
+
+msgid "Filter by some case-insensitive text contained in name, scale name or description."
+msgstr "Filtrera på skiftlägesokänslig text som förekommer i namn, skalnamn eller beskrivning."
+
+msgid "Filter by the parent page ID"
+msgstr "Filtrera på ID för överordnad sida"
+
+msgid "Filter by one or more source id, comma-separated."
+msgstr "Filtrera på ett eller flera käll-ID, kommaseparerade."
+
+msgid "Filter by some case-insensitive text contained in name or content."
+msgstr "Filtrera på skiftlägesokänslig text som förekommer i namn eller innehåll."
+
+msgid "Distance (m)"
+msgstr "Avstånd (m)"
+
+msgid "Altitude (m)"
+msgstr "Höjd (m)"
+
+msgid "Altimetry data not available"
+msgstr "Höjddata saknas"
+
+#, python-format
+msgid "This field is deprecated and will be removed in next releases. Please start using '%(field)s'"
+msgstr "Detta fält är utfasat och kommer att tas bort i kommande versioner. Använd '%(field)s' i stället"
+
+msgid "Geotrek : Signal a mistake"
+msgstr "Geotrek: felanmälan"
+
+msgid ""
+"Hello,\n"
+"\n"
+"We acknowledge receipt of your feedback, thank you for your interest in Geotrek.\n"
+"\n"
+"Best regards,\n"
+"\n"
+"The Geotrek Team\n"
+"http://www.geotrek.fr"
+msgstr ""
+"Hej,\n"
+"\n"
+"Vi bekräftar att vi har tagit emot din återkoppling. Tack för ditt intresse för Geotrek.\n"
+"\n"
+"Vänliga hälsningar,\n"
+"\n"
+"Teamet bakom Geotrek\n"
+"http://www.geotrek.fr"

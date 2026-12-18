@@ -1,0 +1,233 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-09 11:17+0000\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Publish (visible on Geotrek-rando)"
+msgstr "Publicera (synlig i Geotrek-rando)"
+
+msgid "Unpublish (hidden on Geotrek-rando)"
+msgstr "Avpublicera (dold i Geotrek-rando)"
+
+msgid "If left empty, the code of the nearest parent that has one is used."
+msgstr "Om fältet lämnas tomt används koden från närmaste överordnade post som har en kod."
+
+msgid "If left empty, the pictogram of the nearest parent that has one is used."
+msgstr "Om fältet lämnas tomt används piktogrammet från närmaste överordnade post som har ett piktogram."
+
+msgid "Color"
+msgstr "Färg"
+
+msgid "Level 1 is considered the highest vigilance level."
+msgstr "Nivå 1 anses vara den högsta varningsnivån."
+
+msgid "Zoning"
+msgstr "Zonindelning"
+
+msgid "City"
+msgstr "Kommun"
+
+msgid "District"
+msgstr "Område"
+
+msgid "Restricted area type"
+msgstr "Typ av skyddsområde"
+
+msgid "Restricted area"
+msgstr "Skyddsområde"
+
+msgid "Vigilance area type"
+msgstr "Typ av varningsområde"
+
+msgid "Vigilance area impracticable"
+msgstr "Ofarbart varningsområde"
+
+msgid "Vigilance area"
+msgstr "Varningsområde"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Provider"
+msgstr "Leverantör"
+
+msgid "Vigilance level"
+msgstr "Varningsnivå"
+
+msgid "After"
+msgstr "Efter"
+
+msgid "Before"
+msgstr "Före"
+
+msgid "Ongoing period"
+msgstr "Pågående period"
+
+msgid "Active today"
+msgstr "Aktiv idag"
+
+msgid "All week"
+msgstr "Hela veckan"
+
+msgid "Active days"
+msgstr "Aktiva dagar"
+
+msgid "Days of the week when the vigilance area is active. Empty equals all week."
+msgstr "Veckodagar då varningsområdet är aktivt. Tomt innebär hela veckan."
+
+msgid "Periods"
+msgstr "Perioder"
+
+msgid "Restricted areas"
+msgstr "Skyddsområden"
+
+msgid "Published"
+msgstr "Publicerad"
+
+msgid "Visible on Geotrek-rando"
+msgstr "Synlig i Geotrek-rando"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Cities"
+msgstr "Kommuner"
+
+msgid "Districts"
+msgstr "Områden"
+
+msgid "Vigilance area types"
+msgstr "Typer av varningsområde"
+
+msgid "Level"
+msgstr "Nivå"
+
+msgid "Vigilance levels"
+msgstr "Varningsnivåer"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Impracticable"
+msgstr "Ofarbart"
+
+msgid "Tick this box if the terrain is impracticable due to the vigilance."
+msgstr "Markera denna ruta om terrängen är ofarbar på grund av varningen."
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Practical information"
+msgstr "Praktisk information"
+
+msgid "External information URL"
+msgstr "Extern informations-URL"
+
+msgid "Portals"
+msgstr "Portaler"
+
+msgid "Public information distribution portals. Leave blank to distribute to all portals, without distinction."
+msgstr "Portaler för spridning av publik information. Lämna tomt för att sprida till alla portaler utan åtskillnad."
+
+msgid "Sources"
+msgstr "Källor"
+
+msgid "Private comment (not published)"
+msgstr "Privat kommentar (publiceras inte)"
+
+msgid "Always active"
+msgstr "Alltid aktiv"
+
+msgid "Vigilance areas"
+msgstr "Varningsområden"
+
+msgid "Start date"
+msgstr "Startdatum"
+
+msgid "End date"
+msgstr "Slutdatum"
+
+msgid "Annual recurrence"
+msgstr "Årlig upprepning"
+
+msgid "Start date is after end date"
+msgstr "Startdatumet infaller efter slutdatumet"
+
+#, python-format
+msgid "From %s to %s"
+msgstr "Från %s till %s"
+
+#, python-format
+msgid "From %s"
+msgstr "Från %s"
+
+#, python-format
+msgid " - days %s"
+msgstr " – dagar %s"
+
+msgid " (annual)"
+msgstr " (årlig)"
+
+msgid "Vigilance area period"
+msgstr "Period för varningsområde"
+
+msgid "Vigilance area periods"
+msgstr "Perioder för varningsområde"
+
+#, python-format
+msgid "Invalid geometry for field '%(src)s'"
+msgstr "Ogiltig geometri för fältet '%(src)s'"
+
+#, python-format
+msgid "Invalid geometry type for field '%(src)s'. Should be (Multi)Polygon, not %(geom_type)s"
+msgstr "Ogiltig geometrityp för fältet '%(src)s'. Ska vara (Multi)Polygon, inte %(geom_type)s"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nej"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Thumbnail"
+msgstr "Miniatyrbild"
+
+msgid "From"
+msgstr "Från"
+
+msgid "Every days"
+msgstr "Varje dag"
+
+msgid "This area is always active"
+msgstr "Detta område är alltid aktivt"
+
+msgid "Add a new period"
+msgstr "Lägg till ny period"
+
+msgid "Delete this period"
+msgstr "Ta bort denna period"
+
+msgid "Practicable"
+msgstr "Farbart"
+
+msgid "start date and end date of the period must be configured"
+msgstr "Startdatum och slutdatum för perioden måste anges"
+
+msgid "Date must have format YYYY-MM-DD"
+msgstr "Datumet måste ha formatet ÅÅÅÅ-MM-DD"

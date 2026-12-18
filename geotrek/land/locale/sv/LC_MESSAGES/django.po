@@ -1,0 +1,132 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-09 11:30+0100\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Land"
+msgstr "Mark"
+
+msgid "Land edge"
+msgstr "Markägoförhållande"
+
+msgid "Physical edge"
+msgstr "Underlag"
+
+msgid "Circulation type"
+msgstr "Trafikslag"
+
+msgid "Circulation edge"
+msgstr "Trafikreglering"
+
+msgid "Competence edge"
+msgstr "Ansvarsområde"
+
+msgid "Signage management edge"
+msgstr "Skyltningsansvar"
+
+msgid "Work management edge"
+msgstr "Underhållsansvar"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Statuses"
+msgstr "Statusar"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Physical type"
+msgstr "Underlagstyp"
+
+msgid "Physical types"
+msgstr "Underlagstyper"
+
+msgid "External id"
+msgstr "Externt ID"
+
+msgid "Physical edges"
+msgstr "Underlag"
+
+msgid "Right of way"
+msgstr "Passagerätt"
+
+msgid "Land type"
+msgstr "Markägokategori"
+
+msgid "Land types"
+msgstr "Markägokategorier"
+
+msgid "Owner"
+msgstr "Ägare"
+
+msgid "Agreement"
+msgstr "Avtal"
+
+msgid "Land edges"
+msgstr "Markägoförhållanden"
+
+msgid "Organism"
+msgstr "Organisation"
+
+msgid "Competence edges"
+msgstr "Ansvarsområden"
+
+msgid "Work management edges"
+msgstr "Underhållsansvar"
+
+msgid "Signage management edges"
+msgstr "Skyltningsansvar"
+
+msgid "Circulation types"
+msgstr "Trafikslag"
+
+msgid "Authorization type"
+msgstr "Tillståndstyp"
+
+msgid "Authorization types"
+msgstr "Tillståndstyper"
+
+msgid "Circulation edges"
+msgstr "Trafikregleringar"
+
+msgid "Add a new land edge"
+msgstr "Lägg till nytt markägoförhållande"
+
+msgid "Add a new physical edge"
+msgstr "Lägg till nytt underlag"
+
+msgid "Add a new competence edge"
+msgstr "Lägg till nytt ansvarsområde"
+
+msgid "Add a new work management edge"
+msgstr "Lägg till nytt underhållsansvar"
+
+msgid "Add a new signage management edge"
+msgstr "Lägg till nytt skyltningsansvar"
+
+msgid "Add a new circulation edge"
+msgstr "Lägg till ny trafikreglering"
+
+msgid "Competence"
+msgstr "Ansvar"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nej"

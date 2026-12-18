@@ -1,0 +1,756 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 08:24+0000\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "content type"
+msgstr "innehållstyp"
+
+msgid "Linked content"
+msgstr "Kopplat innehåll"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Related to"
+msgstr "Kopplad till"
+
+msgid "Common"
+msgstr "Allmänt"
+
+msgid "min"
+msgstr "min"
+
+msgid "max"
+msgstr "max"
+
+msgid "This field is required to publish object."
+msgstr "Detta fält är obligatoriskt för att publicera objektet."
+
+msgid "This field is required to review object."
+msgstr "Detta fält är obligatoriskt för att granska objektet."
+
+#, python-format
+msgid "Fields are missing to publish or review object: %(fields)s"
+msgstr "Fält saknas för att publicera eller granska objektet: %(fields)s"
+
+#, python-brace-format
+msgid "Please select a choice related to all structures (without brackets) or related to the structure {struc} (in brackets)"
+msgstr "Välj ett alternativ som gäller alla förvaltningar (utan parentes) eller förvaltningen {struc} (inom parentes)"
+
+msgid "Data to import from network"
+msgstr "Data att importera från nätverket"
+
+msgid "Import"
+msgstr "Importera"
+
+msgid "Data to import from Suricate"
+msgstr "Data att importera från Suricate"
+
+msgid "File"
+msgstr "Fil"
+
+msgid "Encoding"
+msgstr "Teckenkodning"
+
+msgid "Try another encoding if special caracters are malformed. (ex: CP1252)"
+msgstr "Prova en annan teckenkodning om specialtecken visas felaktigt (t.ex. CP1252)."
+
+msgid "Data to import from local file"
+msgstr "Data att importera från lokal fil"
+
+msgid "Overview of the tricky passage"
+msgstr "Översikt av den svåra passagen"
+
+msgid "Submit attachment"
+msgstr "Skicka bilaga"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Update attachment"
+msgstr "Uppdatera bilaga"
+
+msgid "The uploaded file is too large"
+msgstr "Den uppladdade filen är för stor"
+
+msgid "The uploaded file is not wide enough"
+msgstr "Den uppladdade bilden är inte tillräckligt bred"
+
+msgid "The uploaded file is not tall enough"
+msgstr "Den uppladdade bilden är inte tillräckligt hög"
+
+msgid "Save changes"
+msgstr "Spara ändringar"
+
+msgid "Geotrek-rando"
+msgstr "Geotrek-rando"
+
+msgid "Geotrek is a web app allowing you to prepare your next trekking trip !"
+msgstr "Geotrek är en webbapp där du kan planera din nästa vandring."
+
+msgid "Is in the midst of the park"
+msgstr "Ligger i nationalparkens kärnområde"
+
+msgid "The national park is an unrestricted natural area but subjected to regulations which must be known by all visitors."
+msgstr "Nationalparken är ett fritt tillgängligt naturområde men omfattas av föreskrifter som alla besökare bör känna till."
+
+msgid "Merge"
+msgstr "Slå samman"
+
+msgid "Insertion date"
+msgstr "Skapandedatum"
+
+msgid "Update date"
+msgstr "Uppdateringsdatum"
+
+msgid "Deleted"
+msgstr "Borttagen"
+
+msgid "Thumbnail"
+msgstr "Miniatyrbild"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Published"
+msgstr "Publicerad"
+
+msgid "Visible on Geotrek-rando"
+msgstr "Synlig i Geotrek-rando"
+
+msgid "Publication date"
+msgstr "Publiceringsdatum"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Public name (Change carefully)"
+msgstr "Publikt namn (ändra med försiktighet)"
+
+msgid "Waiting for publication"
+msgstr "Väntar på publicering"
+
+#, python-brace-format
+msgid "{obj} need a review"
+msgstr "{obj} behöver granskas"
+
+msgid "Pictogram"
+msgstr "Piktogram"
+
+msgid "Provider"
+msgstr "Leverantör"
+
+msgid "External id"
+msgstr "Externt ID"
+
+msgid "Access is restricted because not all selected items belong to your structure. Use the structure filter to select only authorized items."
+msgstr "Åtkomsten är begränsad eftersom alla valda objekt inte tillhör din förvaltning. Använd förvaltningsfiltret för att endast välja behöriga objekt."
+
+msgid "Attachment license"
+msgstr "Bilagelicens"
+
+msgid "Attachment licenses"
+msgstr "Bilagelicenser"
+
+msgid "Slope"
+msgstr "Lutning"
+
+msgid "Width"
+msgstr "Bredd"
+
+msgid "Signage"
+msgstr "Skyltning"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "Information accessibility"
+msgstr "Tillgänglighetsinformation"
+
+msgid "License"
+msgstr "Licens"
+
+msgid "Creator"
+msgstr "Uppladdare"
+
+msgid "User that uploaded"
+msgstr "Användare som laddade upp"
+
+msgid "Author"
+msgstr "Upphovsperson"
+
+msgid "Original creator"
+msgstr "Ursprunglig upphovsperson"
+
+msgid "Filename"
+msgstr "Filnamn"
+
+msgid "Renames the file"
+msgstr "Byter namn på filen"
+
+msgid "Legend"
+msgstr "Bildtext"
+
+msgid "Details displayed"
+msgstr "Detaljer som visas"
+
+msgid "Attachment accessibility"
+msgstr "Tillgänglighetsbilaga"
+
+msgid "Attachments accessibility"
+msgstr "Tillgänglighetsbilagor"
+
+msgid "Organism"
+msgstr "Organisation"
+
+msgid "Organisms"
+msgstr "Organisationer"
+
+msgid "Cirkwi tag"
+msgstr "Cirkwi-tagg"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Themes"
+msgstr "Teman"
+
+msgid "Website"
+msgstr "Webbplats"
+
+msgid "Record source"
+msgstr "Datakälla"
+
+msgid "Record sources"
+msgstr "Datakällor"
+
+msgid "Used for sync"
+msgstr "Används vid synkronisering"
+
+msgid "Title Rando"
+msgstr "Titel i Geotrek-rando"
+
+msgid "Title on Geotrek-rando"
+msgstr "Titel i Geotrek-rando"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Description on Geotrek-rando"
+msgstr "Beskrivning i Geotrek-rando"
+
+msgid "Target portal"
+msgstr "Målportal"
+
+msgid "Target portals"
+msgstr "Målportaler"
+
+msgid "Reservation system"
+msgstr "Bokningssystem"
+
+msgid "Reservation systems"
+msgstr "Bokningssystem"
+
+msgid "Advice"
+msgstr "Rekommendation"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Show this label as a filter in public portal"
+msgstr "Visa denna etikett som filter i den publika portalen"
+
+msgid "Label"
+msgstr "Etikett"
+
+msgid "Labels"
+msgstr "Etiketter"
+
+msgid "Order"
+msgstr "Ordning"
+
+msgid "Within a practice. Alphabetical order if blank"
+msgstr "Inom en aktivitet. Alfabetisk ordning om fältet lämnas tomt"
+
+msgid "Alphabetical order if blank"
+msgstr "Alfabetisk ordning om fältet lämnas tomt"
+
+msgid "Color"
+msgstr "Färg"
+
+msgid "Picture"
+msgstr "Bild"
+
+msgid "Location"
+msgstr "Plats"
+
+msgid "Annotations"
+msgstr "Anteckningar"
+
+msgid "Title for this view point"
+msgstr "Titel för denna HD-vy"
+
+msgid "Details about this view"
+msgstr "Detaljer om denna vy"
+
+msgid "HD View"
+msgstr "HD-vy"
+
+msgid "HD Views"
+msgstr "HD-vyer"
+
+msgid "Annotation category"
+msgstr "Anteckningskategori"
+
+msgid "Annotation categories"
+msgstr "Anteckningskategorier"
+
+msgid "Access mean"
+msgstr "Åtkomstsätt"
+
+msgid "Access means"
+msgstr "Åtkomstsätt"
+
+msgid "Link template"
+msgstr "Länkmall"
+
+msgid "HTML template for external source links"
+msgstr "HTML-mall för externa källänkar"
+
+msgid "Providers"
+msgstr "Leverantörer"
+
+msgid "Setting PARSER_NUMBER_OF_TRIES must be a strictly positive integer."
+msgstr "Inställningen PARSER_NUMBER_OF_TRIES måste vara ett positivt heltal större än noll."
+
+#, python-format
+msgid "Line %(line)s"
+msgstr "Rad %(line)s"
+
+#, python-brace-format
+msgid "Missing {required}field '{src}'"
+msgstr "Saknar {required}fältet '{src}'"
+
+#, python-brace-format
+msgid "Destination field '{dst}' not in natural keys configuration"
+msgstr "Målfältet '{dst}' finns inte i konfigurationen för naturliga nycklar"
+
+#, python-format
+msgid "Null value not allowed for field '%(src)s'"
+msgstr "Null-värde är inte tillåtet för fältet '%(src)s'"
+
+#, python-format
+msgid "Blank value not allowed for field '%(src)s'"
+msgstr "Tomt värde är inte tillåtet för fältet '%(src)s'"
+
+#, python-brace-format
+msgid "Eid field '{eid_dst}' missing in parser configuration"
+msgstr "EID-fältet '{eid_dst}' saknas i tolkens konfiguration"
+
+#, python-brace-format
+msgid "Missing id field '{eid_src}'"
+msgstr "ID-fältet '{eid_src}' saknas"
+
+#, python-brace-format
+msgid "Bad value '{eid_val}' for field '{eid_src}'. No object with this identifier"
+msgstr "Ogiltigt värde '{eid_val}' för fältet '{eid_src}'. Inget objekt har detta ID"
+
+#, python-brace-format
+msgid "Bad value '{eid_val}' for field '{eid_src}'. Multiple objects with this identifier"
+msgstr "Ogiltigt värde '{eid_val}' för fältet '{eid_src}'. Flera objekt har detta ID"
+
+#, python-brace-format
+msgid "Bad ownership '{structure}' for object '{eid_val}'."
+msgstr "Ogiltig förvaltningstillhörighet '{structure}' för objektet '{eid_val}'."
+
+#, python-brace-format
+msgid "Bad value '{val}' for field {src}. Should contain {values}"
+msgstr "Ogiltigt värde '{val}' för fältet {src}. Ska innehålla {values}"
+
+#, python-brace-format
+msgid "Bad value '{val}' for field {src}. Should be in {values}"
+msgstr "Ogiltigt värde '{val}' för fältet {src}. Ska vara ett av {values}"
+
+#, python-brace-format
+msgid "{model} '{val}' did not exist in Geotrek-admin and was automatically created"
+msgstr "{model} '{val}' fanns inte i Geotrek-admin och skapades automatiskt"
+
+#, python-brace-format
+msgid "{model} '{val}' does not exists in Geotrek-admin. Please add it"
+msgstr "{model} '{val}' finns inte i Geotrek-admin. Lägg till posten"
+
+msgid "Filename or url is required"
+msgstr "Filnamn eller URL är obligatoriskt"
+
+#, python-brace-format
+msgid "File does not exists at: {filename}"
+msgstr "Filen finns inte på: {filename}"
+
+#, python-format
+msgid "%(error_name)s: %(error_msg)s"
+msgstr "%(error_name)s: %(error_msg)s"
+
+#, python-format
+msgid "Failed to fetch %(url)s. %(error)s"
+msgstr "Det gick inte att hämta %(url)s. %(error)s"
+
+#, python-format
+msgid "Failed to fetch %(url)s after %(try_get)s attempt(s)."
+msgstr "Det gick inte att hämta %(url)s efter %(try_get)s försök."
+
+#, python-brace-format
+msgid "Failed to download {url}. HTTP status code {status_code}"
+msgstr "Det gick inte att ladda ner {url}. HTTP-statuskod {status_code}"
+
+msgid "The file conversion failed. The file should have CSV, ODS, XLS or XLSX format"
+msgstr "Filkonverteringen misslyckades. Filen måste vara i formatet CSV, ODS, XLS eller XLSX"
+
+msgid "The file should have CSV, ODS, XLS or XLSX format"
+msgstr "Filen måste vara i formatet CSV, ODS, XLS eller XLSX"
+
+msgid "Attachments"
+msgstr "Bilagor"
+
+#, python-brace-format
+msgid "FileType '{name}' does not exists in Geotrek-admin. Please add it"
+msgstr "Filtypen '{name}' finns inte i Geotrek-admin. Lägg till den"
+
+#, python-format
+msgid "Failed to load attachment: %(e)s"
+msgstr "Det gick inte att läsa in bilagan: %(e)s"
+
+#, python-format
+msgid "%(class)s #%(pk)s - %(url)s: downloaded file is too large"
+msgstr "%(class)s #%(pk)s - %(url)s: den nedladdade filen är för stor"
+
+#, python-format, python-brace-format
+msgid "%(class)s #%(pk)s - {url}: downloaded file is not wide enough"
+msgstr "%(class)s #%(pk)s - {url}: den nedladdade bilden är inte tillräckligt bred"
+
+#, python-format
+msgid "%(class)s #%(pk)s - %(url)s : downloaded file is not tall enough"
+msgstr "%(class)s #%(pk)s - %(url)s: den nedladdade bilden är inte tillräckligt hög"
+
+#, python-format
+msgid "Invalid attachment file %(url)s for %(class)s #%(pk)s: File type '%(ext)s' is not allowed."
+msgstr "Ogiltig bilagefil %(url)s för %(class)s #%(pk)s: filtypen '%(ext)s' är inte tillåten."
+
+#, python-format
+msgid "Invalid attachment file %(url)s for %(class)s #%(pk)s: File mime type '%(mimetype)s' is not allowed for %(ext)s."
+msgstr "Ogiltig bilagefil %(url)s för %(class)s #%(pk)s: MIME-typen '%(mimetype)s' är inte tillåten för %(ext)s."
+
+#, python-format
+msgid "File does not exists at: %(filename)s"
+msgstr "Filen finns inte på: %(filename)s"
+
+#, python-format
+msgid "Model %(model)s"
+msgstr "Modell %(model)s"
+
+msgid "Geotrek-admin"
+msgstr "Geotrek-admin"
+
+#, python-format
+msgid "Source '%(name)s' did not exist in Geotrek-admin and was automatically created"
+msgstr "Källan '%(name)s' fanns inte i Geotrek-admin och skapades automatiskt"
+
+#, python-brace-format
+msgid "Failed to download '{url}'"
+msgstr "Det gick inte att ladda ner '{url}'"
+
+#, python-format
+msgid "File type '%(ext)s' not allowed"
+msgstr "Filtypen '%(ext)s' är inte tillåten"
+
+#, python-format
+msgid "File mime type '%(mimetype)s' is not allowed for %(ext)s."
+msgstr "MIME-typen '%(mimetype)s' är inte tillåten för %(ext)s."
+
+msgid "Decompressed Data Too Large"
+msgstr "Uppackad data är för stor"
+
+msgid "Import from web."
+msgstr "Importera från webben."
+
+msgid "Photos to illustrate information related to the accessibility of treks."
+msgstr "Foton som illustrerar information om vandringsleders tillgänglighet."
+
+msgid "Photos accessibility"
+msgstr "Tillgänglighetsfoton"
+
+msgid "You are not allowed to modify attachments on this object, this object is not from the same structure."
+msgstr "Du har inte behörighet att ändra bilagor på detta objekt eftersom det inte tillhör din förvaltning."
+
+msgid "Accessibility type"
+msgstr "Tillgänglighetstyp"
+
+msgid "Actions"
+msgstr "Åtgärder"
+
+msgid "Update"
+msgstr "Uppdatera"
+
+msgid "Delete"
+msgstr "Ta bort"
+
+msgid "No file attached for accessibility"
+msgstr "Ingen fil bifogad för tillgänglighet"
+
+msgid "You are not allowed to see attachments."
+msgstr "Du har inte behörighet att se bilagor."
+
+msgid " Confirm file deletion"
+msgstr "Bekräfta borttagning av fil"
+
+#, python-brace-format
+msgid "Are you sure to delete this file {file} ?"
+msgstr "Vill du ta bort filen {file}?"
+
+msgid "Paths"
+msgstr "Stigar"
+
+msgid "Tiles"
+msgstr "Kartrutor"
+
+msgid "DEM"
+msgstr "DEM"
+
+msgid "Viewport (WGS84)"
+msgstr "Kartutsnitt (WGS84)"
+
+msgid "Mouse"
+msgstr "Muspekare"
+
+msgid "Imports"
+msgstr "Importer"
+
+msgid "Sync. GTM"
+msgstr "Synk. GTM"
+
+msgid "External identifiers"
+msgstr "Externa ID:n"
+
+msgid "Second external id"
+msgstr "Andra externa ID"
+
+msgid "Publication Infos"
+msgstr "Publiceringsinformation"
+
+msgid "Draft"
+msgstr "Utkast"
+
+msgid "Track infos"
+msgstr "Spårningsinformation"
+
+msgid "Rectangle"
+msgstr "Rektangel"
+
+msgid "Square"
+msgstr "Kvadrat"
+
+msgid "Circle"
+msgstr "Cirkel"
+
+msgid "Polygon"
+msgstr "Polygon"
+
+msgid "Point"
+msgstr "Punkt"
+
+msgid "Line"
+msgstr "Linje"
+
+msgid "Categories"
+msgstr "Kategorier"
+
+msgid "Properties"
+msgstr "Egenskaper"
+
+msgid "History"
+msgstr "Historik"
+
+msgid "Annotate"
+msgstr "Annotera"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "User"
+msgstr "Användare"
+
+msgid "Action"
+msgstr "Åtgärd"
+
+msgid "Full history"
+msgstr "Fullständig historik"
+
+msgid "Add very high resolution images that will be automatically tiled and add annotations on it (points, lines, polygons and text)"
+msgstr "Lägg till högupplösta bilder som automatiskt delas in i kartrutor och lägg till anteckningar på dem (punkter, linjer, polygoner och text)"
+
+msgid "Add a new HD view"
+msgstr "Lägg till ny HD-vy"
+
+msgid "Details"
+msgstr "Detaljer"
+
+msgid "You are not allowed to see HD views."
+msgstr "Du har inte behörighet att se HD-vyer."
+
+msgid "Decoding error. Please check encoding and use only ASCII in file names."
+msgstr "Avkodningsfel. Kontrollera teckenkodningen och använd endast ASCII-tecken i filnamn."
+
+msgid "No parser available."
+msgstr "Ingen tolk tillgänglig."
+
+msgid "Display report"
+msgstr "Visa rapport"
+
+#, python-format
+msgid "%(n)s/%(nb_lines)s line imported."
+msgid_plural "%(n)s/%(nb_lines)s lines imported."
+msgstr[0] "%(n)s/%(nb_lines)s rad importerad."
+msgstr[1] "%(n)s/%(nb_lines)s rader importerade."
+
+#, python-format
+msgid "%(n)s record created."
+msgid_plural "%(n)s records created."
+msgstr[0] "%(n)s post skapad."
+msgstr[1] "%(n)s poster skapade."
+
+#, python-format
+msgid "%(n)s record updated."
+msgid_plural "%(n)s records updated."
+msgstr[0] "%(n)s post uppdaterad."
+msgstr[1] "%(n)s poster uppdaterade."
+
+#, python-format
+msgid "%(n)s record deleted."
+msgid_plural "%(n)s records deleted."
+msgstr[0] "%(n)s post borttagen."
+msgstr[1] "%(n)s poster borttagna."
+
+#, python-format
+msgid "%(n)s record unmodified."
+msgid_plural "%(n)s records unmodified."
+msgstr[0] "%(n)s post oförändrad."
+msgstr[1] "%(n)s poster oförändrade."
+
+#, python-format
+msgid "%(n)s warning:"
+msgid_plural "%(n)s warnings:"
+msgstr[0] "%(n)s varning:"
+msgstr[1] "%(n)s varningar:"
+
+msgid "Object is published but"
+msgstr "Objektet är publicerat men"
+
+msgid "looks incomplete;"
+msgstr "verkar ofullständigt;"
+
+msgid "these fields should be completed:"
+msgstr "följande fält bör fyllas i:"
+
+msgid "has invalid geometry;"
+msgstr "har ogiltig geometri;"
+
+#, python-format
+msgid "%(obj)s has changed state, it needs a review to be published. "
+msgstr "%(obj)s har ändrat status och behöver granskas innan publicering."
+
+#, python-format
+msgid "%(nb)s days"
+msgstr "%(nb)s dagar"
+
+#, python-format
+msgid "%s day"
+msgstr "%s dag"
+
+#, python-format
+msgid "%s days"
+msgstr "%s dagar"
+
+#, python-format
+msgid "%(hour)s h %(min)s"
+msgstr "%(hour)s tim %(min)s min"
+
+#, python-format
+msgid "%(hour)s h"
+msgstr "%(hour)s tim"
+
+#, python-format
+msgid "%s min"
+msgstr "%s min"
+
+msgid "Topology is not valid."
+msgstr "Topologin är ogiltig."
+
+msgid "Invalid geometry value."
+msgstr "Ogiltigt geometrivärde."
+
+msgctxt "North"
+msgid "N"
+msgstr "N"
+
+msgctxt "South"
+msgid "S"
+msgstr "S"
+
+msgctxt "East"
+msgid "E"
+msgstr "Ö"
+
+msgctxt "West"
+msgid "W"
+msgstr "V"
+
+msgid "Feature geometry cannot be converted to a single continuous LineString feature"
+msgstr "Objektets geometri kan inte konverteras till en enda sammanhängande LineString-geometri"
+
+msgid "Geometries from various features cannot be converted to a single continuous LineString feature"
+msgstr "Geometrier från flera objekt kan inte konverteras till en enda sammanhängande LineString-geometri"
+
+#, python-format
+msgid "Incorrect syntax: %(error)s"
+msgstr "Felaktig syntax: %(error)s"
+
+msgid "Reports"
+msgstr "Felanmälningar"
+
+#, python-format
+msgid "Add attachment %s"
+msgstr "Lägg till bilagan %s"
+
+msgid "Your attachment was uploaded."
+msgstr "Din bilaga har laddats upp."
+
+#, python-format
+msgid "Update attachment %s"
+msgstr "Uppdatera bilagan %s"
+
+msgid "Your attachment was updated."
+msgstr "Din bilaga har uppdaterats."
+
+#, python-format
+msgid "Remove attachment %s"
+msgstr "Ta bort bilagan %s"
+
+msgid "Your attachment was deleted."
+msgstr "Din bilaga har tagits bort."
+
+msgid "You are not allowed to delete this attachment."
+msgstr "Du har inte behörighet att ta bort denna bilaga."

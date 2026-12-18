@@ -1,0 +1,126 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-28 17:56+0200\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Infrastructure"
+msgstr "Anläggning"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Intervention year"
+msgstr "Åtgärdsår"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Trail"
+msgstr "Led"
+
+msgid "Maintenance difficulty"
+msgstr "Svårighetsgrad för underhåll"
+
+msgid "Usage difficulty"
+msgstr "Svårighetsgrad för användare"
+
+msgid "Provider"
+msgstr "Leverantör"
+
+msgid "Implantation year"
+msgstr "Anläggningsår"
+
+msgid "Building"
+msgstr "Byggnad"
+
+msgid "Facility"
+msgstr "Utrustning"
+
+msgid "Infrastructure Type"
+msgstr "Anläggningstyp"
+
+msgid "Infrastructure Types"
+msgstr "Anläggningstyper"
+
+msgid "Access mean"
+msgstr "Åtkomstsätt"
+
+msgid "Access means"
+msgstr "Åtkomstsätt"
+
+msgid "Infrastructure Condition"
+msgstr "Anläggningsskick"
+
+msgid "Infrastructure Conditions"
+msgstr "Anläggningsskick"
+
+msgid "Label"
+msgstr "Etikett"
+
+msgid "Maintenance difficulty levels"
+msgstr "Svårighetsgrader för underhåll"
+
+msgid "Usage difficulty levels"
+msgstr "Svårighetsgrader för användare"
+
+msgid "Reference, code, ..."
+msgstr "Referens, kod, …"
+
+msgid "Specificites"
+msgstr "Särskilda egenskaper"
+
+msgid "Published"
+msgstr "Publicerad"
+
+msgid "Cities"
+msgstr "Kommuner"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Danger level of infrastructure maintenance"
+msgstr "Risknivå vid underhåll av anläggningen"
+
+msgid "Danger level of end users' infrastructure usage"
+msgstr "Risknivå för besökare som använder anläggningen"
+
+msgid "Accessibility"
+msgstr "Tillgänglighet"
+
+msgid "Conditions"
+msgstr "Skick"
+
+msgid "Infrastructures"
+msgstr "Anläggningar"
+
+msgid "Published Infrastructures"
+msgstr "Publicerade anläggningar"
+
+msgid "An infrastructure type must be specified in the parser configuration."
+msgstr "En anläggningstyp måste anges i tolkens konfiguration."
+
+msgid "New infrastructure geometry must be points"
+msgstr "Geometrin för nya anläggningar måste bestå av punkter"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Add a new infrastructure"
+msgstr "Lägg till ny anläggning"

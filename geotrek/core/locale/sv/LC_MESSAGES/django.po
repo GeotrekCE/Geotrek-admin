@@ -1,0 +1,363 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Geotrek-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-12 11:21+0000\n"
+"PO-Revision-Date: 2026-12-18 23:00+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Geotrek configuration"
+msgstr "Konfiguration för Geotrek"
+
+msgid "Core"
+msgstr "Kärna"
+
+msgid "Topology is empty."
+msgstr "Topologin är tom."
+
+msgid "Topology is not valid."
+msgstr "Topologin är ogiltig."
+
+#, python-format
+msgid "Topology %s does not exist."
+msgstr "Topologin %s finns inte."
+
+msgid "Linestring invalid snapping."
+msgstr "Ogiltig snäppning av linjegeometri."
+
+msgid "Valid topology"
+msgstr "Giltig topologi"
+
+msgid "Valid geometry"
+msgstr "Giltig geometri"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Comments"
+msgstr "Kommentarer"
+
+msgid "Provider"
+msgstr "Leverantör"
+
+msgid "Departure"
+msgstr "Startpunkt"
+
+msgid "Arrival"
+msgstr "Slutpunkt"
+
+msgid "Certification labels"
+msgstr "Certifieringar"
+
+msgid "Trail"
+msgstr "Led"
+
+msgid "Reverse path"
+msgstr "Vänd riktning på stigen"
+
+msgid "The path will be reversed once saved"
+msgstr "Stigens riktning vänds när den sparas"
+
+msgid "Invalid snapped geometry."
+msgstr "Ogiltig snäppad geometri."
+
+msgid "Geometry is not simple."
+msgstr "Geometrin är inte enkel."
+
+msgid "Geometry overlaps another."
+msgstr "Geometrin överlappar en annan."
+
+msgid "Geometry is not valid."
+msgstr "Geometrin är ogiltig."
+
+msgid "Certifications"
+msgstr "Certifieringar"
+
+#, python-format
+msgid "You need to add a network of paths before importing '%(model)s' objects"
+msgstr "Du måste lägga till ett stignät innan du importerar objekt av typen '%(model)s'"
+
+#, python-format
+msgid "Invalid geometry type: should be 'Point', not '%(geom_type)s'"
+msgstr "Ogiltig geometrityp: ska vara 'Point', inte '%(geom_type)s'"
+
+msgid "Cannot import object: geometry is None"
+msgstr "Kan inte importera objektet: geometrin är None"
+
+#, python-format
+msgid "Could not parse geometry from value '%(value)s'"
+msgstr "Kunde inte tolka geometri från värdet '%(value)s'"
+
+msgid "Length 2D"
+msgstr "2D-längd"
+
+msgid "Validity"
+msgstr "Giltighet"
+
+msgid "Approved by manager"
+msgstr "Godkänd av ansvarig"
+
+msgid "Visible"
+msgstr "Synlig"
+
+msgid "Shown in lists and maps"
+msgstr "Visas i listor och på kartor"
+
+msgid "Official name"
+msgstr "Officiellt namn"
+
+msgid "Remarks"
+msgstr "Anmärkningar"
+
+msgid "Departure place"
+msgstr "Startplats"
+
+msgid "Arrival place"
+msgstr "Målplats"
+
+msgid "Comfort"
+msgstr "Komfort"
+
+msgid "Source"
+msgstr "Källa"
+
+msgid "Maintenance stake"
+msgstr "Underhållsprioritet"
+
+msgid "Usages"
+msgstr "Användningssätt"
+
+msgid "Networks"
+msgstr "Lednät"
+
+msgid "Draft"
+msgstr "Utkast"
+
+msgid "2D Length"
+msgstr "2D-längd"
+
+#, python-format
+msgid "path %d"
+msgstr "stig %d"
+
+msgid "Path"
+msgstr "Stig"
+
+msgid "Paths"
+msgstr "Stigar"
+
+#, python-brace-format
+msgid "{obj} has been set to draft"
+msgstr "{obj} har satts till utkast"
+
+msgid "You can't delete this path, some topologies are linked with this path"
+msgstr "Du kan inte ta bort denna stig eftersom topologier är kopplade till den"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Trails"
+msgstr "Leder"
+
+msgid "Treks"
+msgstr "Vandringsleder"
+
+msgid "Services"
+msgstr "Servicepunkter"
+
+msgid "Pois"
+msgstr "Intressepunkter"
+
+msgid "Signages"
+msgstr "Skyltningar"
+
+msgid "Infrastructures"
+msgstr "Anläggningar"
+
+msgid "Interventions"
+msgstr "Åtgärder"
+
+msgid "Offset"
+msgstr "Förskjutning"
+
+msgid "Kind"
+msgstr "Topologityp"
+
+msgid "Topology"
+msgstr "Topologi"
+
+msgid "Topologies"
+msgstr "Topologier"
+
+msgid "Start position"
+msgstr "Startposition"
+
+msgid "End position"
+msgstr "Slutposition"
+
+msgid "Order"
+msgstr "Ordning"
+
+msgid "Path aggregation"
+msgstr "Stigaggregering"
+
+msgid "Path aggregations"
+msgstr "Stigaggregeringar"
+
+msgid "Path source"
+msgstr "Stigkälla"
+
+msgid "Path sources"
+msgstr "Stigkällor"
+
+msgid "Stake"
+msgstr "Prioritet"
+
+msgid "Maintenance stakes"
+msgstr "Underhållsprioriteter"
+
+msgid "Comforts"
+msgstr "Komfortnivåer"
+
+msgid "Usage"
+msgstr "Användningssätt"
+
+msgid "Network"
+msgstr "Lednät"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Trail category"
+msgstr "Ledkategori"
+
+msgid "Trail categories"
+msgstr "Ledkategorier"
+
+msgid "Certification label"
+msgstr "Certifiering"
+
+msgid "Certification status"
+msgstr "Certifieringsstatus"
+
+msgid "Certification statuses"
+msgstr "Certifieringsstatusar"
+
+msgid "Certification"
+msgstr "Certifiering"
+
+msgid "Management"
+msgstr "Förvaltning"
+
+msgid "No information"
+msgstr "Ingen information"
+
+msgid "Add a new trail"
+msgstr "Lägg till ny led"
+
+#, python-format
+msgid "%(obj)s has changed state to draft. "
+msgstr "%(obj)s har ändrat status till utkast. "
+
+#, python-format
+msgid "Do you really wish to delete <strong>%(object)s</strong> ?"
+msgstr "Vill du verkligen ta bort <strong>%(object)s</strong>?"
+
+msgid "Yes, delete"
+msgstr "Ja, ta bort"
+
+msgid "No, back to list view"
+msgstr "Nej, tillbaka till listvyn"
+
+msgid "Different topologies are linked with this path"
+msgstr "Flera topologier är kopplade till denna stig"
+
+#, python-format
+msgid "You can't delete <strong>%(object)s</strong>, some topologies are linked with this path. Modify these topologies before deleting this path."
+msgstr "Du kan inte ta bort <strong>%(object)s</strong> eftersom topologier är kopplade till denna stig. Ändra dessa topologier innan du tar bort stigen."
+
+msgid "No, back to edit view"
+msgstr "Nej, tillbaka till redigeringsvyn"
+
+msgid "GPX"
+msgstr "GPX"
+
+msgid "KML"
+msgstr "KML"
+
+msgid "Not validated"
+msgstr "Ej validerad"
+
+msgid "Draft mode"
+msgstr "Utkastläge"
+
+msgid "Select two paths to merge them"
+msgstr "Välj två stigar för att slå samman dem"
+
+msgid "Are you sure you want to merge these paths ?"
+msgstr "Vill du slå samman dessa stigar?"
+
+msgid "Merge"
+msgstr "Slå samman"
+
+msgid "Merge paths"
+msgstr "Slå samman stigar"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Warning"
+msgstr "Varning"
+
+msgid "The marker was not dropped on a path."
+msgstr "Markören släpptes inte på en stig."
+
+msgid "No routing found for this marker. Please move or delete it."
+msgstr "Ingen rutt hittades för denna markör. Flytta eller ta bort den."
+
+msgid "No certification"
+msgstr "Ingen certifiering"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "This field is required."
+msgstr "Detta fält är obligatoriskt."
+
+msgid "Access to the requested resource is restricted. You have been redirected."
+msgstr "Åtkomst till den begärda resursen är begränsad. Du har omdirigerats."
+
+msgid "path"
+msgstr "stig"
+
+msgid "You should select two paths"
+msgstr "Du måste välja två stigar"
+
+msgid "You don't have the right to change these paths"
+msgstr "Du har inte behörighet att ändra dessa stigar"
+
+msgid "You can't merge 1 draft path with 1 normal path"
+msgstr "Du kan inte slå samman en utkaststig med en vanlig stig"
+
+msgid "You can't merge 2 paths with a 3rd path in the intersection"
+msgstr "Du kan inte slå samman två stigar när en tredje stig möts i korsningen"
+
+msgid "No matching points to merge paths found"
+msgstr "Inga gemensamma punkter hittades för att slå samman stigarna"
+
+msgid "Paths merged successfully"
+msgstr "Stigarna har slagits samman"
