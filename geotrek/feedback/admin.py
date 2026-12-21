@@ -56,7 +56,7 @@ class PredefinedEmailAdmin(admin.ModelAdmin):
 
 
 admin.site.register(feedback_models.ReportCategory, TabbedTranslationAdmin)
-admin.site.register(feedback_models.ReportStatus)
+admin.site.register(feedback_models.ReportStatus, TabbedTranslationAdmin)
 admin.site.register(feedback_models.ReportActivity, TabbedTranslationAdmin)
 admin.site.register(feedback_models.ReportProblemMagnitude, TabbedTranslationAdmin)
 admin.site.register(feedback_models.PredefinedEmail, PredefinedEmailAdmin)

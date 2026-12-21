@@ -46,6 +46,7 @@ class TrekNetworkAdmin(MergeActionMixin, TabbedTranslationAdmin):
 
 class PracticeAdmin(MergeActionMixin, TabbedTranslationAdmin):
     list_display = ("id", "name", "order", "cirkwi", "distance", "pictogram_img")
+    list_display_links = ("id", "name")
     search_fields = ("name",)
     merge_field = "name"
 
@@ -83,7 +84,8 @@ class DifficultyLevelForm(forms.ModelForm):
 
 class DifficultyLevelAdmin(MergeActionMixin, TabbedTranslationAdmin):
     form = DifficultyLevelForm
-    list_display = ("difficulty", "id", "cirkwi_level", "cirkwi", "pictogram_img")
+    list_display = ("id", "difficulty", "cirkwi_level", "cirkwi", "pictogram_img")
+    list_display_links = ("id", "difficulty")
     search_fields = ("difficulty",)
     fields = ("id", "difficulty", "cirkwi_level", "cirkwi", "pictogram")
     merge_field = "difficulty"
