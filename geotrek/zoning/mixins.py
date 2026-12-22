@@ -129,8 +129,9 @@ class ZoningPropertiesMixin:
         - The object is anything else: return all the practice categories.
         """
         practice = getattr(self, "practice", None)
-        if practice is not None and practice.practice_category_id:
-            return [practice.practice_category_id]
+        category_id = getattr(practice, "practice_category_id", None)
+        if category_id is not None:
+            return [category_id]
 
         # Imported here because geotrek.outdoor.models imports this module.
         from geotrek.outdoor.models import Course
