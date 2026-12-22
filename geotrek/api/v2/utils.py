@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.db.models import Case, Exists, OuterRef, Q, When
 from django.views.generic.dates import timezone_today
 from modeltranslation.utils import build_localized_fieldname
 
@@ -102,3 +103,19 @@ def get_impracticable_vigilance_areas(request):
         ).distinct()
 
     return impracticable_vigilance_areas
+
+
+def build_impracticable_expression(vigilance_areas):
+    return Case(
+        When(
+            Q(practice__isnull=True) | Q(practice__practice_category__isnull=True),
+            then=Exists(vigilance_areas.filter(geom__intersects=OuterRef("geom"))),
+        ),
+        default=Exists(
+            vigilance_areas.filter(
+                Q(practice_categories=OuterRef("practice__practice_category"))
+                | Q(practice_categories__isnull=True),
+                geom__intersects=OuterRef("geom"),
+            )
+        ),
+    )

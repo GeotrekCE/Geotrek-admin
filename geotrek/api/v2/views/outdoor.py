@@ -1,13 +1,16 @@
 from django.conf import settings
 from django.contrib.gis.db.models.functions import Transform
-from django.db.models import Exists, F, OuterRef
+from django.db.models import Case, Exists, F, OuterRef, Q, Subquery, When
 from django.db.models.query import Prefetch
 from django.utils import translation
 
 from geotrek.api.v2 import filters as api_filters
 from geotrek.api.v2 import serializers as api_serializers
 from geotrek.api.v2 import viewsets as api_viewsets
-from geotrek.api.v2.utils import get_impracticable_vigilance_areas
+from geotrek.api.v2.utils import (
+    build_impracticable_expression,
+    get_impracticable_vigilance_areas,
+)
 from geotrek.common.models import Attachment, HDViewPoint
 from geotrek.outdoor import models as outdoor_models
 
@@ -59,11 +62,9 @@ class SiteViewSet(api_viewsets.GeotrekGeometricViewset):
                 )
                 .order_by("name")
                 .annotate(
-                    impracticable=Exists(
-                        impracticable_vigilance_areas.filter(
-                            geom__intersects=OuterRef("geom"),
-                        )
-                    ),
+                    impracticable=build_impracticable_expression(
+                        impracticable_vigilance_areas
+                    )
                 )
             )  # Required for reliable pagination
 
@@ -129,6 +130,22 @@ class CourseViewSet(api_viewsets.GeotrekGeometricViewset):
     def get_queryset(self):
         impracticable_vigilance_areas = get_impracticable_vigilance_areas(self.request)
 
+        parent_site_categories = (
+            outdoor_models.Site.objects.filter(
+                children_courses=OuterRef(OuterRef("pk"))
+            )
+            .exclude(practice__isnull=True)
+            .exclude(practice__practice_category__isnull=True)
+            .values("practice__practice_category_id")
+        )
+
+        no_parent_site_category = ~Exists(
+            outdoor_models.Site.objects.filter(
+                children_courses=OuterRef("pk"),
+                practice__practice_category__isnull=False,
+            )
+        )
+
         with translation.override(self.request.GET.get("language"), deactivate=True):
             return (
                 outdoor_models.Course.objects.annotate(
@@ -160,10 +177,26 @@ class CourseViewSet(api_viewsets.GeotrekGeometricViewset):
                 )
                 .order_by("name")
                 .annotate(
-                    impracticable=Exists(
-                        impracticable_vigilance_areas.filter(
-                            geom__intersects=OuterRef("geom"),
-                        )
+                    impracticable=Case(
+                        When(
+                            no_parent_site_category,
+                            then=Exists(
+                                impracticable_vigilance_areas.filter(
+                                    geom__intersects=OuterRef("geom")
+                                )
+                            ),
+                        ),
+                        default=Exists(
+                            impracticable_vigilance_areas.filter(
+                                Q(practice_categories__isnull=True)
+                                | Q(
+                                    practice_categories__in=Subquery(
+                                        parent_site_categories
+                                    )
+                                ),
+                                geom__intersects=OuterRef("geom"),
+                            )
+                        ),
                     ),
                 )
             )  # Required for reliable pagination

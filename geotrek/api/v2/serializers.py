@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 from django.conf import settings
 from django.contrib.gis.db.models.functions import Transform
 from django.contrib.gis.geos import GEOSGeometry
-from django.db.models import Exists, F, OuterRef
+from django.db.models import F
 from django.urls import reverse
 from django.utils.html import escape
 from django.utils.translation import get_language
@@ -27,6 +27,7 @@ from geotrek.api.v2.mixins import (
     PublishedRelatedObjectsSerializerMixin,
 )
 from geotrek.api.v2.utils import (
+    build_impracticable_expression,
     build_url,
     get_impracticable_vigilance_areas,
     get_translation_or_dict,
@@ -1169,10 +1170,8 @@ if "geotrek.trekking" in settings.INSTALLED_APPS:
                 )
                 .annotate(
                     geom3d_transformed=Transform(F("geom_3d"), settings.API_SRID),
-                    impracticable=Exists(
-                        impracticable_vigilance_areas.filter(
-                            geom__intersects=OuterRef("geom"),
-                        )
+                    impracticable=build_impracticable_expression(
+                        impracticable_vigilance_areas
                     ),
                 )
             )

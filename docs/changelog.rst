@@ -10,6 +10,10 @@ CHANGELOG
 * API v2: remove the ``/api/v2/outdoor_sector/`` endpoint, as well as the ``sector`` field of outdoor sites and practices
 * SQL views ``v_outdoor_sites`` and ``v_outdoor_courses``: the ``Sectors`` column is renamed to ``Practice categories``
 
+**Improvements**
+
+ * API v2: the ``impracticable`` flag of treks, tours, sites and courses now only takes into account vigilance areas whose practice categories match the object's practice category.
+
 
 2.128.1         (2026-12-03)
 ----------------------------

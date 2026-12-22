@@ -1590,6 +1590,14 @@ class NoPaginationTestCase(BaseApiTest):
 class APIAccessAnonymousTestCase(BaseApiTest):
     """TestCase for anonymous API profile"""
 
+    def impracticable_flags(self, response):
+        """Map id -> impracticable for a paginated API v2 response."""
+        self.assertEqual(response.status_code, 200)
+        return {
+            result["id"]: result["impracticable"]
+            for result in response.json()["results"]
+        }
+
     def test_path_list(self):
         response = self.get_path_list()
         self.assertEqual(response.status_code, 401)
@@ -2120,8 +2128,8 @@ class APIAccessAnonymousTestCase(BaseApiTest):
     def test_trek_vigilancearea_filter_out_of_period(self):
         response = self.get_trek_list(
             params={
-                "practicable_from": "2026-11-20",
-                "practicable_to": "2026-09-20",
+                "practicable_from": "2026-09-20",
+                "practicable_to": "2026-09-21",
                 "practicable": "false",
             }
         )
@@ -2136,6 +2144,47 @@ class APIAccessAnonymousTestCase(BaseApiTest):
             }
         )
         self.assertEqual(response.json()["count"], 0)
+
+    def test_trek_vigilancearea_impracticable_depends_on_practice_category(self):
+        all_paths_vigilance_geom = (
+            "SRID=2154;MULTIPOLYGON(((-1 -1, -1 6600101,"
+            " 700101 6600101, 700101 -1, -1 -1)))"
+        )
+        practicable_inactive = {
+            "practicable_from": "2026-10-22",
+            "practicable_to": "2026-10-23",
+        }
+
+        area = zoning_factory.VigilanceAreaFactory(
+            structure=self.structure,
+            published=True,
+            impracticable=True,
+            geom=all_paths_vigilance_geom,
+            periods=[],
+        )
+
+        if settings.TREKKING_TOPOLOGY_ENABLED:
+            trek = trek_factory.TrekFactory.create(
+                paths=[(self.path, 0, 1)], practice=None
+            )
+        else:
+            trek = trek_factory.TrekFactory.create(
+                geom="SRID=2154;LINESTRING(0 0, 0 10)", practice=None
+            )
+
+        area.practice_categories.set([common_factory.PracticeCategoryFactory()])
+        flags = self.impracticable_flags(self.get_trek_list(practicable_inactive))
+        self.assertFalse(flags[self.parent.pk])  # category mismatch
+        self.assertTrue(flags[self.treks[0].pk])  # practice without category
+        self.assertTrue(flags[trek.pk])  # no practice => always impacted
+
+        area.practice_categories.set([self.practicecategory])
+        flags = self.impracticable_flags(self.get_trek_list(practicable_inactive))
+        self.assertTrue(flags[self.parent.pk])  # matching category
+
+        area.practice_categories.clear()
+        flags = self.impracticable_flags(self.get_trek_list(practicable_inactive))
+        self.assertTrue(flags[self.parent.pk])  # no category => every practice
 
     def test_tour_list(self):
         response = self.get_tour_list()
@@ -2198,6 +2247,45 @@ class APIAccessAnonymousTestCase(BaseApiTest):
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["count"], 1)
+
+    def test_tour_vigilancearea_steps_impracticable(self):
+        practicable_active = {
+            "practicable_from": "2026-10-19",
+            "practicable_to": "2026-10-21",
+        }
+
+        response = self.get_tour_list(practicable_active)
+        self.assertEqual(response.status_code, 200)
+        parent_tour = next(
+            tour for tour in response.json()["results"] if tour["id"] == self.parent.pk
+        )
+        steps = parent_tour["steps"]
+        # children of parent: child2 (order 1) then child1 (order 2)
+        self.assertEqual(
+            {step["id"] for step in steps}, {self.child1.pk, self.child2.pk}
+        )
+        self.assertFalse(any(step["impracticable"] for step in steps))
+
+        # An impracticable area covering the default path impacts the steps
+        path_vigilance_geom = (
+            "SRID=2154;MULTIPOLYGON(((700000 6600000, 700000 6600100,"
+            " 700100 6600100, 700100 6600000, 700000 6600000)))"
+        )
+
+        zoning_factory.VigilanceAreaFactory(
+            structure=self.structure,
+            published=True,
+            impracticable=True,
+            geom=path_vigilance_geom,
+            periods=[],
+        )
+        response = self.get_tour_list(practicable_active)
+        parent_tour = next(
+            tour for tour in response.json()["results"] if tour["id"] == self.parent.pk
+        )
+        self.assertTrue(parent_tour["steps"])
+        self.assertTrue(all(step["impracticable"] for step in parent_tour["steps"]))
+        self.assertTrue(parent_tour["impracticable"])
 
     @override_settings(ONLY_EXTERNAL_PUBLIC_PDF=True)
     def test_trek_external_pdf(self):
@@ -3235,7 +3323,7 @@ class APIAccessAnonymousTestCase(BaseApiTest):
         self.assertEqual(response.json()["count"], 2)
 
         other_portal = common_factory.TargetPortalFactory()
-        response = self.get_tour_list({**params, "portals": other_portal.pk})
+        response = self.get_site_list({**params, "portals": other_portal.pk})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["count"], 0)
 
@@ -3244,6 +3332,29 @@ class APIAccessAnonymousTestCase(BaseApiTest):
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["count"], 2)
+
+    def test_site_vigilancearea_impracticable_depends_on_practice_category(self):
+        practicable_inactive = {
+            "practicable_from": "2026-10-22",
+            "practicable_to": "2026-10-23",
+        }
+
+        area = zoning_factory.VigilanceAreaFactory(
+            structure=self.structure,
+            published=True,
+            impracticable=True,
+            geom="SRID=2154;MULTIPOLYGON(((-1 -1, -1 11, 1 11, 1 -1, -1 -1)))",
+            periods=[],
+        )
+
+        area.practice_categories.set([common_factory.PracticeCategoryFactory()])
+        flags = self.impracticable_flags(self.get_site_list(practicable_inactive))
+        self.assertFalse(flags[self.site.pk])  # site.practice has another category
+        self.assertTrue(flags[self.site2.pk])  # no practice => always impacted
+
+        area.practice_categories.set([self.site.practice.practice_category])
+        flags = self.impracticable_flags(self.get_site_list(practicable_inactive))
+        self.assertTrue(flags[self.site.pk])  # categories match
 
     def test_course_list(self):
         self.check_number_elems_response(self.get_course_list(), outdoor_models.Course)
@@ -3260,7 +3371,7 @@ class APIAccessAnonymousTestCase(BaseApiTest):
             "practicable": "false",
         }
 
-        response = self.get_course_list({"portals": str(self.portal.pk)})
+        response = self.get_course_list({**params, "portals": str(self.portal.pk)})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["count"], 1)
 
@@ -3274,6 +3385,43 @@ class APIAccessAnonymousTestCase(BaseApiTest):
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["count"], 1)
+
+    def test_course_vigilancearea_impracticable_depends_on_parent_site_practice_category(
+        self,
+    ):
+        practicable_inactive = {
+            "practicable_from": "2026-10-22",
+            "practicable_to": "2026-10-23",
+        }
+
+        area = zoning_factory.VigilanceAreaFactory(
+            structure=self.structure,
+            published=True,
+            impracticable=True,
+            geom="SRID=2154;MULTIPOLYGON(((-1 -1, -1 11, 1 11, 1 -1, -1 -1)))",
+            periods=[],
+        )
+
+        area.practice_categories.set([common_factory.PracticeCategoryFactory()])
+        flags = self.impracticable_flags(self.get_course_list(practicable_inactive))
+        self.assertFalse(flags[self.course.pk])  # parent site category mismatch
+
+        area.practice_categories.set([self.site.practice.practice_category])
+        flags = self.impracticable_flags(self.get_course_list(practicable_inactive))
+        self.assertTrue(flags[self.course.pk])  # categories match
+
+        # Without parent site, every impracticable area applies
+        course_without_site = outdoor_factory.CourseFactory()
+        course_without_site.parent_sites.clear()
+        flags = self.impracticable_flags(self.get_course_list(practicable_inactive))
+        self.assertTrue(flags[course_without_site.pk])
+
+        # Course with a parent without practice
+        course = outdoor_factory.CourseFactory()
+        site_without_practice = outdoor_factory.SiteFactory.create(practice=None)
+        course.parent_sites.set([site_without_practice])
+        flags = self.impracticable_flags(self.get_course_list(practicable_inactive))
+        self.assertTrue(flags[course.pk])  # no practice => always impacted
 
     def test_coursetype_list(self):
         self.check_number_elems_response(
