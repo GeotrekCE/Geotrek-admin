@@ -1,11 +1,17 @@
 from django.conf import settings
 from django.contrib import admin
+from django.db import models
 from django.utils.translation import gettext_lazy as _
+from tinymce.widgets import TinyMCE
 from treebeard.admin import TreeAdmin
 from treebeard.forms import movenodeform_factory
 
 from geotrek.flatpages import models as flatpages_models
-from geotrek.flatpages.forms import FlatPageForm, MenuItemForm
+from geotrek.flatpages.forms import (
+    AlertForm,
+    FlatPageForm,
+    MenuItemForm,
+)
 
 if "modeltranslation" in settings.INSTALLED_APPS:
     from modeltranslation.admin import TabbedTranslationAdmin
@@ -14,6 +20,8 @@ if "modeltranslation" in settings.INSTALLED_APPS:
         pass
 
 else:  # pragma: no cover
+    from django.contrib.admin import ModelAdmin as TabbedTranslationAdmin
+
     # This is excluded from code coverage check, because it cannot be auto-tested.
     # Similar to `from django.contrib.admin import ModelAdmin as TabbedTranslationAdmin` found in other modules
     class BaseAdmin(TreeAdmin):
@@ -156,3 +164,39 @@ class MenuItemAdmin(BaseAdmin):
 if settings.FLATPAGES_ENABLED:
     admin.site.register(flatpages_models.FlatPage, FlatPageAdmin)
     admin.site.register(flatpages_models.MenuItem, MenuItemAdmin)
+
+
+class AlertAdmin(TabbedTranslationAdmin):
+    list_display = (
+        "name",
+        "type",
+        "portals_for_display",
+        "published",
+    )
+    list_filter = (
+        "published",
+        "type",
+        ("portals", admin.filters.RelatedOnlyFieldListFilter),
+    )
+    search_fields = ("name",)
+
+    formfield_overrides = {
+        models.TextField: {"widget": TinyMCE},
+    }
+
+    form = AlertForm
+
+    fields = (
+        "name",
+        "type",
+        "portals",
+        "published",
+        "content",
+    )
+
+    @admin.display(description=_("Portals"))
+    def portals_for_display(self, obj):
+        return ", ".join([portal.name for portal in obj.portals.all()])
+
+
+admin.site.register(flatpages_models.Alert, AlertAdmin)

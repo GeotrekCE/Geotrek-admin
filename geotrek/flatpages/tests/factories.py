@@ -47,3 +47,17 @@ class MenuItemFactory(factory.django.DjangoModelFactory):
         flatpages_models.MenuItem.add_root(instance=obj)
         obj.save()
         return obj
+
+
+class AlertFactory(factory.django.DjangoModelFactory):
+    class Meta:
+        model = flatpages_models.Alert
+
+    name = factory.Sequence(lambda n: f"Alert {n}")
+    content = factory.Sequence(lambda n: f"<p>Content {n}</p>")
+    type = "modal"
+
+    @factory.post_generation
+    def portals(obj, create, extracted=None, **kwargs):
+        if create and extracted:
+            obj.portals.set(extracted)

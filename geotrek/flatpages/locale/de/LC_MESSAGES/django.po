@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-16 18:12+0200\n"
+"POT-Creation-Date: 2026-12-04 14:31+0000\n"
 "PO-Revision-Date: 2025-10-22 09:01+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: German <https://weblate.makina-corpus.net/projects/geotrek-admin/flatpages/de/>\n"
@@ -27,7 +27,7 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-msgid "Flatpages"
+msgid "Editorial content"
 msgstr ""
 
 msgid "Cover image"
@@ -37,6 +37,17 @@ msgid "Cover image author"
 msgstr ""
 
 msgid "Thumbnail"
+msgstr ""
+
+#, python-format
+msgid "Each platform (rando, widget, mobile instance) can only have one modal and one banner. The following alerts are already published on the selected platforms: %(conflicts)s"
+msgstr ""
+
+#, python-format
+msgid "The alert is published in language '%(lang)s' but no content is given in this language."
+msgstr ""
+
+msgid "no portal"
 msgstr ""
 
 msgid "Title"
@@ -85,6 +96,27 @@ msgid "Menu item"
 msgstr ""
 
 msgid "Menu items"
+msgstr ""
+
+msgid "Modal window"
+msgstr ""
+
+msgid "Banner"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Alert content"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+msgid "Alerts"
 msgstr ""
 
 msgid "Button Link"
