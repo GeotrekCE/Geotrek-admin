@@ -1,5 +1,6 @@
 import hashlib
 
+from django.apps import apps
 from django.core.cache import cache
 from django.db.models import Q
 from django.utils.functional import cached_property
@@ -133,17 +134,20 @@ class ZoningPropertiesMixin:
         if category_id is not None:
             return [category_id]
 
-        # Imported here because geotrek.outdoor.models imports this module.
-        from geotrek.outdoor.models import Course
+        # The outdoor module is optional: it is only in INSTALLED_APPS when
+        # enabled in custom settings, so importing it unconditionally would
+        # raise a RuntimeError on installations without it.
+        if apps.is_installed("geotrek.outdoor"):
+            from geotrek.outdoor.models import Course
 
-        if isinstance(self, Course):
-            categories_ids = (
-                self.parent_sites.exclude(practice__isnull=True)
-                .exclude(practice__practice_category__isnull=True)
-                .values_list("practice__practice_category_id", flat=True)
-            )
-            if categories_ids:
-                return categories_ids
+            if isinstance(self, Course):
+                categories_ids = (
+                    self.parent_sites.exclude(practice__isnull=True)
+                    .exclude(practice__practice_category__isnull=True)
+                    .values_list("practice__practice_category_id", flat=True)
+                )
+                if categories_ids:
+                    return categories_ids
 
         return PracticeCategory.objects.all().values_list("id", flat=True)
 
