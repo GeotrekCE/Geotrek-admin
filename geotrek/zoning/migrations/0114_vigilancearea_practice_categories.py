@@ -18,7 +18,7 @@ class Migration(migrations.Migration):
                 help_text="Practice categories impacted by the vigilance area. Leave blank to apply to all practices.",
                 related_name="vigilance_areas",
                 to="common.practicecategory",
-                verbose_name="Practice categories",
+                verbose_name="Impacted practice categories",
             ),
         ),
     ]
