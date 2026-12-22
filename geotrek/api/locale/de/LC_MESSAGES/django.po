@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 16:10+0000\n"
+"POT-Creation-Date: 2026-12-15 14:26+0000\n"
 "PO-Revision-Date: 2025-10-22 09:01+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: German <https://weblate.makina-corpus.net/projects/geotrek-admin/api/de/>\n"
@@ -212,6 +212,9 @@ msgid "Filter by practicability status, false=impracticable, true=practicable."
 msgstr ""
 
 msgid "Filter by one or more vigilance levels id, comma-separated."
+msgstr ""
+
+msgid "Filter by one or more practice categories id, comma-separated."
 msgstr ""
 
 msgid "Filter by one or more types id, comma-separated."

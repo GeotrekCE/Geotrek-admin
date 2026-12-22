@@ -36,6 +36,16 @@
             </td>
         </tr>
         <tr>
+            <th>{{ object|verbose:"practice_categories" }}</th>
+            <td>
+                {% for category in object.practice_categories.all %}
+                    <span class="badge badge-secondary">{{ category.name }}</span>
+                    {% empty %}
+                    <span class="text-muted">{% trans "All practices" %}</span>
+                {% endfor %}
+            </td>
+        </tr>
+        <tr>
             <th>{{ object|verbose:"sources" }}</th>
             <td>
                 {% for source in object.sources.all %}

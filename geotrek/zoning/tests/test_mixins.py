@@ -4,9 +4,22 @@ from django.conf import settings
 from django.test import TestCase
 from freezegun import freeze_time
 
+from geotrek.common.tests.factories import PracticeCategoryFactory
 from geotrek.core.models import Path
 from geotrek.core.tests.factories import PathFactory
-from geotrek.trekking.tests.factories import TrekFactory
+from geotrek.outdoor.tests.factories import (
+    CourseFactory,
+    SiteFactory,
+)
+from geotrek.outdoor.tests.factories import (
+    PracticeFactory as OutdoorPracticeFactory,
+)
+from geotrek.trekking.tests.factories import (
+    PracticeFactory as TrekPracticeFactory,
+)
+from geotrek.trekking.tests.factories import (
+    TrekFactory,
+)
 from geotrek.zoning.tests.factories import (
     CityFactory,
     DistrictFactory,
@@ -30,6 +43,14 @@ class ZoningPropertiesMixinTest(TestCase):
         cls.city = CityFactory.create(geom=cls.geom_1_wkt)
         cls.district = DistrictFactory.create(geom=cls.geom_1_wkt)
         cls.area = RestrictedAreaFactory.create(geom=cls.geom_1_wkt)
+
+        cls.category = PracticeCategoryFactory.create()
+        cls.other_category = PracticeCategoryFactory.create()
+        # Outdoor sites and courses default geom is GEOMETRYCOLLECTION(POINT(0 0))
+        cls.geom_origin_wkt = (
+            "SRID=2154;MULTIPOLYGON(((-1000 -1000, 1000 -1000, 1000 1000, "
+            "-1000 1000, -1000 -1000)))"
+        )
 
     def setUp(self) -> None:
         self.path = PathFactory.create(
@@ -186,3 +207,100 @@ class ZoningPropertiesMixinTest(TestCase):
     def test_vigilance_areas_no_geom(self):
         self.path.geom = None
         self.assertEqual(list(self.path.get_vigilance_areas()), [])
+
+    def create_vigilance_areas(self, geom):
+        """Create vigilance areas intersecting ``geom``: one for each practice
+        category, one applying to all practices, and one far away from ``geom``
+        (to check the spatial intersection is still applied).
+        """
+        va_category = VigilanceAreaFactory.create(geom=geom, periods=[])
+        va_category.practice_categories.set([self.category])
+        va_other_category = VigilanceAreaFactory.create(geom=geom, periods=[])
+        va_other_category.practice_categories.set([self.other_category])
+        va_all_practices = VigilanceAreaFactory.create(geom=geom, periods=[])
+        va_far_away = VigilanceAreaFactory.create(
+            geom=(
+                "SRID=2154;MULTIPOLYGON(((2000000 2000000, 2000100 2000000, "
+                "2000100 2000100, 2000000 2000100, 2000000 2000000)))"
+            ),
+            periods=[],
+        )
+        return va_category, va_other_category, va_all_practices, va_far_away
+
+    def assertVigilanceAreas(self, obj, expected):
+        """Strict equality: also proves the far away area is excluded."""
+        self.assertEqual(
+            {va.pk for va in obj.vigilance_areas},
+            {va.pk for va in expected},
+        )
+
+    def test_vigilance_areas_for_trek_with_practice_and_category(self):
+        practice = TrekPracticeFactory.create(practice_category=self.category)
+        self.trek.practice = practice
+        self.trek.save()
+
+        va_category, _va_other, va_all, _va_far = self.create_vigilance_areas(
+            self.geom_1_wkt
+        )
+
+        self.assertVigilanceAreas(self.trek, [va_category, va_all])
+
+    def test_vigilance_areas_for_site_with_practice_without_category(self):
+        practice = OutdoorPracticeFactory.create(practice_category=None)
+        site = SiteFactory.create(practice=practice)
+
+        va_category, va_other, va_all, _va_far = self.create_vigilance_areas(
+            self.geom_origin_wkt
+        )
+
+        self.assertVigilanceAreas(site, [va_category, va_other, va_all])
+
+    def test_vigilance_areas_for_site_without_practice(self):
+        site = SiteFactory.create(practice=None)
+
+        va_category, va_other, va_all, _va_far = self.create_vigilance_areas(
+            self.geom_origin_wkt
+        )
+
+        self.assertVigilanceAreas(site, [va_category, va_other, va_all])
+
+    def test_vigilance_areas_for_object_without_practice_field(self):
+        va_category, va_other, va_all, _va_far = self.create_vigilance_areas(
+            self.geom_1_wkt
+        )
+
+        self.assertVigilanceAreas(self.path, [va_category, va_other, va_all])
+
+    def test_vigilance_areas_for_course_with_categorized_practice_on_parent_sites(self):
+        practice = OutdoorPracticeFactory.create(practice_category=self.category)
+        site = SiteFactory.create(practice=practice)
+        course = CourseFactory.create(parent_sites=[site])
+
+        va_category, _va_other, va_all, _va_far = self.create_vigilance_areas(
+            self.geom_origin_wkt
+        )
+
+        self.assertVigilanceAreas(course, [va_category, va_all])
+
+    def test_vigilance_areas_for_course_with_uncategorized_practice_on_parent_sites(
+        self,
+    ):
+        practice = OutdoorPracticeFactory.create(practice_category=None)
+        site = SiteFactory.create(practice=practice)
+        course = CourseFactory.create(parent_sites=[site])
+
+        va_category, va_other, va_all, _va_far = self.create_vigilance_areas(
+            self.geom_origin_wkt
+        )
+
+        self.assertVigilanceAreas(course, [va_category, va_other, va_all])
+
+    def test_vigilance_areas_for_course_without_practice_on_parent_sites(self):
+        site = SiteFactory.create(practice=None)
+        course = CourseFactory.create(parent_sites=[site])
+
+        va_category, va_other, va_all, _va_far = self.create_vigilance_areas(
+            self.geom_origin_wkt
+        )
+
+        self.assertVigilanceAreas(course, [va_category, va_other, va_all])

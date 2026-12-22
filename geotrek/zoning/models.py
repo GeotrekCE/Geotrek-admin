@@ -228,6 +228,15 @@ class VigilanceArea(
         verbose_name=_("Type"),
         related_name="vigilance_areas",
     )
+    practice_categories = models.ManyToManyField(
+        "common.PracticeCategory",
+        blank=True,
+        related_name="vigilance_areas",
+        verbose_name=_("Impacted practice categories"),
+        help_text=_(
+            "Practice categories impacted by the vigilance area. Leave blank to apply to all practices."
+        ),
+    )
     practical_info = models.TextField(
         verbose_name=_("Practical information"), blank=True
     )

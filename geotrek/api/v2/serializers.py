@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 from django.conf import settings
 from django.contrib.gis.db.models.functions import Transform
 from django.contrib.gis.geos import GEOSGeometry
-from django.db.models import Exists, F, OuterRef
+from django.db.models import F
 from django.urls import reverse
 from django.utils.html import escape
 from django.utils.translation import get_language
@@ -27,6 +27,7 @@ from geotrek.api.v2.mixins import (
     PublishedRelatedObjectsSerializerMixin,
 )
 from geotrek.api.v2.utils import (
+    build_impracticable_expression,
     build_url,
     get_impracticable_vigilance_areas,
     get_translation_or_dict,
@@ -128,6 +129,7 @@ if "geotrek.trekking" in settings.INSTALLED_APPS:
                 "name",
                 "order",
                 "pictogram",
+                "practice_category",
             )
 
     class TrekRatingScaleSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
@@ -367,6 +369,20 @@ class LabelSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
     class Meta:
         model = common_models.Label
         fields = ("id", "advice", "filter", "name", "pictogram")
+
+
+class PracticeCategorySerializer(DynamicFieldsMixin, serializers.ModelSerializer):
+    name = serializers.SerializerMethodField()
+
+    def get_name(self, obj):
+        return get_translation_or_dict("name", self, obj)
+
+    class Meta:
+        model = common_models.PracticeCategory
+
+        fields = ("id", "code", "name", "trek_practices")
+        if "geotrek.outdoor" in settings.INSTALLED_APPS:
+            fields += ("outdoor_practices",)
 
 
 class HDViewPointSerializer(TimeStampedSerializer):
@@ -1154,10 +1170,8 @@ if "geotrek.trekking" in settings.INSTALLED_APPS:
                 )
                 .annotate(
                     geom3d_transformed=Transform(F("geom_3d"), settings.API_SRID),
-                    impracticable=Exists(
-                        impracticable_vigilance_areas.filter(
-                            geom__intersects=OuterRef("geom"),
-                        )
+                    impracticable=build_impracticable_expression(
+                        impracticable_vigilance_areas
                     ),
                 )
             )
@@ -1573,6 +1587,7 @@ if "geotrek.zoning" in settings.INSTALLED_APPS:
                 "name",
                 "periods",
                 "practical_info",
+                "practice_categories",
                 "published",
                 "sources",
                 "structure",
@@ -1616,7 +1631,7 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
 
         class Meta:
             model = outdoor_models.Practice
-            fields = ("id", "name", "sector", "pictogram")
+            fields = ("id", "name", "pictogram", "practice_category")
 
     class SiteTypeSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
         name = serializers.SerializerMethodField()
@@ -1638,16 +1653,6 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
             model = outdoor_models.CourseType
             fields = ("id", "name", "practice")
 
-    class SectorSerializer(DynamicFieldsMixin, serializers.ModelSerializer):
-        name = serializers.SerializerMethodField()
-
-        def get_name(self, obj):
-            return get_translation_or_dict("name", self, obj)
-
-        class Meta:
-            model = outdoor_models.Practice
-            fields = ("id", "name")
-
     class SiteSerializer(
         PDFSerializerMixin,
         DynamicFieldsMixin,
@@ -1668,7 +1673,7 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
             read_only=True, source="geom_transformed", precision=7
         )
         attachments = AttachmentSerializer(many=True, source="sorted_attachments")
-        sector = serializers.SerializerMethodField()
+        practice_category = serializers.SerializerMethodField()
         courses = serializers.SerializerMethodField()
         courses_uuids = serializers.SerializerMethodField()
         children = serializers.SerializerMethodField()
@@ -1750,9 +1755,9 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
                 obj.get_children(), "uuid"
             )
 
-        def get_sector(self, obj):
-            if obj.practice and obj.practice.sector:
-                return obj.practice.sector_id
+        def get_practice_category(self, obj):
+            if obj.practice and obj.practice.practice_category:
+                return obj.practice.practice_category.id
             return None
 
         class Meta:
@@ -1784,9 +1789,9 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
                 "parent_uuid",
                 "portal",
                 "practice",
+                "practice_category",
                 "provider",
                 "ratings",
-                "sector",
                 "source",
                 "structure",
                 "themes",

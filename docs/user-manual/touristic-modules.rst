@@ -559,50 +559,9 @@ Nomenclatures
 
 Via l'interface de configuration de Geotrek-Admin, il est possible de modifier les nomenclatures.
 
-* **Filières** : elles servent à regrouper les pratiques pour pouvoir filtrer rapidement les sites ou parcours.
-  Par exemple la filière « eau vive » peut regrouper « kayak » et « canyoning ».
-* **Pratiques** : les pratiques sportives. Vous pouvez préciser à quelle filière elle appartient.
+* **Catégories de pratique** : elles servent à regrouper les pratiques outdoor et d'itinéraire pour pouvoir filtrer rapidement les sites ou parcours.
+  Par exemple la catégorie « aquatique » peut regrouper « kayak » et « canyoning ».
+* **Pratiques** : les pratiques sportives. Vous pouvez préciser à quelle catégorie de pratique elle appartient.
 * **Types de sites** : ces catégories permettent d'étiqueter et de filtrer les sites. Elles sont spécifiques à chaque pratique.
   Par exemple « Site école » pour l'escalade.
 * **Échelle de cotation** : permet de regrouper les cotations faisant partie de la même échelle. Elles sont spécifiques à chaque pratique.
-
-Filières
----------
-
-Escalade
-~~~~~~~~~
-
-La notion de site est naturelle. Elle peut être définie géographiquement par un polygone.
-Il est possible (mais pas obligatoire) de créer des sous-sites pour représenter des secteurs.
-Ou pour des falaises, elles-mêmes divisées en sous-sous sites pour les différents secteurs.
-
-Chaque voie correspond à un parcours. La voie étant verticale et la carte horizontale,
-le plus pertinent est de définir géographiquement la voie par un simple point.
-Une grande voie peut être décrite simplement par un parcours mais, pour plus de détails,
-il est également possible de créer autant de parcours que de longueurs dans la grande voie.
-Lors de la saisie de la grande voie, il faudra préciser les différentes longueurs dans le champ « Enfants », dans le bon ordre.
-Le nom de chaque longueur pourra reprendre le nom de la voie suffixé par « longueur 1 », « longueur 2 », etc.
-
-Vol libre
-~~~~~~~~~
-
-La zone de vol n'est pas définie géographiquement de manière précise mais fait quand même l'objet d'un site avec un nom
-(ex: « massif de … ») et un polygone approximatif ou bien un point (de préférence celui de départ). Cela n'a pas une importance
-déterminante. Ce qui compte c'est 1) de rendre cela lisible sur une carte et 2) d'être cohérent entre les différents sites.
-
-Pour chaque zone de vol, les différentes aires de décollage et d'atterrissage sont définies à l'aide de sous-sites.
-Afin de les identifier, il faut créer les types de site « Aire de décollage » et « Aire d'atterrissage » pour la catégorie
-« Vol libre » dans la nomenclature et associer ces types aux aires.
-Comme le vol est libre, il n'est pas nécessaire de définir des parcours. Cependant, il est possible d'en définir pour donner
-des exemples de trajectoires.
-
-Eau vive
-~~~~~~~~~
-
-Le site est généralement constitué par une rivière ou une portion de rivière. Il est possible d'y adjoindre des affluents.
-La géométrie du site est donc un linéraire correspondant à un réseau hydrographique.
-
-Les aires d'embarquement/débarquement sont définies par des sous-sites. Leur géométrie peut être définie sous forme d'un point
-ou d'un polygone.
-Les parcours sont automatiquement attachés à une aire d'embarquement et une aire de débarquement qui sont les aires les plus
-proches respectivement du début et de la fin du parcours.

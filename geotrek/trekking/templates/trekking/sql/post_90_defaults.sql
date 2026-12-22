@@ -8,6 +8,7 @@ ALTER TABLE trekking_orderedtrekchild ALTER COLUMN "order" SET DEFAULT 0;
 -- Practice
 -----------
 -- name
+-- practice_category
 -- distance
 -- cirkwi
 -- order

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-28 17:56+0200\n"
+"POT-Creation-Date: 2026-12-11 09:42+0000\n"
 "PO-Revision-Date: 2025-10-22 09:01+0000\n"
 "Last-Translator: J-E Castagnede <jean-etienne.castagnede@makina-corpus.com>\n"
 "Language-Team: French <https://weblate.makina-corpus.net/projects/geotrek-admin/outdoor/fr/>\n"
@@ -24,8 +24,8 @@ msgstr "Couleur"
 msgid "Outdoor"
 msgstr "Outdoor"
 
-msgid "Sector"
-msgstr "Filière"
+msgid "Practice category"
+msgstr "Catégorie de pratique"
 
 msgid "Manager"
 msgstr "Gestionnaire"
@@ -60,9 +60,6 @@ msgstr "Impossible d'utiliser le parcours parent %(name)s comme itinéraire enfa
 
 msgid "Name"
 msgstr "Nom"
-
-msgid "Sectors"
-msgstr "Filières"
 
 msgid "Practice"
 msgstr "Pratique"
@@ -365,6 +362,9 @@ msgstr "Pièces jointes"
 
 msgid "Parents"
 msgstr "Parents"
+
+msgid "Practice categories"
+msgstr "Catégories de pratique"
 
 msgid "Published"
 msgstr "Publié"

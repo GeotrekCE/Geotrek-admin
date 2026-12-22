@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-28 17:56+0200\n"
+"POT-Creation-Date: 2026-12-10 13:38+0000\n"
 "PO-Revision-Date: 2025-10-10 18:37+0000\n"
 "Last-Translator: J-E Castagnede <jean-etienne.castagnede@makina-corpus.com>\n"
 "Language-Team: French <https://weblate.makina-corpus.net/projects/geotrek-admin/trekking/fr/>\n"
@@ -80,6 +80,9 @@ msgstr "Créer"
 
 msgid "Name"
 msgstr "Nom"
+
+msgid "Practice category"
+msgstr "Catégorie de pratique"
 
 msgid "Distance"
 msgstr "Distance"

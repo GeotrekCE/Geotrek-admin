@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 11:17+0000\n"
+"POT-Creation-Date: 2026-12-15 10:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -93,6 +93,9 @@ msgstr ""
 msgid "Periods"
 msgstr ""
 
+msgid "All practices"
+msgstr ""
+
 msgid "Restricted areas"
 msgstr ""
 
@@ -130,6 +133,12 @@ msgid "Tick this box if the terrain is impracticable due to the vigilance."
 msgstr ""
 
 msgid "Type"
+msgstr ""
+
+msgid "Impacted practice categories"
+msgstr ""
+
+msgid "Practice categories impacted by the vigilance area. Leave blank to apply to all practices."
 msgstr ""
 
 msgid "Practical information"

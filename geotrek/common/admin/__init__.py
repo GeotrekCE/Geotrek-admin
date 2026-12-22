@@ -183,6 +183,22 @@ class ProviderAdmin(admin.ModelAdmin):
     search_fields = ("name",)
 
 
+class PracticeCategoryAdmin(MergeActionMixin, TabbedTranslationAdmin):
+    list_display = ("name", "code", "trek_practices", "outdoor_practices")
+    search_fields = ("name", "code")
+    merge_field = "name"
+
+    @admin.display(description=_("Trek practices"))
+    def trek_practices(self, obj):
+        return ", ".join(str(practice) for practice in obj.trek_practices.all())
+
+    @admin.display(description=_("Outdoor practices"))
+    def outdoor_practices(self, obj):
+        if "geotrek.outdoor" not in settings.INSTALLED_APPS:
+            return "-"
+        return ", ".join(str(practice) for practice in obj.outdoor_practices.all())
+
+
 admin.site.register(common_models.Organism, OrganismAdmin)
 admin.site.register(common_models.Attachment, AttachmentAdmin)
 admin.site.register(common_models.FileType, FileTypeAdmin)
@@ -196,3 +212,4 @@ admin.site.register(common_models.License, LicenseAdmin)
 admin.site.register(common_models.HDViewPoint, HDViewPointAdmin)
 admin.site.register(common_models.AccessMean, AccessAdmin)
 admin.site.register(common_models.Provider, ProviderAdmin)
+admin.site.register(common_models.PracticeCategory, PracticeCategoryAdmin)

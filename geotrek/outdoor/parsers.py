@@ -4,6 +4,7 @@ from django.conf import settings
 from django.contrib.gis.geos import LineString, MultiPolygon, Point, Polygon
 from django.contrib.gis.geos.collections import GeometryCollection
 
+from geotrek.common.models import PracticeCategory
 from geotrek.common.parsers import (
     BypassRow,
     GeotrekParser,
@@ -17,7 +18,6 @@ from geotrek.outdoor.models import (
     Practice,
     Rating,
     RatingScale,
-    Sector,
     Site,
     SiteType,
 )
@@ -106,8 +106,8 @@ class GeotrekOutdoorParser(GeotrekParser):
 
     def start(self):
         super().start()
-        self.init_outdoor_category("sector", Sector)
-        self.init_outdoor_category("practice", Practice, join_field="sector")
+        self.init_outdoor_category("practice_category", PracticeCategory)
+        self.init_outdoor_category("practice", Practice, join_field="practice_category")
         self.init_outdoor_category("scale", RatingScale, join_field="practice")
         self.init_outdoor_category(
             "ratings",
@@ -147,7 +147,7 @@ class GeotrekSiteParser(GeotrekOutdoorParser):
         "geom": "geometry",
     }
     init_url_categories = {
-        "sector": "outdoor_sector",
+        "practice_category": "practicecategory",
         "practice": "outdoor_practice",
         "scale": "outdoor_ratingscale",
         "ratings": "outdoor_rating",
@@ -163,7 +163,7 @@ class GeotrekSiteParser(GeotrekOutdoorParser):
     categories_keys_api_v2 = {
         "structure": "name",
         "practice": "name",
-        "sector": "name",
+        "practice_category": "name",
         "rating": "name",
         "scale": "name",
         "ratingscale": "name",
@@ -235,7 +235,7 @@ class GeotrekCourseParser(GeotrekOutdoorParser):
     model = Course
     replace_fields = {"eid": "uuid", "geom": "geometry"}
     init_url_categories = {
-        "sector": "outdoor_sector",
+        "practice_category": "practicecategory",
         "practice": "outdoor_practice",
         "scale": "outdoor_ratingscale",
         "ratings": "outdoor_rating",

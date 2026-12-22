@@ -4,6 +4,7 @@ from geotrek.common.models import (
     AnnotationCategory,
     HDViewPoint,
     Label,
+    PracticeCategory,
     TargetPortal,
     Theme,
 )
@@ -29,8 +30,13 @@ class HDViewPointTO(TranslationOptions):
     fields = ("title", "legend")
 
 
+class PracticeCategoryTO(TranslationOptions):
+    fields = ("name",)
+
+
 translator.register(Theme, ThemeTO)
 translator.register(TargetPortal, TargetPortalTO)
 translator.register(Label, LabelTO)
 translator.register(AnnotationCategory, AnnotationCategoryTO)
 translator.register(HDViewPoint, HDViewPointTO)
+translator.register(PracticeCategory, PracticeCategoryTO)

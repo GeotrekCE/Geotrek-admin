@@ -31,7 +31,7 @@ class VigilanceAreaViewSet(api_viewsets.GeotrekGeometricViewset):
             zoning_models.VigilanceArea.objects.filter(published=True, finished=False)
             .annotate(geom_transformed=Transform(F("geom"), settings.API_SRID))
             .select_related("vigilance_area_type")
-            .prefetch_related("portals", "sources")
+            .prefetch_related("portals", "sources", "practice_categories")
         )
         return qs
 

@@ -1,0 +1,52 @@
+[
+    {
+        "pk": 1,
+        "model": "common.practicecategory",
+        "fields": {
+            "name": "Aerial",
+            "name_fr": "Aérien",
+            "name_en": "Aerial",
+            "code": "AERI"
+        }
+    },
+    {
+        "pk": 2,
+        "model": "common.practicecategory",
+        "fields": {
+            "name": "Aquatic",
+            "name_fr": "Aquatique",
+            "name_en": "Aquatic",
+            "code": "AQUA"
+        }
+    },
+    {
+        "pk": 3,
+        "model": "common.practicecategory",
+        "fields": {
+            "name": "Underground",
+            "name_fr": "Souterrain",
+            "name_en": "Underground",
+            "code": "SOUT"
+        }
+    },
+    {
+        "pk": 4,
+        "model": "common.practicecategory",
+        "fields": {
+            "name": "Terrestrial",
+            "name_fr": "Terrestre",
+            "name_en": "Terrestrial",
+            "code": "TERR"
+        }
+    },
+    {
+        "pk": 5,
+        "model": "common.practicecategory",
+        "fields": {
+            "name": "Vertical",
+            "name_fr": "Vertical",
+            "name_en": "Vertical",
+            "code": "VERT"
+        }
+    }
+]

@@ -28,7 +28,12 @@ from geotrek.common.mixins.models import (
     PublishableMixin,
     TimeStampedModelMixin,
 )
-from geotrek.common.models import Organism, RatingMixin, RatingScaleMixin
+from geotrek.common.models import (
+    Organism,
+    PracticeCategory,
+    RatingMixin,
+    RatingScaleMixin,
+)
 from geotrek.common.signals import log_cascade_deletion
 from geotrek.common.templatetags import geotrek_tags
 from geotrek.common.utils import intersecting, queryset_or_model
@@ -56,25 +61,13 @@ class AltimetryMixin(BaseAltimetryMixin):
         abstract = True
 
 
-class Sector(TimeStampedModelMixin, models.Model):
-    name = models.CharField(verbose_name=_("Name"), max_length=128)
-
-    class Meta:
-        verbose_name = _("Sector")
-        verbose_name_plural = _("Sectors")
-        ordering = ("name",)
-
-    def __str__(self):
-        return self.name
-
-
 class Practice(TimeStampedModelMixin, OptionalPictogramMixin, models.Model):
     name = models.CharField(verbose_name=_("Name"), max_length=128)
-    sector = models.ForeignKey(
-        Sector,
-        related_name="practices",
+    practice_category = models.ForeignKey(
+        "common.PracticeCategory",
+        verbose_name=_("Practice category"),
+        related_name="outdoor_practices",
         on_delete=models.SET_NULL,
-        verbose_name=_("Sector"),
         null=True,
         blank=True,
     )
@@ -405,14 +398,15 @@ class Site(
         return Rating.objects.filter(id__in=self.super_ratings_id)  # Sorted and unique
 
     @property
-    def super_sectors(self):
-        """Return sectors of itself and its descendants"""
-        sectors_id = (
+    def super_practice_categories(self):
+        """Return practice categories of itself and its descendants as objects"""
+        categories_id = (
             self.get_descendants(include_self=True)
-            .exclude(practice=None)
-            .values_list("practice__sector_id", flat=True)
+            .exclude(practice=None, practice__practice_category=None)
+            .values_list("practice__practice_category_id", flat=True)
         )
-        return Sector.objects.filter(id__in=sectors_id)  # Sorted and unique
+
+        return PracticeCategory.objects.filter(id__in=categories_id)
 
     @property
     def super_orientation(self):

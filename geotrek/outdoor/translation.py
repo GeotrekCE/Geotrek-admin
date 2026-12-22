@@ -7,7 +7,6 @@ from geotrek.outdoor.models import (
     Practice,
     Rating,
     RatingScale,
-    Sector,
     Site,
     SiteType,
 )
@@ -24,10 +23,6 @@ class SiteTO(TranslationOptions):
         "period",
     ) + (("published",) if settings.PUBLISHED_BY_LANG else tuple())
     fallback_undefined = {"published": None}
-
-
-class SectorTO(TranslationOptions):
-    fields = ("name",)
 
 
 class PracticeTO(TranslationOptions):
@@ -64,7 +59,6 @@ class CourseTO(TranslationOptions):
 
 
 translator.register(Site, SiteTO)
-translator.register(Sector, SectorTO)
 translator.register(Practice, PracticeTO)
 translator.register(SiteType, SiteTypeTO)
 translator.register(CourseType, CourseTypeTO)

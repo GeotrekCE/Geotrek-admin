@@ -1,22 +1,12 @@
 [
 {
-    "model": "outdoor.sector",
-    "pk": 1,
-    "fields": {
-        "name": "Eau vive",
-        "name_fr": "Eau vive",
-        "name_en": "White water",
-        "date_update": "2014-02-12T11:21:48.961Z",
-        "date_insert": "2014-02-12T11:21:48.961Z"
-    }
-},
-{
     "model": "outdoor.practice",
     "pk": 1,
     "fields": {
         "name": "Escalade",
         "name_fr": "Escalade",
         "name_en": "Climbing",
+        "practice_category": 5,
         "date_update": "2014-02-12T11:21:48.961Z",
         "date_insert": "2014-02-12T11:21:48.961Z"
     }
@@ -25,10 +15,10 @@
     "model": "outdoor.practice",
     "pk": 2,
     "fields": {
-        "sector": 1,
         "name": "Canoë-kayak",
         "name_fr": "Canoë-kayak",
         "name_en": "Canoe-kayak",
+        "practice_category": 2,
         "date_update": "2014-02-12T11:21:48.961Z",
         "date_insert": "2014-02-12T11:21:48.961Z"
     }
@@ -40,6 +30,7 @@
         "name": "Via ferrata",
         "name_fr": "Via ferrata",
         "name_en": "Via ferrata",
+        "practice_category": 4,
         "date_update": "2014-02-12T11:21:48.961Z",
         "date_insert": "2014-02-12T11:21:48.961Z"
     }
@@ -51,6 +42,7 @@
         "name": "Vol libre",
         "name_fr": "Vol libre",
         "name_en": "Hang-gliding",
+        "practice_category": 1,
         "date_update": "2014-02-12T11:21:48.961Z",
         "date_insert": "2014-02-12T11:21:48.961Z"
     }
@@ -59,10 +51,10 @@
     "model": "outdoor.practice",
     "pk": 6,
     "fields": {
-        "sector": 1,
         "name": "Canyoning",
         "name_fr": "Canyoning",
         "name_en": "Canyoning",
+        "practice_category": 2,
         "date_update": "2014-02-12T11:21:48.961Z",
         "date_insert": "2014-02-12T11:21:48.961Z"
     }

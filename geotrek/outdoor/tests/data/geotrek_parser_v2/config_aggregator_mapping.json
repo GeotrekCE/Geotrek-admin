@@ -7,8 +7,8 @@
         ],
         "create": true,
         "mapping": {
-            "outdoor_sector": {
-                "Renamed Sector": [
+            "practicecategory": {
+                "Renamed Practice category": [
                     "Vertical"
                 ]
             },

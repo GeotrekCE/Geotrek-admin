@@ -12,6 +12,7 @@ from .common import (
     HDViewPointViewSet,  # noqa
     LabelViewSet,  # noqa
     OrganismViewSet,  # noqa
+    PracticeCategoryViewSet,  # noqa
     ReservationSystemViewSet,  # noqa
     SourceViewSet,  # noqa
     TargetPortalViewSet,  # noqa
@@ -77,7 +78,6 @@ if "geotrek.outdoor" in settings.INSTALLED_APPS:
         OutdoorPracticeViewSet,  # noqa
         OutdoorRatingScaleViewSet,  # noqa
         OutdoorRatingViewSet,  # noqa
-        SectorViewSet,  # noqa
         SiteTypeViewSet,  # noqa
         SiteViewSet,  # noqa
     )

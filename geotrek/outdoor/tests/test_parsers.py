@@ -9,7 +9,13 @@ from django.contrib.gis.geos.collections import GeometryCollection, MultiPoint
 from django.core.management import call_command
 from django.test import TestCase
 
-from geotrek.common.models import Attachment, FileType, Provider, TargetPortal
+from geotrek.common.models import (
+    Attachment,
+    FileType,
+    PracticeCategory,
+    Provider,
+    TargetPortal,
+)
 from geotrek.common.tests.mixins import GeotrekParserTestMixin
 from geotrek.outdoor.models import (
     ChildSitesExistError,
@@ -18,7 +24,6 @@ from geotrek.outdoor.models import (
     Practice,
     Rating,
     RatingScale,
-    Sector,
     Site,
     SiteType,
 )
@@ -26,6 +31,35 @@ from geotrek.outdoor.parsers import (
     GeotrekOutdoorParser,
     OpenStreetMapOutdoorSiteParser,
 )
+
+GOOD_OUTDOOR_MOCK_JSON_ORDER = [
+    ("outdoor", "structure.json"),
+    ("outdoor", "theme.json"),
+    ("outdoor", "label.json"),
+    ("outdoor", "source.json"),
+    ("outdoor", "organism.json"),
+    ("outdoor", "source.json"),
+    ("outdoor", "structure.json"),
+    ("outdoor", "theme.json"),
+    ("outdoor", "label.json"),
+    ("outdoor", "source.json"),
+    ("outdoor", "organism.json"),
+    ("outdoor", "source.json"),
+    ("outdoor", "outdoor_site_ids.json"),
+    ("outdoor", "practice_category.json"),
+    ("outdoor", "outdoor_practice.json"),
+    ("outdoor", "outdoor_ratingscale.json"),
+    ("outdoor", "outdoor_rating.json"),
+    ("outdoor", "outdoor_sitetype.json"),
+    ("outdoor", "outdoor_site.json"),
+    ("outdoor", "outdoor_course_ids.json"),
+    ("outdoor", "practice_category.json"),
+    ("outdoor", "outdoor_practice.json"),
+    ("outdoor", "outdoor_ratingscale.json"),
+    ("outdoor", "outdoor_rating.json"),
+    ("outdoor", "outdoor_coursetype.json"),
+    ("outdoor", "outdoor_course.json"),
+]
 
 
 @skipIf(settings.TREKKING_TOPOLOGY_ENABLED, "Test without dynamic segmentation only")
@@ -38,34 +72,7 @@ class MappingOutdoorGeotrekParserTests(GeotrekParserTestMixin, TestCase):
     @mock.patch("requests.head")
     def test_geotrek_aggregator_parser_mapping(self, mocked_head, mocked_get):
         self.mock_time = 0
-        self.mock_json_order = [
-            ("outdoor", "structure.json"),
-            ("outdoor", "theme.json"),
-            ("outdoor", "label.json"),
-            ("outdoor", "source.json"),
-            ("outdoor", "organism.json"),
-            ("outdoor", "source.json"),
-            ("outdoor", "structure.json"),
-            ("outdoor", "theme.json"),
-            ("outdoor", "label.json"),
-            ("outdoor", "source.json"),
-            ("outdoor", "organism.json"),
-            ("outdoor", "source.json"),
-            ("outdoor", "outdoor_site_ids.json"),
-            ("outdoor", "outdoor_sector.json"),
-            ("outdoor", "outdoor_practice.json"),
-            ("outdoor", "outdoor_ratingscale.json"),
-            ("outdoor", "outdoor_rating.json"),
-            ("outdoor", "outdoor_sitetype.json"),
-            ("outdoor", "outdoor_site.json"),
-            ("outdoor", "outdoor_course_ids.json"),
-            ("outdoor", "outdoor_sector.json"),
-            ("outdoor", "outdoor_practice.json"),
-            ("outdoor", "outdoor_ratingscale.json"),
-            ("outdoor", "outdoor_rating.json"),
-            ("outdoor", "outdoor_coursetype.json"),
-            ("outdoor", "outdoor_course.json"),
-        ]
+        self.mock_json_order = GOOD_OUTDOOR_MOCK_JSON_ORDER
 
         # Mock GET
         mocked_get.return_value.status_code = 200
@@ -91,7 +98,9 @@ class MappingOutdoorGeotrekParserTests(GeotrekParserTestMixin, TestCase):
         self.assertEqual(SiteType.objects.count(), 1)
         self.assertEqual(Course.objects.count(), 7)
         site = Site.objects.get(name_fr="Racine", name_en="Root")
-        self.assertEqual(str(site.practice.sector), "Renamed Sector")
+        self.assertEqual(
+            str(site.practice.practice_category), "Renamed Practice category"
+        )
         self.assertEqual(str(site.practice), "Renamed Practice")
         self.assertEqual(site.ratings.count(), 1)
         self.assertEqual(
@@ -117,34 +126,7 @@ class OutdoorGeotrekParserTests(GeotrekParserTestMixin, TestCase):
     @mock.patch("requests.head")
     def test_create_sites_and_courses(self, mocked_head, mocked_get):
         self.mock_time = 0
-        self.mock_json_order = [
-            ("outdoor", "structure.json"),
-            ("outdoor", "theme.json"),
-            ("outdoor", "label.json"),
-            ("outdoor", "source.json"),
-            ("outdoor", "organism.json"),
-            ("outdoor", "source.json"),
-            ("outdoor", "structure.json"),
-            ("outdoor", "theme.json"),
-            ("outdoor", "label.json"),
-            ("outdoor", "source.json"),
-            ("outdoor", "organism.json"),
-            ("outdoor", "source.json"),
-            ("outdoor", "outdoor_site_ids.json"),
-            ("outdoor", "outdoor_sector.json"),
-            ("outdoor", "outdoor_practice.json"),
-            ("outdoor", "outdoor_ratingscale.json"),
-            ("outdoor", "outdoor_rating.json"),
-            ("outdoor", "outdoor_sitetype.json"),
-            ("outdoor", "outdoor_site.json"),
-            ("outdoor", "outdoor_course_ids.json"),
-            ("outdoor", "outdoor_sector.json"),
-            ("outdoor", "outdoor_practice.json"),
-            ("outdoor", "outdoor_ratingscale.json"),
-            ("outdoor", "outdoor_rating.json"),
-            ("outdoor", "outdoor_coursetype.json"),
-            ("outdoor", "outdoor_course.json"),
-        ]
+        self.mock_json_order = GOOD_OUTDOOR_MOCK_JSON_ORDER
 
         # Mock GET
         mocked_get.return_value.status_code = 200
@@ -169,7 +151,7 @@ class OutdoorGeotrekParserTests(GeotrekParserTestMixin, TestCase):
 
         # Sites
         self.assertEqual(Site.objects.count(), 6)
-        self.assertEqual(Sector.objects.count(), 2)
+        self.assertEqual(PracticeCategory.objects.count(), 2)
         self.assertEqual(RatingScale.objects.count(), 1)
         self.assertEqual(Rating.objects.count(), 3)
         self.assertEqual(Practice.objects.count(), 1)
@@ -179,7 +161,7 @@ class OutdoorGeotrekParserTests(GeotrekParserTestMixin, TestCase):
         self.assertEqual(site.published_en, True)
         self.assertEqual(site.published_it, False)
         self.assertEqual(site.published_es, False)
-        self.assertEqual(str(site.practice.sector), "Vertical")
+        self.assertEqual(str(site.practice.practice_category), "Vertical")
         self.assertEqual(str(site.practice), "Climbing")
         self.assertEqual(str(site.labels.first()), "Label en")
         self.assertEqual(site.ratings.count(), 3)
@@ -311,14 +293,14 @@ class OutdoorGeotrekParserWrongChildrenTests(GeotrekParserTestMixin, TestCase):
             ("outdoor", "organism.json"),
             ("outdoor", "source.json"),
             ("outdoor", "outdoor_site_ids.json"),
-            ("outdoor", "outdoor_sector.json"),
+            ("outdoor", "practice_category.json"),
             ("outdoor", "outdoor_practice.json"),
             ("outdoor", "outdoor_ratingscale.json"),
             ("outdoor", "outdoor_rating.json"),
             ("outdoor", "outdoor_sitetype.json"),
             ("outdoor", "outdoor_site_wrong_children.json"),
             ("outdoor", "outdoor_course_ids.json"),
-            ("outdoor", "outdoor_sector.json"),
+            ("outdoor", "practice_category.json"),
             ("outdoor", "outdoor_practice.json"),
             ("outdoor", "outdoor_ratingscale.json"),
             ("outdoor", "outdoor_rating.json"),
@@ -605,35 +587,35 @@ class OpenStreetMapOutdoorSiteParserTests(TestCase):
         outdoor_site = self.objects.get(eid="N1001")
         self.assertEqual(outdoor_site.parent, None)
 
-    def test_hierarchy_osm_sector_sync(self):
+    def test_hierarchy_osm_child_site_sync(self):
         geom = GeometryCollection(Point(0, 0))
         geom.srid = 2154
 
         site = Site.objects.create(name="site", eid="1", geom=geom)
 
-        outdoor_sector = self.objects.get(eid="N1001")
-        outdoor_sector.parent = site
-        outdoor_sector.save(update_fields=["parent"])
+        child_site = self.objects.get(eid="N1001")
+        child_site.parent = site
+        child_site.save(update_fields=["parent"])
 
-        self.assertEqual(outdoor_sector.parent.name, "site")
+        self.assertEqual(child_site.parent.name, "site")
 
         # synchronisation
         self.import_outdoor_site(output_available=False)
 
-        outdoor_sector = self.objects.get(eid="N1001")
-        self.assertEqual(outdoor_sector.parent.name, "site")
+        child_site = self.objects.get(eid="N1001")
+        self.assertEqual(child_site.parent.name, "site")
 
-    def test_hierarchy_osm_sector_delete_site(self):
+    def test_hierarchy_osm_child_site_delete_site(self):
         geom = GeometryCollection(Point(0, 0))
         geom.srid = 2154
 
         site = Site.objects.create(name="site", eid="1", geom=geom)
 
-        outdoor_sector = self.objects.get(eid="N1001")
-        outdoor_sector.parent = site
-        outdoor_sector.save(update_fields=["parent"])
+        child_site = self.objects.get(eid="N1001")
+        child_site.parent = site
+        child_site.save(update_fields=["parent"])
 
-        self.assertEqual(outdoor_sector.parent.name, "site")
+        self.assertEqual(child_site.parent.name, "site")
 
         # delete site
         with self.assertRaises(ChildSitesExistError):
@@ -676,103 +658,103 @@ class OpenStreetMapOutdoorSiteParserTests(TestCase):
         outdoor_site = self.objects.get(eid="N1001")
         self.assertEqual(outdoor_site.parent, None)
 
-    def test_hierarchy_osm_sector_with_site_and_course_sync(self):
+    def test_hierarchy_osm_child_site_with_site_and_course_sync(self):
         geom = GeometryCollection(Point(0, 0))
         geom.srid = 2154
 
         site = Site.objects.create(name="site", eid="1", geom=geom)
         course = Course.objects.create(eid="3", geom=geom)
 
-        outdoor_sector = self.objects.get(eid="N1001")
-        course.parent_sites.set([outdoor_sector])
-        outdoor_sector.parent = site
-        outdoor_sector.save(update_fields=["parent"])
+        child_site = self.objects.get(eid="N1001")
+        course.parent_sites.set([child_site])
+        child_site.parent = site
+        child_site.save(update_fields=["parent"])
 
-        self.assertEqual(outdoor_sector.parent.name, "site")
+        self.assertEqual(child_site.parent.name, "site")
         self.assertEqual(course.parent_sites.first().eid, "N1001")
 
         # synchronisation
         self.import_outdoor_site(output_available=False)
 
-        outdoor_sector = self.objects.get(eid="N1001")
-        self.assertEqual(outdoor_sector.parent.name, "site")
+        child_site = self.objects.get(eid="N1001")
+        self.assertEqual(child_site.parent.name, "site")
         self.assertEqual(course.parent_sites.first().eid, "N1001")
 
-    def test_hierarchy_osm_sector_with_site_and_course_delete_course(self):
+    def test_hierarchy_osm_child_site_with_site_and_course_delete_course(self):
         geom = GeometryCollection(Point(0, 0))
         geom.srid = 2154
 
         site = Site.objects.create(name="site", eid="1", geom=geom)
         course = Course.objects.create(eid="3", geom=geom)
 
-        outdoor_sector = self.objects.get(eid="N1001")
-        course.parent_sites.set([outdoor_sector])
-        outdoor_sector.parent = site
-        outdoor_sector.save(update_fields=["parent"])
+        child_site = self.objects.get(eid="N1001")
+        course.parent_sites.set([child_site])
+        child_site.parent = site
+        child_site.save(update_fields=["parent"])
 
-        self.assertEqual(outdoor_sector.parent.name, "site")
+        self.assertEqual(child_site.parent.name, "site")
         self.assertEqual(course.parent_sites.first().eid, "N1001")
 
         # delete course
         course.delete()
 
-        outdoor_sector = self.objects.get(eid="N1001")
-        self.assertEqual(outdoor_sector.parent.name, "site")
+        child_site = self.objects.get(eid="N1001")
+        self.assertEqual(child_site.parent.name, "site")
 
-    def test_hierarchy_osm_sector_with_site_and_course_delete_site(self):
+    def test_hierarchy_osm_child_site_with_site_and_course_delete_site(self):
         geom = GeometryCollection(Point(0, 0))
         geom.srid = 2154
 
         site = Site.objects.create(name="site", eid="1", geom=geom)
         course = Course.objects.create(eid="3", geom=geom)
 
-        outdoor_sector = self.objects.get(eid="N1001")
-        course.parent_sites.set([outdoor_sector])
-        outdoor_sector.parent = site
-        outdoor_sector.save(update_fields=["parent"])
+        child_site = self.objects.get(eid="N1001")
+        course.parent_sites.set([child_site])
+        child_site.parent = site
+        child_site.save(update_fields=["parent"])
 
-        self.assertEqual(outdoor_sector.parent.name, "site")
+        self.assertEqual(child_site.parent.name, "site")
         self.assertEqual(course.parent_sites.first().eid, "N1001")
 
         # delete site
         with self.assertRaises(ChildSitesExistError):
             site.delete()
 
-    def test_hierarchy_osm_site_with_sector_sync(self):
+    def test_hierarchy_osm_site_with_child_site_sync(self):
         geom = GeometryCollection(Point(0, 0))
         geom.srid = 2154
 
-        sector = Site.objects.create(name="sector", eid="2", geom=geom)
+        child_site = Site.objects.create(name="child site", eid="2", geom=geom)
 
         outdoor_site = self.objects.get(eid="N1001")
-        sector.parent = outdoor_site
-        sector.save(update_fields=["parent"])
+        child_site.parent = outdoor_site
+        child_site.save(update_fields=["parent"])
 
         self.assertEqual(outdoor_site.parent, None)
-        self.assertEqual(sector.parent.eid, "N1001")
+        self.assertEqual(child_site.parent.eid, "N1001")
 
         # synchronisation
         self.import_outdoor_site(output_available=False)
 
         outdoor_site = self.objects.get(eid="N1001")
         self.assertEqual(outdoor_site.parent, None)
-        self.assertEqual(sector.parent.eid, "N1001")
+        self.assertEqual(child_site.parent.eid, "N1001")
 
-    def test_hierarchy_osm_site_with_sector_delete_sector(self):
+    def test_hierarchy_osm_site_with_child_site_delete_child_site(self):
         geom = GeometryCollection(Point(0, 0))
         geom.srid = 2154
 
-        sector = Site.objects.create(name="sector", eid="2", geom=geom)
+        child_site = Site.objects.create(name="child site", eid="2", geom=geom)
 
         outdoor_site = self.objects.get(eid="N1001")
-        sector.parent = outdoor_site
-        sector.save(update_fields=["parent"])
+        child_site.parent = outdoor_site
+        child_site.save(update_fields=["parent"])
 
         self.assertEqual(outdoor_site.parent, None)
-        self.assertEqual(sector.parent.eid, "N1001")
+        self.assertEqual(child_site.parent.eid, "N1001")
 
-        # delete sector
-        sector.delete()
+        # delete child site
+        child_site.delete()
 
         outdoor_site = self.objects.get(eid="N1001")
         self.assertEqual(outdoor_site.parent, None)

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 11:17+0000\n"
+"POT-Creation-Date: 2026-12-15 10:12+0000\n"
 "PO-Revision-Date: 2025-10-10 18:37+0000\n"
 "Last-Translator: J-E Castagnede <jean-etienne.castagnede@makina-corpus.com>\n"
 "Language-Team: French <https://weblate.makina-corpus.net/projects/geotrek-admin/zoning/fr/>\n"
@@ -93,6 +93,9 @@ msgstr "Jours de la semaine pendant lesquels la zone de vigilance est active. Vi
 msgid "Periods"
 msgstr "Périodes"
 
+msgid "All practices"
+msgstr "Toutes les pratiques"
+
 msgid "Restricted areas"
 msgstr "Zones réglementaires"
 
@@ -131,6 +134,12 @@ msgstr "Cochez cette case si le terrain est impraticable en raison de la vigilan
 
 msgid "Type"
 msgstr "Type"
+
+msgid "Impacted practice categories"
+msgstr "Catégories de pratique impactées"
+
+msgid "Practice categories impacted by the vigilance area. Leave blank to apply to all practices."
+msgstr "Catégories de pratique impactées par la zone de vigilance. Laisser vide pour l'appliquer à toutes les pratiques"
 
 msgid "Practical information"
 msgstr "Informations pratiques"
